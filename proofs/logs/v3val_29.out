@@ -1,0 +1,1 @@
+expect UNSAT | v3 n=6 k=1 E>=27 lex=True: UNSAT in 2594.2s (build 0.0s, 125733 clauses)

@@ -1,0 +1,1 @@
+expect SAT | v2 n=7 k=6 E>=50 sub=True sort=True: SAT in 967.3s (build 0.4s, 653388 clauses, 378 subcubes)

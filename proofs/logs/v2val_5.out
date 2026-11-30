@@ -1,0 +1,1 @@
+expect UNSAT | v2 n=5 k=3 E>=13 sub=True sort=True: UNSAT in 1.4s (build 0.0s, 16010 clauses, 10 subcubes)

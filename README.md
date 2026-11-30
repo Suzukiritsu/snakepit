@@ -1,0 +1,111 @@
+# Snakepit-in-the-Box: new records and exact values in Q8 and Q9
+
+This repository extends the Snakepit-in-the-Box table of Orland, Fagan, Tarquini, Passaro, Manko, Heyes, Gruen,
+Butbaia, Tan and Gukov, *New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction*
+([arXiv:2607.15270](https://arxiv.org/abs/2607.15270), v3: Section 3, Section 7 and Appendix D; data in
+[Math-AI-Caltech/Snake-in-the-Box](https://github.com/Math-AI-Caltech/Snake-in-the-Box), `Snakepits/`).
+
+A *snakepit* in the hypercube $Q_n$ is a set of vertices whose induced subgraph is a linear forest (every vertex has
+induced degree at most 2 and there is no cycle). $L(n,k)$ is the largest number of edges of a snakepit with exactly $k$
+components, and $\Lambda(n)=\max_k L(n,k)$. The table gives $\Lambda(n)$ exactly for $n\le 7$ and lower bounds for
+$n=8,9$; its central open question is whether a disjoint pair in $Q_8$ can beat density $13/32$, which needs
+$\Lambda(8)\ge 105$.
+
+**For anyone using the table as a benchmark for search methods.** The 47 entries proved exact below are ground truth:
+a learned construction can be scored against the true optimum there, not only against the previous record. Every
+entry improved here was one the table had derived from a neighbouring cell by an elementary move, so those entries
+are easy targets and say little about a method's strength. And the open part of $\Lambda(8)=104$ is a concrete case
+split of about 34,300 SAT sub-cases with very uneven solve times, a natural test for learned branching and splitting.
+
+## Results
+
+**1. New lower bounds.** We found snakepits with more edges than the table for 36 cells $L(8,k)$ and 120 cells
+$L(9,k)$ (total gain 107 and 722 edges). The largest gains are $+6$ in $Q_8$ (e.g. $L(8,81)\ge 36$, previously 30) and
+$+14$ in $Q_9$ (e.g. $L(9,159)\ge 80$, previously 66). Every improved cell is one whose previous value the table had
+derived from a neighbouring cell by an elementary move (cut, delete isolated vertex, free vertex); none of the cells
+computed directly in the paper was improved.
+
+| $n$ | improved cells ($k$) | file |
+|---|---|---|
+| 8 | 37–40, 53–58, 71–93, 99, 101, 102 | `results/improved_n8.jsonl` |
+| 9 | 70–82, 102–121, 136–222 | `results/improved_n9.jsonl` |
+
+The full list (previous value and its source in the table, new value, gain) is `results/table.md`.
+
+**2. Exact values in the tail of the table.** For $108\le k\le 127$, $L(8,k)$ equals the table value, and for
+$229\le k\le 255$, $L(9,k)$ equals the table value (47 cells that were lower bounds). The proof is a short counting
+argument: split the pit into its even- and odd-weight vertices; since $Q_n$ is bipartite and degrees are at most 2,
+the smaller side $X$ has at least $e/2$ vertices; its neighbourhood lies in the other parity class, which the pit
+already fills up to the forest bound, so $k\le 2^{n-1}-(|N(X)|-|X|)$; Harper's vertex-isoperimetric theorem bounds
+$|N(X)|-|X|$ from below. The full proof and the computation are in `src/tail_bound.py`. For $112\le k\le 127$ the same
+bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
+
+**3. Towards $\Lambda(8)=104$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$, $\Lambda(8)=104$ is equivalent to
+$L(8,k)\le 104$ for $k=2,\dots,23$. We proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
+(no snakepit in $Q_8$ with 22 or 23 components has 105 edges). The proof splits along the least-used coordinate, as
+the paper does for $Q_7$: with $c_0$ the number of edges along that coordinate, $e = e(A)+e(B)+c_0$, the two halves
+are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on both sides ($c_0\le 2k_A, 2k_B$), and
+$e(A)\le L(7,k_A)$ by the paper's exact $Q_7$ values. Every integer combination of
+$(e, c_0, |A|, e(A), |B|, e(B))$ allowed by these relations is one sub-case (260 for $k=22$, 91 for $k=23$), and each
+was shown infeasible by a SAT solver (Glucose 4.2, one core per sub-case; the slowest took 3.3 hours).
+A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints) re-proved 349 of the 351
+sub-cases; the other two were still running after two hours when this was written.
+
+The cases $k=2,\dots,21$ remain: 34,321 sub-cases. On a uniform random sample of 100 of them, each given 4 hours on
+one core, 41 were proved infeasible (in under 3 minutes to 3.8 hours) and 59 reached the limit (95% interval for that
+share: 49–68%). Counting every time-out as only 4 hours, the sample puts the rest of the proof at
+more than 90,000 core-hours, far more computing time than I have. The hard sub-cases sit mostly at small $k$: 26 of the 30 sampled sub-cases with
+$k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
+observation, not one of the pre-registered tests below).
+
+**4. Which sub-cases are hard?** A small analysis was fixed in a script before any solve time was looked at
+(`analysis/hardness.py`, committed before the outcomes were read; data in `analysis/subcase_times.csv`). It covers the 451 sub-cases above
+(all of $k=22$ and $23$, and the sample) and 13 counts known before solving: $k$; the components, edges and vertices
+in each half; the cross edges $c_0$; and how far each half is from the $Q_7$ bound used in the split. Hardness is the
+solve time, a time-out ranking slowest. The answer is mostly negative.
+- Pooled over all 451, the counts that track time best are the number of unused vertices in half $A$ (Spearman
+  $+0.60$) and the distance of half $A$ from the $Q_7$ bound ($+0.52$): sub-cases with more room are slower. But this
+  mostly separates the tight $k=22, 23$ sub-cases from the sample.
+- A rule "slow (at least 10 minutes) if and only if one count passes a threshold", fitted on one part and tested on the
+  other, does not beat predicting "slow" every time. Fitted on $k=22$ and tested on $k=23$ plus the sample, it is right
+  42% of the time against 79% for the trivial rule; fitted the other way round, it ties the trivial rule (53%). A
+  depth-2 decision tree is right 45% of the time against 79% one way, and 60% against 53% the other way: a small gain
+  in one direction only.
+- The second solver ranks the sub-cases differently: on the 349 sub-cases of $k=22, 23$ that both solvers finished,
+  the Spearman correlation between the Glucose and CaDiCaL times is $-0.17$, and the two sub-cases CaDiCaL had not
+  finished after two hours took Glucose 5 and 7 minutes.
+
+So the difficulty of a sub-case is not visible in its simple counts, and which sub-cases are hard changes with the
+solver and the encoding (the jobs also ran on several CPU types of a shared cluster, so small time differences are
+noise). A policy that learns how to split would need to be trained with the solver in the loop rather than against a fixed difficulty score.
+
+## How to check
+
+- New lower bounds: `python3 verify.py results/improved_n8.jsonl results/improved_n9.jsonl` (standard library only;
+  it checks each vertex list directly and compares with the table; clone the source repository into
+  `third_party/Snake-in-the-Box` or pass `--table PATH` to its `master_table.csv`).
+- Exact tail values: `python3 src/tail_bound.py` (standard library only; includes a brute-force self-check of the
+  isoperimetric function in small dimensions).
+- $L(8,22)\le 104$ and $L(8,23)\le 104$: `src/cube3.py` lists the sub-cases, `src/cubecheck3.py` re-derives the list independently,
+  `src/conquer3.py` solves them (PySAT); the solver log of every sub-case is in `proofs/`.
+
+## Methods
+
+- **Lower bounds.** For each cell, an exact CP-SAT model of "a snakepit with exactly $k$ components" maximises the
+  number of edges, starting from the table's own witness (orientation and integer labels make the forest condition
+  exact). New pits are carried to neighbouring cells by adding or deleting one vertex.
+- **Upper bounds.** A SAT encoding with exact acyclicity (each vertex is a path end or points to a neighbour of lower
+  level), subcube bounds from the exact small values, sorted direction counts and a translation lex-leader
+  constraint for symmetry, and the split described above.
+
+## Tools
+
+The code was written and run with an AI coding agent (Claude Code). I chose the problem and the approaches to try, and
+checked every result. The counting argument for the tail cells was proposed by the agent while it cross-checked the
+solver's bounds.
+
+## References
+
+- P. Orland et al., New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction, arXiv:2607.15270 (2026).
+- L. H. Harper, Optimal numberings and isoperimetric problems on graphs, J. Combin. Theory 1 (1966) 385–393.
+- H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Ann. of Math. 190 (2019).

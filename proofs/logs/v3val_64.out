@@ -1,0 +1,1 @@
+expect SAT | v3 n=6 k=19 E>=10 lex=True: SAT in 45.0s (build 0.1s, 125825 clauses)

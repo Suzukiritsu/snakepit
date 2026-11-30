@@ -1,0 +1,1 @@
+expect UNSAT | TIMEOUT n=6 k=12 E=21
