@@ -58,8 +58,9 @@ more than 90,000 core-hours, far more computing time than I have. The hard sub-c
 $k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
 observation, not one of the pre-registered tests below).
 
-**4. Which sub-cases are hard?** A small analysis was fixed in a script before any solve time was looked at
-(`analysis/hardness.py`, committed before the outcomes were read; data in `analysis/subcase_times.csv`). It covers the 451 sub-cases above
+**4. Which sub-cases are hard?** A small analysis was fixed in a script and committed (`analysis/hardness.py`,
+commit 44553e4) before the per-sub-case solve times were downloaded or examined; the data are in
+`analysis/subcase_times.csv`. It covers the 451 sub-cases above
 (all of $k=22$ and $23$, and the sample) and 13 counts known before solving: $k$; the components, edges and vertices
 in each half; the cross edges $c_0$; and how far each half is from the $Q_7$ bound used in the split. Hardness is the
 solve time, a time-out ranking slowest. The answer is mostly negative.
@@ -71,7 +72,8 @@ solve time, a time-out ranking slowest. The answer is mostly negative.
   42% of the time against 79% for the trivial rule; fitted the other way round, it ties the trivial rule (53%). A
   depth-2 decision tree is right 45% of the time against 79% one way, and 60% against 53% the other way: a small gain
   in one direction only.
-- The second solver ranks the sub-cases differently: on the 349 sub-cases of $k=22, 23$ that both solvers finished,
+- The second solver setup (CaDiCaL, without the symmetry constraints) ranks the sub-cases differently: on the 349
+  sub-cases of $k=22, 23$ that both solvers finished,
   the Spearman correlation between the Glucose and CaDiCaL times is $-0.17$, and the two sub-cases CaDiCaL had not
   finished after two hours took Glucose 5 and 7 minutes.
 
