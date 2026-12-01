@@ -61,7 +61,7 @@ $k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
 observation, not one of the tests fixed in advance below).
 
 **4. Which sub-cases are hard?** A small analysis was fixed in a script and committed (`analysis/hardness.py`,
-commit 44553e4) before the per-sub-case solve times were downloaded or examined; the data are in
+commit 55e88c8) before the per-sub-case solve times were downloaded or examined; the data are in
 `analysis/subcase_times.csv`. It covers the 451 sub-cases above
 (all of $k=22$ and $23$, and the sample) and 13 counts known before solving: $k$; the components, edges and vertices
 in each half; the cross edges $c_0$; and how far each half is from the $Q_7$ bound used in the split. Hardness is the
