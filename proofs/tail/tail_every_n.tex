@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\Ev}{\mathcal{E}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+
+\title{The tail of the snakepit table in every dimension}
+\date{1 December 2026}
+\author{Zefan Qi\thanks{Written with an AI coding agent (Claude Code); see the Tools section of the repository's
+README.}}
+\hypersetup{pdfauthor={Zefan Qi},pdftitle={The tail of the snakepit table in every dimension}}
+
+\begin{document}
+\maketitle
+
+\section*{The statement}
+
+Orland et al.\ \cite{orland} tabulate $L(n,k)$, the largest number of edges of a snakepit in $Q_n$ with exactly $k$
+components, exactly for $n\le7$ and as lower bounds for $n=8,9$. This note determines the last $\binom{n-1}2$ entries of
+every row, for every $n\ge5$.
+
+\paragraph{Definitions.} $Q_n$ is the graph on $\{0,1\}^n$ in which two strings are adjacent when they differ in
+exactly one coordinate. The \emph{weight} $|x|$ is the number of 1s in $x$; the \emph{even} and \emph{odd} classes
+(weight even or odd) have $2^{n-1}$ vertices each, and every edge joins the two classes. For a set $X$ of vertices,
+$N(X)$ is the set of vertices adjacent to some vertex of $X$, and $N[X]=X\cup N(X)$. A \emph{snakepit} is a set $S$ of
+vertices such that, keeping only the edges of $Q_n$ with both ends in $S$, every vertex of $S$ has at most 2
+neighbours in $S$ and there is no cycle; its components are paths (a lone vertex is a path with no edges), so
+$e=|S|-k$ for a snakepit with $e$ edges and $k$ components. The \emph{simplicial order} on $\{0,1\}^d$: $x$ comes
+before $y$ if $|x|<|y|$, or if $|x|=|y|$ and $x$ has the 1 at the first coordinate where they differ (in $Q_3$:
+$000,100,010,001,110,101,011,111$). $C_s$ is the set of its first $s$ strings, and $h_d(s)=|N[C_s]|-s$.
+
+\begin{theorem*}
+Let $n\ge 5$. Put $g(0)=0$ and, for $1\le j\le n-3$, $g(j)=\bin{n-1}{2}-\bin{n-j}{2}+n-j$. Then
+$0=g(0)<g(1)<\dots<g(n-3)=\binom{n-1}{2}$, and for every $j\in\{0,1,\dots,n-4\}$ and every $k$ with
+\[
+  g(j)\;\le\;2^{n-1}-k\;<\;g(j+1)\qquad\text{we have}\qquad L(n,k)=2j .
+\]
+\end{theorem*}
+
+\paragraph{Tools.} The proof uses two known facts, T1 and T2, and an inequality T3 that is proved here.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item[\textbf{T1}] (forest bound; Huang \cite{huang}, as used in \cite[App.~D.1]{orland}). For $n\ge5$ every snakepit in
+$Q_n$ has at most $2^{n-1}$ vertices: any set of more than $2^{n-1}$ vertices contains a vertex with at least
+$\sqrt n>2$ neighbours in the set.
+\item[\textbf{T2}] (Harper's vertex-isoperimetric theorem \cite{harper}; a short proof is in \cite{ff}). Every set $Y$ of $s$ vertices of $Q_d$ has
+$|N[Y]|\ge|N[C_s]|$, so $|N[Y]|-|Y|\ge h_d(s)$.
+\item[\textbf{T3}] (the tail inequality; the repository's \texttt{src/tail\_bound.py} evaluates it for $n=8,9$).
+Let $n\ge5$, let $S$ be a snakepit in $Q_n$ with $e\ge1$ edges and $k$ components, and let $X$ be the smaller of its
+even part $A$ and odd part $B$. Then $\lceil e/2\rceil\le|X|\le 2^{n-2}$ and $2^{n-1}-k\ge h_{n-1}(|X|)$.\\
+\emph{Proof.} Each edge of $S$ joins $A$ to $B$ and each vertex lies on at most 2 of them, so $e\le2|A|$ and
+$e\le2|B|$; with T1, $|X|\le|S|/2\le2^{n-2}$. Say $X=B$. $N(B)$ lies in the even class, and each vertex of
+$N(B)\cap A$ is the $A$-end of an edge of $S$, so $|N(B)\cap A|\le e$. As $A\cup N(B)$ fits in the even class,
+$|A|\le2^{n-1}-|N(B)|+e$, hence $k=|A|+|B|-e\le2^{n-1}-(|N(B)|-|B|)$. Deleting the last coordinate maps the even class
+and the odd class each one-to-one onto $\{0,1\}^{n-1}$ (so $|Y|=|B|$ below), and maps $N(B)$ onto $N[Y]$, where $Y$ is the image of $B$ (a neighbour of $b\in B$
+differs from $b$ in one coordinate: if it is the last, its image is the image of $b$; otherwise its image is a
+neighbour of the image of $b$, and every such neighbour arises). So $|N(B)|-|B|=|N[Y]|-|Y|\ge h_{n-1}(|B|)$ by T2.
+\hfill$\square$
+\end{itemize}
+
+\noindent Beyond T1--T3, the proof uses only counting: binomial coefficients and one double-counting argument
+(Lemma~\ref{lem:shadow}).
+
+\section{Conventions, and the idea of the proof}
+
+\paragraph{Notation.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Strings in $\{0,1\}^d$ are added coordinatewise modulo~$2$. $\zero$ is the all-zero string and $e_i$ is the string
+  whose only $1$ is at coordinate $i$. For any string $x$, $x+e_i$ is $x$ with coordinate $i$ flipped, so the neighbours of
+  $x$ in $Q_d$ are exactly $x+e_1,\dots,x+e_d$: every vertex has $d$ neighbours, and a neighbour of $x$ has weight
+  $|x|-1$ or $|x|+1$.
+  \item $W_\ell=\{x:|x|=\ell\}$ is the \emph{layer} of weight $\ell$; $|W_\ell|=\binom d\ell$.
+  $B_r=W_0\cup W_1\cup\dots\cup W_r$ is the set of strings of weight at most $r$ (the Hamming ball of radius $r$ about
+  $\zero$); $|B_r|=\sum_{i=0}^r\binom di$.
+  \item $\binom a2=a(a-1)/2$ for every integer $a\ge0$. It is $0$ for $a=0,1$, and $\binom{a+1}2-\binom a2=a$.
+  \item Throughout, $n\ge5$ and $d=n-1\ge4$. For a given $k$ we write $m=2^{n-1}-k$ (the \emph{deficit}).
+  \item A vertex of a snakepit $S$ is \emph{isolated} if it has no neighbour in $S$; it is then a component by itself.
+\end{itemize}
+
+\paragraph{Two facts about binomial coefficients.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item[(F1)] $\binom d\ell=\binom d{d-\ell}$, because complementing every coordinate (adding $(1,\dots,1)$) maps $W_\ell$
+  one-to-one onto $W_{d-\ell}$.
+  \item[(F2)] $\binom d{\ell+1}\big/\binom d\ell=\frac{d-\ell}{\ell+1}$, which is $\ge1$ exactly when
+  $\ell\le\frac{d-1}2$. So $\binom d\ell$ increases with $\ell$ up to the middle and, by (F1), decreases after it. In
+  particular $\binom d\ell\ge\binom d2$ whenever $2\le\ell\le d-2$: if $\ell\le d/2$ this is the increase from $2$ to
+  $\ell$; if $\ell> d/2$ then $\binom d\ell=\binom d{d-\ell}$ with $2\le d-\ell< d/2$.
+\end{itemize}
+
+\paragraph{The idea.}
+$L(n,k)$ is a maximum, so we must show two things: no snakepit with $k$ components has more than $2j$ edges (upper
+bound), and some snakepit with exactly $k$ components has $2j$ edges (lower bound).
+
+\emph{Upper bound.} If a snakepit had $e\ge 2j+1$ edges, T3 would give a size $s=|X|\ge j+1$ with
+$m\ge h_{n-1}(s)$. So everything reduces to a question about the single function $h_{n-1}$: is $h_{n-1}(s)\ge g(j+1)$
+for every $s$ from $j+1$ to $2^{n-2}$? The key observation is that $g$ \emph{is} the beginning of $h_{n-1}$:
+$g(j)=h_{n-1}(j)$ for $1\le j\le n-3$ (Lemma~\ref{lem:first}). On this stretch $h_{n-1}$ is increasing, and it reaches
+$\binom{n-1}2$ at $s=n-3$. What remains is to show that $h_{n-1}$ never drops below $\binom{n-1}2$ afterwards, up to
+$s=2^{n-2}$ (Lemma~\ref{lem:floor}). This is where the hypothesis $j\le n-4$ is used, and Remark~\ref{rem:stop} explains
+why the argument cannot go further.
+
+\emph{Lower bound.} The construction is the case of equality in the proof of T3. That proof bounds $k$ above by
+$2^{n-1}-(|N(B)|-|B|)$ using two inequalities: $A\cup N(B)$ fits in the even class, and each vertex of $N(B)\cap A$ is
+the end of an edge. Both are equalities if we keep \emph{every} even vertex not adjacent to $B$, and keep exactly two
+neighbours of each vertex of $B$, each adjacent to no other vertex of $B$. Taking for $B$ a set of $j$ odd vertices with
+$|N(B)|-|B|$ as small as T2 allows, namely $g(j)$, gives a snakepit with $2j$ edges and $2^{n-1}-g(j)$ components. Deleting
+isolated vertices then lowers the number of components one at a time without changing the edges, which covers the whole
+range of $k$.
+
+\section{The function \texorpdfstring{$g$}{g}}
+
+\begin{proposition}\label{prop:g}
+$g(1)=n-1$; $g(j+1)-g(j)=n-j-2$ for $1\le j\le n-4$; and $g(n-3)=\binom{n-1}2$. Consequently
+\[
+  0=g(0)<g(1)<\dots<g(n-3)=\bin{n-1}{2},
+\]
+and $g(j+1)-g(j)\le n-1$ for every $j\in\{0,\dots,n-4\}$.
+\end{proposition}
+
+\begin{proof}
+$g(1)=\binom{n-1}2-\binom{n-1}2+n-1=n-1>0=g(0)$. For $1\le j\le n-4$,
+\[
+  g(j+1)-g(j)=\Big[\bin{n-j}{2}-\bin{n-j-1}{2}\Big]-\big[(n-j)-(n-j-1)\big]=(n-j-1)-1=n-j-2\ \ge\ 2 .
+\]
+Finally $g(n-3)=\binom{n-1}2-\binom32+3=\binom{n-1}2$. The differences are $n-1$ (for $j=0$) and $n-j-2\le n-3$ (for
+$j\ge1$), all positive and at most $n-1$.
+\end{proof}
+
+\section{The boundary function \texorpdfstring{$h_d$}{h\_d}}
+
+Recall that $C_s$ is the set of the first $s$ strings of $\{0,1\}^d$ in the simplicial order and $h_d(s)=|N[C_s]|-s$.
+
+\begin{observation}\label{obs:order}
+(a) The simplicial order lists strings by weight first. Hence for every $r$ the strings of weight at most $r$ come first:
+$C_{|B_r|}=B_r$; and if $|B_r|\le s\le|B_{r+1}|$, then $C_s=B_r\cup F$, where $F$ is the set of the first $s-|B_r|$
+strings of $W_{r+1}$ in the order.
+
+(b) Within $W_1$ the order is $e_1,e_2,\dots,e_d$: for $i<i'$ the strings $e_i$ and $e_{i'}$ first differ at coordinate
+$i$, where $e_i$ has the $1$. Hence $C_s=\{\zero,e_1,\dots,e_{s-1}\}$ for $1\le s\le d+1$ (for $s=1$ this is
+$\{\zero\}$).
+\end{observation}
+
+\begin{lemma}[the first $d+1$ values]\label{lem:first}
+For $1\le s\le d+1$,
+\[
+  h_d(s)=\bin d2-\bin{d+1-s}{2}+d+1-s .
+\]
+Consequently:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+  \item with $d=n-1$: $h_{n-1}(j)=g(j)$ for $1\le j\le n-3$;
+  \item $h_d(d-2)=\binom d2$, \ $h_d(d-1)=h_d(d)=\binom d2+1$, \ $h_d(d+1)=\binom d2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Observation~\ref{obs:order}(b), $C_s=\{\zero,e_1,\dots,e_{s-1}\}$. Now $N[\{\zero\}]=\{\zero\}\cup W_1$ and, for each
+$i$, $N[\{e_i\}]=\{e_i,\zero\}\cup\{e_i+e_l:\ l\neq i\}$. Hence
+\[
+  N[C_s]=\{\zero\}\cup W_1\cup T_s ,
+\]
+where $T_s$ is the set of weight-2 strings $e_a+e_b$ ($a\ne b$) whose pair of $1$-positions $\{a,b\}$ meets
+$\{1,\dots,s-1\}$ (for $s=1$, $T_1=\emptyset$). The pairs that miss $\{1,\dots,s-1\}$ are the $2$-subsets of
+$\{s,\dots,d\}$, a set of $d+1-s$ elements, so $|T_s|=\binom d2-\binom{d+1-s}2$. The three parts have weights $0$, $1$,
+$2$, so they are disjoint, and
+\[
+  h_d(s)=|N[C_s]|-s=1+d+\bin d2-\bin{d+1-s}{2}-s ,
+\]
+which is the formula. For (i), put $d=n-1$ and $s=j$: the formula reads $\binom{n-1}2-\binom{n-j}2+n-j=g(j)$, and
+$1\le j\le n-3\le d+1$. For (ii), put $s=d-2,\,d-1,\,d,\,d+1$, where $\binom{d+1-s}2=3,1,0,0$ and $d+1-s=3,2,1,0$.
+\end{proof}
+
+\begin{lemma}[upper neighbours of a part of a layer]\label{lem:shadow}
+Let $1\le\ell\le d-1$, let $F\subseteq W_\ell$, and let $U=N(F)\cap W_{\ell+1}$ be the set of strings of weight $\ell+1$
+adjacent to some member of $F$. Then
+\[
+  (d-\ell)\,|F|\ \le\ (\ell+1)\,|U| .
+\]
+\end{lemma}
+
+\begin{proof}
+Count the pairs $(x,y)$ with $x\in F$, $y\in W_{\ell+1}$ and $x,y$ adjacent. Each $x\in F$ has exactly $d-\ell$
+neighbours of weight $\ell+1$ (flip one of its $d-\ell$ zeros), and all of them lie in $U$; so there are exactly
+$(d-\ell)|F|$ pairs. On the other hand the second entry of every pair lies in $U$, and each $y\in U$ has exactly
+$\ell+1$ neighbours of weight $\ell$ (flip one of its $\ell+1$ ones), so it is the second entry of at most $\ell+1$
+pairs. Hence the number of pairs is at most $(\ell+1)|U|$.
+\end{proof}
+
+\begin{lemma}[$h_d$ stays at or above $\binom d2$]\label{lem:floor}
+Let $d\ge4$. For every $s$ with $d-2\le s\le 2^{d-1}$,
+\[
+  h_d(s)\ \ge\ \bin d2 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $s\le d+1$, this is Lemma~\ref{lem:first}(ii). So let $d+2\le s\le 2^{d-1}$.
+
+\emph{Setting up.} Since $|B_1|=d+1<s\le 2^{d-1}<2^d=|B_d|$, there is a largest $r$ with $|B_r|\le s$, and $1\le r\le d-1$;
+then $|B_r|\le s<|B_{r+1}|$. Put $\ell=r+1$ (so $2\le\ell\le d$) and $f=s-|B_r|$, so $0\le f<\binom d\ell$. By
+Observation~\ref{obs:order}(a), $C_s=B_r\cup F$ with $F\subseteq W_\ell$ and $|F|=f$.
+
+\emph{The neighbourhood of $C_s$.} First, $N[B_r]=B_{r+1}$: a neighbour of a string of weight at most $r$ has weight at
+most $r+1$; conversely every string of weight $i$ with $1\le i\le r+1$ is adjacent to a string of weight $i-1\le r$
+(flip one of its ones), and $\zero\in B_r$. Second, a neighbour of a member of $F$ has weight $\ell-1=r$, and so lies in
+$B_r$, or weight $\ell+1=r+2$; the latter neighbours form $U=N(F)\cap W_{\ell+1}$. Hence $N[C_s]=B_{r+1}\cup U$, and the
+union is disjoint because $U\subseteq W_{r+2}$. Therefore
+\begin{equation}\label{eq:h}
+  h_d(s)=|B_{r+1}|+|U|-|B_r|-f=\bin d\ell-f+|U| .
+\end{equation}
+
+\emph{How large $\ell$ can be.} We use $s\le 2^{d-1}$. Complementation maps $B_i$ one-to-one onto
+$W_{d-i}\cup\dots\cup W_d$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item If $d=2q+1$ is odd (then $q\ge2$): $B_q$ and $W_{q+1}\cup\dots\cup W_d$ are swapped by complementation and
+  together make up $\{0,1\}^d$, so $|B_q|=2^{d-1}$.
+  \item If $d=2q$ is even (then $q\ge2$): $B_{q-1}$ and $W_{q+1}\cup\dots\cup W_d$ are swapped, and together with $W_q$ they
+  make up $\{0,1\}^d$, so $|B_{q-1}|=2^{d-1}-\frac12\binom{2q}q$ and $|B_q|=2^{d-1}+\frac12\binom{2q}q>2^{d-1}$.
+\end{itemize}
+
+\emph{Case 1: $2\ell\le d-1$.} Then $\ell\le d-1$ and $d-\ell\ge\ell+1$, so Lemma~\ref{lem:shadow} gives $|U|\ge|F|=f$,
+and \eqref{eq:h} gives $h_d(s)\ge\binom d\ell$. As $2\le\ell\le\frac{d-1}2\le d-2$, (F2) gives
+$\binom d\ell\ge\binom d2$.
+
+\emph{Case 2: $2\ell\ge d$, with $d=2q+1$ odd.} Then $2(r+1)\ge 2q+1$, so $r\ge q$. If $r>q$ then $B_r\supsetneq B_q$ and
+$|B_r|>|B_q|=2^{d-1}\ge s$, contradicting $|B_r|\le s$. So $r=q$, and $2^{d-1}=|B_q|\le s\le 2^{d-1}$ forces $s=|B_q|$,
+that is $f=0$, $F=\emptyset$ and $U=\emptyset$. By \eqref{eq:h}, $h_d(s)=\binom d{q+1}$. Since $q\ge2$ we have
+$2\le q+1\le 2q-1=d-2$, so $\binom d{q+1}\ge\binom d2$ by (F2).
+
+\emph{Case 3: $2\ell\ge d$, with $d=2q$ even.} Then $r\ge q-1$. If $r\ge q$ then $|B_r|\ge|B_q|>2^{d-1}\ge s$, a
+contradiction; so $r=q-1$, $\ell=q$, and
+\[
+  f=s-|B_{q-1}|\le 2^{d-1}-|B_{q-1}|=\tfrac12\bin{2q}{q} .
+\]
+Lemma~\ref{lem:shadow} with $\ell=q$ and $d-\ell=q$ gives $|U|\ge\frac q{q+1}f=f-\frac f{q+1}$, so by \eqref{eq:h}
+\[
+  h_d(s)\ \ge\ \bin{2q}{q}-\frac{f}{q+1}\ \ge\ \bin{2q}{q}\Big(1-\frac1{2(q+1)}\Big).
+\]
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item If $q\ge3$: $1-\frac1{2(q+1)}\ge\frac78$; by (F2), $\binom{2q}q\ge\binom{2q}3$ (as $3\le q$); and
+  $\binom{2q}3=\binom{2q}2\cdot\frac{2q-2}3\ge\frac43\binom{2q}2$. So
+  $h_d(s)\ge\frac78\cdot\frac43\binom{2q}2=\frac76\binom d2>\binom d2$.
+  \item If $q=2$, i.e.\ $d=4$: here $r=1$, $|B_1|=5$, $s\in\{6,7,8\}$ and $f=s-5\in\{1,2,3\}$. The first three strings of
+  $W_2$ in the simplicial order are $1100,\ 1010,\ 1001$ (each pair first differs at a coordinate where the earlier one
+  has the $1$, and $1001$ precedes the strings $0110,0101,0011$ at coordinate~1). Their upper neighbours are: for
+  $F=\{1100\}$, $U=\{1110,1101\}$; for $F=\{1100,1010\}$ and for $F=\{1100,1010,1001\}$, $U=\{1110,1101,1011\}$. So
+  $|U|\ge f$ in each case, and \eqref{eq:h} gives $h_4(s)\ge\binom42$. (The values are $h_4(6),h_4(7),h_4(8)=7,7,6$.)
+\end{itemize}
+In every case $h_d(s)\ge\binom d2$.
+\end{proof}
+
+\begin{corollary}\label{cor:key}
+Let $n\ge5$, let $1\le t\le n-3$, and let $t\le s\le 2^{n-2}$. Then $h_{n-1}(s)\ge g(t)$.
+\end{corollary}
+
+\begin{proof}
+Put $d=n-1\ge4$, so $2^{n-2}=2^{d-1}$. If $s\le n-3$, then $h_{n-1}(s)=g(s)\ge g(t)$ by Lemma~\ref{lem:first}(i) and
+because $g$ is increasing (Proposition~\ref{prop:g}). If $s\ge n-3=d-2$, then Lemma~\ref{lem:floor} and
+Proposition~\ref{prop:g} give $h_{n-1}(s)\ge\binom{n-1}2=g(n-3)\ge g(t)$.
+\end{proof}
+
+\section{The upper bound \texorpdfstring{$L(n,k)\le 2j$}{L(n,k) <= 2j}}
+
+\begin{proposition}\label{prop:upper}
+Let $n\ge5$, $0\le j\le n-4$, and let $k$ satisfy $g(j)\le 2^{n-1}-k<g(j+1)$. Then every snakepit in $Q_n$ with exactly
+$k$ components has at most $2j$ edges.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be a snakepit in $Q_n$ with $k$ components and $e$ edges, and suppose $e\ge 2j+1$. Then $e\ge1$, so T3 applies:
+the smaller part $X$ of $S$ has $s=|X|$ with
+\[
+  \lceil e/2\rceil\le s\le 2^{n-2}\qquad\text{and}\qquad 2^{n-1}-k\ \ge\ h_{n-1}(s).
+\]
+Since $e\ge 2j+1$, $\lceil e/2\rceil\ge j+1$, so $j+1\le s\le 2^{n-2}$. Corollary~\ref{cor:key} with $t=j+1$ (which lies
+in $\{1,\dots,n-3\}$ because $0\le j\le n-4$) gives $h_{n-1}(s)\ge g(j+1)$. Hence $2^{n-1}-k\ge g(j+1)$, contradicting
+the hypothesis $2^{n-1}-k<g(j+1)$. So $e\le 2j$.
+\end{proof}
+
+\section{The lower bound \texorpdfstring{$L(n,k)\ge 2j$}{L(n,k) >= 2j}: a construction}
+
+Let $\Ev$ denote the even class of $Q_n$ (strings of even weight). The construction below is the star construction of
+the table of \cite{orland} (source \texttt{star m=$j$} in its row $n=9$, whose odd part is $j$ unit vectors), written
+for every $n$; the new part of the Theorem is the matching upper bound of Section~4.
+
+\begin{proposition}\label{prop:construction}
+Let $n\ge5$ and $0\le j\le n-4$. There is a snakepit $P_j$ in $Q_n$ with exactly $2j$ edges and exactly $2^{n-1}-g(j)$
+components, at least $\binom n4$ of which are isolated vertices.
+\end{proposition}
+
+\begin{proof}
+\emph{The set.} Let $B=\{e_1,\dots,e_j\}$ (empty if $j=0$); these are odd strings of weight $1$, and $N(B)\subseteq\Ev$.
+For $1\le i\le j$ let
+\[
+  u_i=e_i+e_{n-1},\qquad v_i=e_i+e_n .
+\]
+Since $i\le j\le n-4<n-1$, these are even strings of weight $2$ with $1$-positions $\{i,n-1\}$ and $\{i,n\}$; all $2j$ of
+these pairs are different, so the $2j$ strings are distinct. Each $u_i$ and $v_i$ is adjacent to $e_i$, so lies in
+$N(B)$. Put
+\[
+  A=\big(\Ev\setminus N(B)\big)\cup\{u_i,v_i:\ 1\le i\le j\},\qquad P_j=A\cup B .
+\]
+
+\emph{Its edges.} Every edge of $Q_n$ joins an even string to an odd one, and the odd strings in $P_j$ are exactly those
+of $B$. So every edge of $P_j$ joins some $e_i$ to a vertex of $A$. The neighbours of $e_i$ in $Q_n$ are $\zero$ and the
+strings $e_i+e_l$ ($l\ne i$); all lie in $N(B)$, so those in $A$ are among the $u$'s and $v$'s. Now $e_i+e_l=u_{i'}$
+means $\{i,l\}=\{i',n-1\}$, and since $i,i'\le j<n-1$ this forces $i'=i$ and $l=n-1$; likewise $e_i+e_l=v_{i'}$ forces
+$i'=i$, $l=n$. So the neighbours of $e_i$ in $P_j$ are exactly $u_i$ and $v_i$, and the edges of $P_j$ are exactly
+\[
+  e_iu_i,\quad e_iv_i\qquad(1\le i\le j),
+\]
+which are $2j$ edges.
+
+\emph{It is a snakepit.} By the list of edges, $P_j$ consists of the $j$ disjoint paths $u_i - e_i - v_i$ (three vertices,
+two edges each) and the vertices of $\Ev\setminus N(B)$, each of which has no neighbour in $P_j$. Every vertex has at
+most $2$ neighbours in $P_j$ and there is no cycle, so $P_j$ is a snakepit, with
+\[
+  j+|\Ev\setminus N(B)|=j+2^{n-1}-|N(B)|
+\]
+components, of which the $|\Ev\setminus N(B)|$ vertices outside the paths are isolated.
+
+\emph{Counting.} If $j=0$, then $N(B)=\emptyset$ and the number of components is $2^{n-1}=2^{n-1}-g(0)$. If $j\ge1$,
+\[
+  N(B)=\{\zero\}\cup\{e_a+e_b:\ a\ne b,\ \{a,b\}\cap\{1,\dots,j\}\neq\emptyset\},
+  \qquad |N(B)|=1+\bin n2-\bin{n-j}2 ,
+\]
+since the pairs $\{a,b\}$ missing $\{1,\dots,j\}$ are the $2$-subsets of an $(n-j)$-element set. Using
+$\binom n2=\binom{n-1}2+n-1$,
+\[
+  |N(B)|-j=1+\bin{n-1}2+(n-1)-\bin{n-j}2-j=\bin{n-1}2-\bin{n-j}2+n-j=g(j),
+\]
+so the number of components is $2^{n-1}-(|N(B)|-j)=2^{n-1}-g(j)$.
+
+\emph{Isolated vertices.} $N(B)$ contains only strings of weight $0$ and $2$, so every string of weight $4$ (an even
+string; $n\ge4$) lies in $\Ev\setminus N(B)$ and is an isolated vertex of $P_j$. There are $\binom n4$ of them.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Let $n\ge5$, $0\le j\le n-4$, and let $k$ satisfy $g(j)\le 2^{n-1}-k<g(j+1)$. Then there is a snakepit in $Q_n$ with
+exactly $k$ components and exactly $2j$ edges. In particular $L(n,k)\ge 2j$.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=(2^{n-1}-k)-g(j)$. By the hypothesis and Proposition~\ref{prop:g},
+$0\le\delta\le g(j+1)-g(j)-1\le n-2$. The snakepit $P_j$ of Proposition~\ref{prop:construction} has at least
+$\binom n4$ isolated vertices, and $\binom n4=\frac n4\binom{n-1}3\ge\frac n4\binom43=n>\delta$ for $n\ge5$. Delete
+$\delta$ isolated vertices from $P_j$. Deleting an isolated vertex removes no edge and changes no other vertex's
+neighbours, so the result is still a snakepit, still has $2j$ edges, and has exactly one component fewer for each deleted
+vertex: $2^{n-1}-g(j)-\delta=k$ components.
+\end{proof}
+
+\section{Conclusion}
+
+\begin{theorem}
+Let $n\ge5$. Then $0=g(0)<g(1)<\dots<g(n-3)=\binom{n-1}2$, and for every $j\in\{0,1,\dots,n-4\}$ and every $k$ with
+$g(j)\le 2^{n-1}-k<g(j+1)$ we have $L(n,k)=2j$.
+\end{theorem}
+
+\begin{proof}
+The chain of inequalities is Proposition~\ref{prop:g}. For $j$ and $k$ as stated, Proposition~\ref{prop:lower} gives a
+snakepit with exactly $k$ components and $2j$ edges, so $L(n,k)$ is defined and $L(n,k)\ge2j$; Proposition~\ref{prop:upper}
+gives $L(n,k)\le 2j$.
+\end{proof}
+
+Since the intervals $[g(j),g(j+1))$ for $j=0,\dots,n-4$ partition $[0,\binom{n-1}2)$, this determines $L(n,k)$ for all
+$k$ with $2^{n-1}-\binom{n-1}2<k\le 2^{n-1}$, the last $\binom{n-1}2$ entries of each row of the table. For $n=8,9$
+these are 21 and 28 entries, of which the table of \cite{orland} gave 47 only as lower bounds.
+
+\begin{remark}[where the argument stops; not part of the proof]\label{rem:stop}
+Extend the formula to $j=n-2$: $g(n-2)=\binom{n-1}2-\binom22+2=\binom{n-1}2+1$. The next case of the pattern would be the
+single deficit $m=\binom{n-1}2=g(n-3)$, with claimed value $L(n,2^{n-1}-\binom{n-1}2)=2(n-3)$. The construction still
+works there ($P_{n-3}$ is defined, since $u_i,v_i$ only need $i<n-1$), giving $L(n,2^{n-1}-\binom{n-1}2)\ge2(n-3)$; for
+$n=9$ this is the table's $L(9,228)\ge12$. But the upper bound would need $h_{n-1}(s)\ge\binom{n-1}2+1$ for all $s$ from
+$n-2$ to $2^{n-2}$, and Lemma~\ref{lem:first}(ii) shows $h_{n-1}(n)=\binom{n-1}2$ (here $C_n=B_1$ is the whole ball of
+radius~1). So T3 cannot exclude a snakepit with $2^{n-1}-\binom{n-1}2$ components whose smaller part has $n$ vertices,
+which T3 would allow to have up to $2n$ edges, so T3 no longer gives a matching upper bound there.
+\end{remark}
+
+\section{Computer checks}
+
+The files \texttt{proofs/tail/check.py} and \texttt{proofs/tail/q5brute.c} of the repository were run on 1 December
+2026, and every check passed:
+\begin{enumerate}[itemsep=1pt]
+  \item $h_d(s)$ computed from its definition (the simplicial order built by sorting) for $3\le d\le14$ and every $s$:
+  the values $h_3(1),\dots,h_3(8)=3,4,4,3,3,2,1,0$ are reproduced; the formula of Lemma~\ref{lem:first} holds for $1\le s\le d+1$;
+  the inequality of Lemma~\ref{lem:floor} holds for $4\le d\le 14$, with minimum exactly $\binom d2$.
+  \item For $5\le n\le15$: $g$ is increasing, $g(n-3)=\binom{n-1}2$, $g(j)=h_{n-1}(j)$, and, for every $j\le n-4$,
+  the minimum of $h_{n-1}(s)$ over $j+1\le s\le 2^{n-2}$ is at least $g(j+1)$ (the inequality used in
+  Proposition~\ref{prop:upper}).
+  \item For $5\le n\le 9$ the values given by the theorem coincide with the table of \cite{orland} in this range.
+  \item The construction of Propositions~\ref{prop:construction}--\ref{prop:lower} was built and checked (snakepit,
+  exactly $k$ components, exactly $2j$ edges) for every $(n,j,k)$ in the theorem's range with $5\le n\le12$.
+  \item Independently of T1--T3: every snakepit of $Q_5$ splits into two snakepits of $Q_4$ (its parts with last
+  coordinate $0$ and $1$), so all of them were enumerated from the $14{,}911$ snakepits of $Q_4$. There are
+  $64{,}233{,}113$ snakepits in $Q_5$; the largest has $16$ vertices (T1 for $n=5$); $L(5,k)=0$ for $13\le k\le16$ and
+  $L(5,11)=L(5,12)=2$, as the theorem says; and $L(5,1)=13$, the known snake-in-the-box length in $Q_5$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{ff} P. Frankl and Z. F\"uredi, A short proof for a theorem of Harper about Hamming-spheres, \emph{Discrete
+Math.} \textbf{34} (1981) 311--313.
+\bibitem{harper} L.~H. Harper, Optimal numberings and isoperimetric problems on graphs, \emph{J. Combin. Theory}
+\textbf{1} (1966) 385--393.
+\bibitem{huang} H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, \emph{Ann. of
+Math.} \textbf{190} (2019) 949--955.
+\bibitem{orland} P. Orland, L. Fagan, M. Tarquini, D. Passaro, M. Manko, E. Heyes, A. Gruen, G. Butbaia, J. Tan and
+S. Gukov, New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction, arXiv:2607.15270 (v3, 2026).
+\end{thebibliography}
+
+\end{document}

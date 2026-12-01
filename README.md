@@ -11,7 +11,8 @@ components, and $\Lambda(n)=\max_k L(n,k)$. The table gives $\Lambda(n)$ exactly
 $n=8,9$; its central open question is whether a disjoint pair in $Q_8$ can beat density $13/32$, which needs
 $\Lambda(8)\ge 105$.
 
-**For anyone using the table as a benchmark for search methods.** The 47 entries proved exact below are ground truth:
+**For anyone using the table as a benchmark for search methods.** The entries proved exact below (the last
+$\binom{n-1}{2}$ of every row) are ground truth:
 a learned construction can be scored against the true optimum there, not only against the previous record. Every
 entry improved here was one the table had derived from a neighbouring cell by an elementary move, so those entries
 are easy targets and say little about a method's strength. And the open part of $\Lambda(8)=104$ is a concrete case
@@ -32,13 +33,20 @@ computed directly in the paper was improved.
 
 The full list (previous value and its source in the table, new value, gain) is `results/table.md`.
 
-**2. Exact values in the tail of the table.** For $108\le k\le 127$, $L(8,k)$ equals the table value, and for
-$229\le k\le 255$, $L(9,k)$ equals the table value (47 cells that were lower bounds). The proof is a short counting
+**2. Exact values in the tail of the table, in every dimension.** For every $n\ge5$ the last $\binom{n-1}{2}$ entries
+of row $n$ are exact. Put $g(0)=0$ and $g(j)=\binom{n-1}{2}-\binom{n-j}{2}+n-j$ for $1\le j\le n-3$; then
+$L(n,k)=2j$ whenever $g(j)\le 2^{n-1}-k<g(j+1)$, for $0\le j\le n-4$. For $n=8,9$ this makes 47 entries exact that the
+table gave as lower bounds ($108\le k\le 127$ in $Q_8$, $229\le k\le 255$ in $Q_9$). The upper bound is a counting
 argument: split the pit into its even- and odd-weight vertices; since $Q_n$ is bipartite and degrees are at most 2,
 the smaller side $X$ has at least $e/2$ vertices; its neighbourhood lies in the other parity class, which the pit
 already fills up to the forest bound, so $k\le 2^{n-1}-(|N(X)|-|X|)$; Harper's vertex-isoperimetric theorem bounds
-$|N(X)|-|X|$ from below. The full proof and the computation are in `src/tail_bound.py`. For $112\le k\le 127$ the same
-bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
+$|N(X)|-|X|$ from below, and a double-counting estimate shows the bound is never weaker than $g(j+1)$ in this range.
+The lower bound is the table's own star construction (source `star m=j` in row 9 of `master_table.csv`): $j$ vertices
+of weight 1, each with two private neighbours, plus every even vertex not adjacent to them; deleting isolated vertices
+reaches every $k$ in between. The new part is the matching upper bound. The proof is `proofs/tail/tail_every_n.pdf`; `src/tail_bound.py` evaluates the
+bound for $n=8,9$, `proofs/tail/check.py` checks the lemmas and the construction numerically, and
+`proofs/tail/q5brute.c` enumerates all 64,233,113 snakepits of $Q_5$ as an independent check. For $112\le k\le 127$
+the $Q_8$ bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
 
 **3. Towards $\Lambda(8)=104$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$, $\Lambda(8)=104$ is equivalent to
 $L(8,k)\le 104$ for $k=2,\dots,23$. We proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
@@ -96,7 +104,8 @@ or pass `--table PATH` to its `Snakepits/master_table.csv`.
 - New lower bounds: `python3 verify.py results/improved_n8.jsonl results/improved_n9.jsonl` (it checks each vertex
   list directly and compares with the table).
 - Exact tail values: `python3 src/tail_bound.py` (includes a brute-force self-check of the isoperimetric function in
-  small dimensions).
+  small dimensions). For every dimension, the proof is `proofs/tail/tail_every_n.pdf`; its numerical checks are
+  `python3 proofs/tail/check.py` and `cc -O2 proofs/tail/q5brute.c -o q5brute && ./q5brute`.
 - $L(8,22)\le 104$ and $L(8,23)\le 104$: `src/cube3.py` lists the sub-cases, `src/cubecheck3.py` re-derives the list independently,
   `src/conquer3.py` solves them (PySAT); the solver log of every sub-case is in `proofs/`.
 
@@ -111,9 +120,10 @@ or pass `--table PATH` to its `Snakepits/master_table.csv`.
 
 ## Tools
 
-The code was written and run with an AI coding agent (Claude Code). I chose the problem and the approaches to try, and
-checked every result. The counting argument for the tail cells was proposed by the agent while it cross-checked the
-solver's bounds.
+The code was written and run with an AI coding agent (Claude Code). I chose the problem and the approaches for the solver and
+search work, and checked those results. The tail result came from the agents: the counting argument was
+proposed while cross-checking the solver's bounds, the closed form for every dimension was found from the table, and
+its proof was written by an agent and checked by a second agent and by the scripts in `proofs/tail/`.
 
 ## References
 
