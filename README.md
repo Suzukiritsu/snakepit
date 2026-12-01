@@ -48,8 +48,7 @@ are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on b
 $e(A)\le L(7,k_A)$ by the paper's exact $Q_7$ values. Every integer combination of
 $(e, c_0, |A|, e(A), |B|, e(B))$ allowed by these relations is one sub-case (260 for $k=22$, 91 for $k=23$), and each
 was shown infeasible by a SAT solver (Glucose 4.2, one core per sub-case; the slowest took 3.3 hours).
-A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints) re-proved 349 of the 351
-sub-cases; the other two were still running after two hours when this was written.
+A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints) re-proved all 351 sub-cases.
 
 The cases $k=2,\dots,21$ remain: 34,321 sub-cases. On a uniform random sample of 100 of them, each given 4 hours on
 one core, 41 were proved infeasible (in under 3 minutes to 3.8 hours) and 59 reached the limit (95% interval for that
@@ -72,10 +71,9 @@ solve time, a time-out ranking slowest. The answer is mostly negative.
   42% of the time against 79% for the trivial rule; fitted the other way round, it ties the trivial rule (53%). A
   depth-2 decision tree is right 45% of the time against 79% one way, and 60% against 53% the other way: a small gain
   in one direction only.
-- The second solver setup (CaDiCaL, without the symmetry constraints) ranks the sub-cases differently: on the 349
-  sub-cases of $k=22, 23$ that both solvers finished,
-  the Spearman correlation between the Glucose and CaDiCaL times is $-0.17$, and the two sub-cases CaDiCaL had not
-  finished after two hours took Glucose 5 and 7 minutes.
+- The second solver setup (CaDiCaL, without the symmetry constraints) ranks the sub-cases differently: on the 351
+  sub-cases of $k=22, 23$, the Spearman correlation between the Glucose and CaDiCaL times is $-0.18$; for example, two
+  sub-cases that Glucose solved in 5 and 7 minutes took CaDiCaL more than two hours.
 
 So the difficulty of a sub-case is not visible in its simple counts, and which sub-cases are hard changes with the
 solver and the encoding (the jobs also ran on several CPU types of a shared cluster, so small time differences are

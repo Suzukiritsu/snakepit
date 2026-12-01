@@ -717,7 +717,9 @@ n8k22.E105.c13.kA19.eA45,k22,cadical,22,105,19,16,13,45,47,64,63,0,1,0,1,2,UNSAT
 n8k22.E105.c13.kA20.eA43,k22,cadical,22,105,20,15,13,43,49,63,64,1,0,1,0,6,UNSAT,521.12,0,21600.0,264,medium,medium-dy-medium-8cpu-64g
 n8k22.E105.c13.kA20.eA44,k22,cadical,22,105,20,15,13,44,48,64,63,0,1,0,1,4,UNSAT,645.91,0,21600.0,265,medium,medium-dy-medium-8cpu-64g
 n8k22.E105.c13.kA21.eA42,k22,cadical,22,105,21,14,13,42,50,63,64,1,0,1,0,8,UNSAT,377.69,0,21600.0,266,largespot,largespot-dy-large-8cpu-128g
+n8k22.E105.c13.kA21.eA43,k22,cadical,22,105,21,14,13,43,49,64,63,0,1,0,1,6,UNSAT,7878.11,0,21600.0,267,medium,medium-dy-medium-8cpu-16g
 n8k22.E105.c13.kA22.eA41,k22,cadical,22,105,22,13,13,41,51,63,64,1,0,1,0,10,UNSAT,378.46,0,21600.0,268,largespot,largespot-dy-large-8cpu-128g
+n8k22.E105.c13.kA22.eA42,k22,cadical,22,105,22,13,13,42,50,64,63,0,1,0,1,8,UNSAT,7782.38,0,21600.0,269,medium,medium-dy-medium-8cpu-16g
 n8k22.E105.c13.kA23.eA40,k22,cadical,22,105,23,12,13,40,52,63,64,1,0,1,0,12,UNSAT,390.07,0,21600.0,270,largespot,largespot-dy-large-8cpu-128g
 n8k22.E105.c13.kA23.eA41,k22,cadical,22,105,23,12,13,41,51,64,63,0,1,0,1,10,UNSAT,7370.74,0,21600.0,271,medium,medium-dy-medium-8cpu-16g
 n8k22.E105.c13.kA24.eA40,k22,cadical,22,105,24,11,13,40,52,64,63,0,0,0,1,12,UNSAT,6411.3,0,21600.0,272,largespot,largespot-dy-large-8cpu-64g
