@@ -45,17 +45,20 @@ $L(8,k)\le 104$ for $k=2,\dots,23$. We proved it for the two largest values of $
 (no snakepit in $Q_8$ with 22 or 23 components has 105 edges). The proof splits along the least-used coordinate, as
 the paper does for $Q_7$: with $c_0$ the number of edges along that coordinate, $e = e(A)+e(B)+c_0$, the two halves
 are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on both sides ($c_0\le 2k_A, 2k_B$), and
-$e(A)\le L(7,k_A)$ by the paper's exact $Q_7$ values. Every integer combination of
+$e(A)\le L(7,k_A)$, which the split bounds by the paper's exact values $L(7,1),\dots,L(7,8)$ and, for $k_A\ge 9$,
+by $\min(52, 64-k_A)$ (from $\Lambda(7)=52$ and the forest bound). Every integer combination of
 $(e, c_0, |A|, e(A), |B|, e(B))$ allowed by these relations is one sub-case (260 for $k=22$, 91 for $k=23$), and each
 was shown infeasible by a SAT solver (Glucose 4.2, one core per sub-case; the slowest took 3.3 hours).
 A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints) re-proved all 351 sub-cases.
+The same pipeline does not yet re-prove the paper's $L(7,4)\le 52$ quickly: of its 68 sub-cases, 30 were proved and
+38 reached a two-hour limit (`proofs/results/v3_n7_k4_*`).
 
 The cases $k=2,\dots,21$ remain: 34,321 sub-cases. On a uniform random sample of 100 of them, each given 4 hours on
 one core, 41 were proved infeasible (in under 3 minutes to 3.8 hours) and 59 reached the limit (95% interval for that
 share: 49–68%). Counting every time-out as only 4 hours, the sample puts the rest of the proof at
 more than 90,000 core-hours, far more computing time than I have. The hard sub-cases sit mostly at small $k$: 26 of the 30 sampled sub-cases with
 $k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
-observation, not one of the pre-registered tests below).
+observation, not one of the tests fixed in advance below).
 
 **4. Which sub-cases are hard?** A small analysis was fixed in a script and committed (`analysis/hardness.py`,
 commit 44553e4) before the per-sub-case solve times were downloaded or examined; the data are in
