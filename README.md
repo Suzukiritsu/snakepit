@@ -81,11 +81,19 @@ noise). A policy that learns how to split would need to be trained with the solv
 
 ## How to check
 
-- New lower bounds: `python3 verify.py results/improved_n8.jsonl results/improved_n9.jsonl` (standard library only;
-  it checks each vertex list directly and compares with the table; clone the source repository into
-  `third_party/Snake-in-the-Box` or pass `--table PATH` to its `master_table.csv`).
-- Exact tail values: `python3 src/tail_bound.py` (standard library only; includes a brute-force self-check of the
-  isoperimetric function in small dimensions).
+The first two checks read the table from the source repository and use the Python standard library only. Either clone
+it once (about 45 MB):
+
+```
+git clone https://github.com/Math-AI-Caltech/Snake-in-the-Box third_party/Snake-in-the-Box
+```
+
+or pass `--table PATH` to its `Snakepits/master_table.csv`.
+
+- New lower bounds: `python3 verify.py results/improved_n8.jsonl results/improved_n9.jsonl` (it checks each vertex
+  list directly and compares with the table).
+- Exact tail values: `python3 src/tail_bound.py` (includes a brute-force self-check of the isoperimetric function in
+  small dimensions).
 - $L(8,22)\le 104$ and $L(8,23)\le 104$: `src/cube3.py` lists the sub-cases, `src/cubecheck3.py` re-derives the list independently,
   `src/conquer3.py` solves them (PySAT); the solver log of every sub-case is in `proofs/`.
 
