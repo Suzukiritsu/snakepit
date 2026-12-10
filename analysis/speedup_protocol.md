@@ -107,7 +107,7 @@ Kissat the 16 GB one.
 
 (none yet)
 
-## Result (job 335872389, finished by 23:10 UTC on 10 Dec; 74.4 core-hours)
+## Result (job 335872389, finished by 23:10 UTC on 10 Dec; about 80 core-hours of solve time)
 
 All 84 runs on 16 GB smallspot nodes (host names `smallspot-dy-small-1cpu-16g-*`), all on Intel Xeon Platinum
 8375C CPUs.
