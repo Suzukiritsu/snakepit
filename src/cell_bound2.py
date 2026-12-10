@@ -26,7 +26,7 @@ from pysat.card import CardEnc, EncType
 from pysat.formula import IDPool
 from pysat.solvers import Solver
 
-LAMBDA = {1: 1, 2: 2, 3: 4, 4: 7, 5: 13, 6: 26, 7: 52}
+LAMBDA = {1: 1, 2: 2, 3: 4, 4: 7, 5: 13, 6: 26, 7: 52, 8: 104}   # 8: Lambda(8) <= 104, assumed; read only when n = 9 (subcubes have d <= n - 1)
 
 
 def unary(pool, cls, lits):

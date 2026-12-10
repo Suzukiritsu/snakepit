@@ -13,3 +13,9 @@ Question: how far is Λ(9) = 208 from the brute-force method that is settling Λ
   sub-case needs more than 2 h, so the split needs more than 311,000 core-hours (155,720 × 2 h), and that the
   exact-share 95% interval for sub-cases solvable in 2 h is [0, 26%].
 - No claim about any n = 9 value follows from this sample.
+
+## Change before any result (10 Dec, 23:15 UTC)
+
+The first submission (job 335873332) failed in the model build for every case (KeyError: the subcube limit table
+had no entry for 8-dimensional subcubes, which the n = 9 model needs). The table now has Λ(8) <= 104, the same
+assumption as the half bound above; n = 8 runs never read it. Resubmitted unchanged otherwise.
