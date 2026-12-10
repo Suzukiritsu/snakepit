@@ -14,7 +14,7 @@ Question: how far is Λ(9) = 208 from the brute-force method that is settling Λ
   exact-share 95% interval for sub-cases solvable in 2 h is [0, 26%].
 - No claim about any n = 9 value follows from this sample.
 
-## Change before any result (10 Dec, 23:15 UTC)
+## Change before any result (10 Dec, 23:12 UTC)
 
 The first submission (job 335873332) failed in the model build for every case (KeyError: the subcube limit table
 had no entry for 8-dimensional subcubes, which the n = 9 model needs). The table now has Λ(8) <= 104, the same
