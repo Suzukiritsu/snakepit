@@ -106,3 +106,21 @@ Kissat the 16 GB one.
 ## Changes after seeing data
 
 (none yet)
+
+## Result (job 335872389, finished by 23:10 UTC on 10 Dec; 74.4 core-hours)
+
+All 84 runs on 16 GB smallspot nodes (host names `smallspot-dy-small-1cpu-16g-*`), all on Intel Xeon Platinum
+8375C CPUs.
+
+| | Proved in 2 h | Time-outs | Total, time-outs at 7,200 s | Median | Max |
+|---|---|---|---|---|---|
+| Candidate (Kissat), all 68 | 50 | 18 | 59.2 core-h (lower bound) | 2,202 s | time-out |
+| Candidate (Kissat), the paired 16 | 12 | 4 | 15.2 core-h (lower bound) | 2,564 s | time-out |
+| Baseline (published set-up), the paired 16 | 8 | 8 | 21.3 core-h (lower bound) | 6,227 s | time-out |
+
+- Both set-ups have time-outs on the paired 16, so by the rule above no single speed-up factor is given. The ratio
+  of the lower-bound totals is 1.40.
+- **Not a real speed-up by the protocol**: the candidate's total is not at most half the baseline's. It proves 4 more
+  of the paired 16 and is never meaningfully slower (one sub-case: 21 s against 20 s).
+- For reference only (different hardware, so not a paired comparison): the published run proved 30 of the 68 at 2 h
+  on the shared medium nodes; the candidate proves 50 of 68 on 16 GB spot nodes.
