@@ -40,7 +40,7 @@ single figure.
 - **Sampling error with 60 draws.** Shown by the bootstrap interval.
 - **The order of k is ignored.** Small k may be harder; the per-k counts are shown.
 
-## Changes before any result of the sample was seen (10 Dec, ~22:45 UTC)
+## Changes before any result of the sample was seen (10 Dec, ~22:38 UTC)
 
 - **Target population** is now the 3,045 sub-cases with E = 105 for k = 2..17 (exact-E reduction, adopted by Zefan
   the same evening; `cube3.py --exactE`, checked by `cubecheck3.py --q7tail48 --exactE`). Reason: only these will be
