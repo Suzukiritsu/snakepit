@@ -27,12 +27,23 @@ sys.path.insert(0, os.path.dirname(__file__))
 import cell_bound4  # noqa: E402
 from conquer3 import check_witness  # noqa: E402
 
+def cpu_model():
+    try:
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return "unknown"
+
+
 CONFIGS = {
     "v3": dict(parity=False, rows=()),
     "par": dict(parity=True, rows=()),
     "rows45": dict(parity=False, rows=(4, 5)),
     "rows456": dict(parity=False, rows=(4, 5, 6)),
     "parrows45": dict(parity=True, rows=(4, 5)),
+    "ties": dict(parity=False, rows=(), ties=True),
 }
 
 
@@ -69,7 +80,7 @@ def main():
     build_s = time.time() - t0
     rec = {"id": a.id, "config": a.config + ("+q" if a.quarter else ""), "solver": a.solver, "limit": a.limit,
            "build_s": round(build_s, 1), "vars": m["pool"].top, "clauses": len(m["cls"]) + len(units),
-           "host": socket.gethostname()}
+           "host": socket.gethostname(), "cpu": cpu_model()}
     qcubes = []
     if a.quarter:
         from cube2 import count_assumptions

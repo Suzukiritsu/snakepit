@@ -69,7 +69,39 @@ is reported as "at least". When both have time-outs, the counts and totals are r
 
 ## Candidate
 
-(filled in from the screening, before the measurement is submitted)
+The candidate is model v3, unchanged, solved by Kissat 4.0.4 as bundled in PySAT 1.9, with the sub-case given as unit
+clauses (`--config v3 --solver kissat404 --units clauses`). It was chosen by the rule above.
+
+Screening totals over 10 sub-cases, 30-minute limit, time-outs counted at 1,800 s (jobs 335872051 and 335872129;
+20.8 core-hours in all):
+
+| Set-up | Total (s) | Time-outs |
+|---|---|---|
+| Kissat, unit clauses | 8,724 | 3 |
+| CaDiCaL 1.9.5, unit clauses | 8,918 | 3 |
+| Glucose, unit clauses | 10,275 | 4 |
+| Glucose, assumptions (the published set-up) | 12,139 | 4 |
+| Glucose + parity | 12,475 | 5 |
+| Glucose + exact-row subcube bounds | 15,383 | 7 |
+
+The second-level split finished on 2 sub-cases, both slower than unsplit, and its job was cancelled. The screening
+ratio of about 1.4 is below the 2x bar and is confounded by node type: the Glucose runs got the 8 GB node type and
+Kissat the 16 GB one.
+
+## Changes made before the measurement, after the screening
+
+1. **The baseline runs on a fixed random 16 of the 68 sub-cases, not all 68.**
+   - The 16 are drawn by Python's `random.Random(20261210).sample`. They are listed in `proofs/bench4/meas1.txt`.
+   - The candidate still runs on all 68.
+   - Reason: budget. The baseline on all 68 could take up to 136 core-hours at the 2-hour limit.
+   - Effect: the speed-up is measured on the 16 paired sub-cases only. "How many of the 68 are proved" is measured
+     for the candidate alone.
+2. **Both set-ups are pinned to the 16 GB node type** (`smallspot-dy-small-1cpu-16g`) by requesting 12 GB of memory,
+   which the 8 GB nodes cannot provide.
+   - Reason: in the screening the node type was confounded with the set-up.
+   - The tasks are interleaved, one baseline after every four candidate tasks, so both set-ups draw from the same
+     pool of nodes over time.
+   - Each result line records the host and the CPU model.
 
 ## Changes after seeing data
 

@@ -83,10 +83,30 @@ def quarter_splits(d, v, e, k):
     return out
 
 
-def build(n, k, E, lex=True, parity=False, rows=(), quarter=False):
+def build(n, k, E, lex=True, parity=False, rows=(), quarter=False, ties=False):
     m = cell_bound3.build(n, k, E, lex=lex)
     pool, cls, x, y = m["pool"], m["cls"], m["x"], m["y"]
     N = 1 << n
+    if ties:
+        # Tie-breaking for coordinate swaps. v2 sorts the direction counts c_0 <= ... <= c_{n-1} and makes vertex 0 an
+        # end; v3 adds x >=_lex (x translated by u) for every end u. Swapping coordinates j and j+1 when c_j = c_{j+1}
+        # keeps both v2 properties (it fixes vertex 0), so the lexicographically largest image of a pit over all
+        # automorphisms that keep the v2 properties satisfies every v3 constraint and also x >=_lex (x with j, j+1
+        # swapped) whenever c_j = c_{j+1}. Valid together with v3: that image always exists.
+        cnt = m["cnt"]
+        for j in range(n - 1):
+            a, b = cnt[j], cnt[j + 1]
+            ds = []
+            for t in range(min(len(a), len(b))):
+                d = pool.id(("tie_d", j, t))          # d -> c_{j+1} >= t+1 and c_j < t+1 (strictly larger at level t)
+                cls.append([-d, b[t]])
+                cls.append([-d, -a[t]])
+                ds.append(d)
+            z = pool.id(("tie_z", j))                  # c_j = c_{j+1} -> z: if no level is strict, every d is false
+            cls.append([z] + ds)
+            sw = lambda v: v if ((v >> j) & 1) == ((v >> (j + 1)) & 1) else v ^ (3 << j)
+            cell_bound3.lex_geq_if(pool, cls, [x[v] for v in range(N)], [x[sw(v)] for v in range(N)], z,
+                                   ("tie", j))
     if quarter:
         # counters for the second-level split of half A (bit 0 = 0) along coordinate 1: quarter A0 (bit 1 = 0)
         A0 = [u for u in range(N) if u & 3 == 0]
