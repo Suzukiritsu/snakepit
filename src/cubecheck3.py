@@ -8,7 +8,13 @@ it lists every integer tuple (E, c0, vA, eA, vB, eB) with
   c0 <= 2 kA, c0 <= 2 kB, eA <= L(n-1, kA) and eB <= L(n-1, kB) when kA, kB >= 1,
 and compares that set with the (Ef, c0, vA, eA, vB, eB) of the file's rows (as a set; duplicates are an error).
 
-  cubecheck3.py FILE.jsonl [--q7tail48]
+  cubecheck3.py FILE.jsonl [--q7tail48] [--exactE]
+
+--exactE: the file must list exactly the tuples with E = E0 (not E >= E0). Lemma (Zefan's approval, 10 Dec 2026; idea
+from the parent agent): if a snakepit with k components and E >= E0 + 1 edges exists, deleting an end vertex of a
+path component with at least one edge gives an induced linear forest with E - 1 edges and still k components (a
+one-edge path leaves an isolated vertex), so a pit with exactly E0 edges exists; the reduction acts on pits before
+any symmetry breaking, so the canonical image of that pit lies in an E = E0 sub-case.
 """
 import json
 import sys
@@ -23,6 +29,7 @@ LROW[7] = [50, 50, 50, 52, 51, 50, 49, 48] + [min(52, 64 - j) for j in range(9, 
 def main():
     path = sys.argv[1]
     tail48 = "--q7tail48" in sys.argv
+    exactE = "--exactE" in sys.argv
     rows = [json.loads(l) for l in open(path)]
     n, k, E0 = rows[0]["n"], rows[0]["k"], rows[0]["E"]
     assert all((r["n"], r["k"], r["E"]) == (n, k, E0) for r in rows), "mixed instances"
@@ -46,6 +53,8 @@ def main():
                         continue
                     E = eA + eB + c0
                     if E < E0 or E > (1 << (n - 1)) - k or n * c0 > E:
+                        continue
+                    if exactE and E != E0:
                         continue
                     want.add((E, c0, vA, eA, vB, eB))
     got = [(r["Ef"], r["c0"], r["vA"], r["eA"], r["vB"], r["eB"]) for r in rows]

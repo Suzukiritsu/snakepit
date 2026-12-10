@@ -68,10 +68,14 @@ def main():
     ap.add_argument("--k", type=int, required=True)
     ap.add_argument("--E", type=int, required=True)
     ap.add_argument("--q7tail48", action="store_true")
+    ap.add_argument("--exactE", action="store_true",
+                    help="only tuples with E = E0 (lemma: deleting an end vertex keeps k and lowers E by one; see cubecheck3.py)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     t0 = time.time()
     ts = tuples(a.n, a.k, a.E, a.q7tail48)
+    if a.exactE:
+        ts = [t for t in ts if t[0] == a.E]
     with open(a.out, "w") as f:
         for E, c0, kA, eA, eB, kB in ts:
             f.write(json.dumps({"n": a.n, "k": a.k, "E": a.E, "id": "n%dk%02d.E%d.c%d.kA%d.eA%d" % (a.n, a.k, E, c0, kA, eA),

@@ -19,3 +19,11 @@ Kept as we go, with the evidence for each item.
   - Glucose did not finish in 600 s, against 169 s without it;
   - CaDiCaL 1.9.5 took 137.6 s, against 137.9 s without it.
   - It is valid (all 28 tests of the exact n = 5 row pass) but brings nothing.
+- **Merging half-swapped mirror tuples (invalid; not used)** (10 Dec). This would take k = 2..21 from 3,315 sub-cases
+  to 1,677. It is wrong here. The v2/v3 encoding has already used the translation along coordinate 0: it fixes an end
+  of the pit at vertex 0, which lies in half A, and adds the translation lex-leader. So halves A and B are not
+  interchangeable, and swapping them again would drop real cases.
+- **Domination clauses (candidate from the reduction hunt; not adopted)** (10 Dec). If L(8, k+1) <= 104 is already
+  known, every snakepit with k components and exactly 105 edges is dominating: a vertex with no pit neighbour could be
+  added as an isolated vertex, giving k+1 components and 105 edges. One clause per vertex. On one k = 20 sub-case
+  (n8k20.E105.c12.kA19.eA45, Kissat, Mac): 198.6 s with the clauses vs 160.9 s without (both UNSAT).
