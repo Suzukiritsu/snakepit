@@ -44,6 +44,7 @@ CONFIGS = {
     "rows456": dict(parity=False, rows=(4, 5, 6)),
     "parrows45": dict(parity=True, rows=(4, 5)),
     "ties": dict(parity=False, rows=(), ties=True),
+    "nolex": dict(parity=False, rows=(), lex=False),
 }
 
 
@@ -75,7 +76,9 @@ def main():
     cfg = CONFIGS[a.config]
     n, k, E = r["n"], r["k"], r["E"]
     t0 = time.time()
-    m = cell_bound4.build(n, k, E, lex=True, quarter=a.quarter, **cfg)
+    bcfg = dict(cfg)
+    lex = bcfg.pop("lex", True)
+    m = cell_bound4.build(n, k, E, lex=lex, quarter=a.quarter, **bcfg)
     units = cell_bound4.subcase_units(m, r, parity=cfg["parity"])
     build_s = time.time() - t0
     rec = {"id": a.id, "config": a.config + ("+q" if a.quarter else ""), "solver": a.solver, "limit": a.limit,
