@@ -27,11 +27,12 @@ def my_jobs():
         if len(p) < 2:
             continue
         e = d.setdefault(p[0], {"run": 0, "pend": 0, "held": 0})
-        if p[1] in ("RUNNING", "CONFIGURING", "COMPLETING"):
-            e["run"] += 1
+        held = "held" in " ".join(p[2:]).lower()
+        if p[1] in ("RUNNING", "CONFIGURING") or p[1] == "COMPLETING" and not held:
+            e["run"] += 1                       # a task requeued into hold sits in COMPLETING at 0:00; not counted
         elif p[1] == "PENDING":
             e["pend"] += 1
-            if len(p) > 2 and "Held" in p[2]:
+            if held:
                 e["held"] += 1
     return d
 

@@ -83,10 +83,22 @@ def quarter_splits(d, v, e, k):
     return out
 
 
-def build(n, k, E, lex=True, parity=False, rows=(), quarter=False, ties=False):
+def build(n, k, E, lex=True, parity=False, rows=(), quarter=False, ties=False, dom=False, noiso=False):
     m = cell_bound3.build(n, k, E, lex=lex)
     pool, cls, x, y = m["pool"], m["cls"], m["x"], m["y"]
     N = 1 << n
+    if dom:
+        # Domination (candidate, not adopted): valid only when L(n, k+1) <= E - 1 is already known. A pit with k
+        # components and exactly E edges and a vertex outside N[pit] would give k+1 components and E edges.
+        for v in range(N):
+            cls.append([x[v]] + [x[v ^ (1 << j)] for j in range(n)])
+    if noiso:
+        # No isolated vertex (candidate, small-k hunt; not adopted): valid when L(n, k-1) <= E - 1 is known (for
+        # n = 8, by induction on k from L(8, 1) = 98). Removing an isolated vertex of a pit with k components and
+        # exactly E edges would give k-1 components and E edges. Invariant under cube automorphisms, so it keeps
+        # the symmetry breaking valid; and an exact-E pit (cube3 --exactE) with an isolated vertex is excluded the same way.
+        for v in range(N):
+            cls.append([-x[v]] + [x[v ^ (1 << j)] for j in range(n)])
     if ties:
         # Tie-breaking for coordinate swaps. v2 sorts the direction counts c_0 <= ... <= c_{n-1} and makes vertex 0 an
         # end; v3 adds x >=_lex (x translated by u) for every end u. Swapping coordinates j and j+1 when c_j = c_{j+1}

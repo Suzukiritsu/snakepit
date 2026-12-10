@@ -45,6 +45,8 @@ CONFIGS = {
     "parrows45": dict(parity=True, rows=(4, 5)),
     "ties": dict(parity=False, rows=(), ties=True),
     "nolex": dict(parity=False, rows=(), lex=False),
+    "dom": dict(parity=False, rows=(), dom=True),
+    "noiso": dict(parity=False, rows=(), noiso=True),
 }
 
 
