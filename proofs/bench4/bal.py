@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Keep this probe's Fab use at <= CAP cores while queued work remains.
+
+Every 5 minutes: count the slots my jobs have committed (running tasks, plus pending tasks their own array throttle
+lets start); if no other user's job is pending in smallspot/largespot, give the free slots to the array jobs listed
+in bal_prio.txt (highest priority first) by raising their ArrayTaskThrottle, releasing a held job once it gets slots.
+It never lowers a throttle and never cancels anything. Run as a 1-core spot job:
+  sbatch -p smallspot -c 1 --mem-per-cpu 1G --requeue -J bal -o logs/bal_%j.out --wrap "python3 -u bal.py"
+"""
+import datetime
+import re
+import subprocess
+import time
+
+CAP = 128
+PRIO_FILE = "bal_prio.txt"      # one array job id per line, highest priority first; re-read every tick
+
+
+def sh(*a):
+    return subprocess.run(list(a), capture_output=True, text=True).stdout
+
+
+def my_jobs():
+    d = {}
+    for line in sh("squeue", "-u", "qiz9", "-h", "-r", "-o", "%F %T %r").splitlines():
+        p = line.split()
+        if len(p) < 2:
+            continue
+        e = d.setdefault(p[0], {"run": 0, "pend": 0, "held": 0})
+        if p[1] in ("RUNNING", "CONFIGURING", "COMPLETING"):
+            e["run"] += 1
+        elif p[1] == "PENDING":
+            e["pend"] += 1
+            if len(p) > 2 and "Held" in p[2]:
+                e["held"] += 1
+    return d
+
+
+def throttle(j):
+    m = re.search(r"ArrayTaskThrottle=(\d+)", sh("scontrol", "show", "job", j))
+    return int(m.group(1)) if m else 0          # 0 = no throttle
+
+
+def tick():
+    d = my_jobs()
+    others = sum(1 for u in sh("squeue", "-h", "-p", "smallspot,largespot", "-t", "PD", "-o", "%u").split()
+                 if u != "qiz9")
+    com = {}
+    for j, e in d.items():
+        t = throttle(j)
+        avail = e["pend"] - e["held"]
+        com[j] = e["run"] + (avail if t == 0 else min(avail, max(0, t - e["run"])))
+    free = CAP - sum(com.values())
+    now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    acts = []
+    if others == 0 and free > 0:
+        try:
+            prio = [l.split()[0] for l in open(PRIO_FILE) if l.strip() and not l.startswith("#")]
+        except OSError:
+            prio = []
+        for j in prio:
+            if free <= 0:
+                break
+            e = d.get(j)
+            if not e or e["pend"] == 0:
+                continue
+            extra = e["pend"] - (com[j] - e["run"])     # pending tasks not yet allowed to start
+            give = min(free, extra)
+            if give <= 0:
+                continue
+            sh("scontrol", "update", "JobId=" + j, "ArrayTaskThrottle=%d" % (com[j] + give))
+            if e["held"]:
+                sh("scontrol", "release", j)
+            acts.append("%s+%d->%d" % (j, give, com[j] + give))
+            free -= give
+    print(now, "committed", CAP - free if acts else sum(com.values()), "others_pending", others, " ".join(acts),
+          flush=True)
+
+
+if __name__ == "__main__":
+    while True:
+        try:
+            tick()
+        except Exception as ex:                      # keep going on a transient squeue/scontrol failure
+            print("error", ex, flush=True)
+        time.sleep(300)
