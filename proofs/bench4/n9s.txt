@@ -1,0 +1,12 @@
+cubes/n9_sample12.jsonl n9k08.E209.c18.kA9.eA95 v3 kissat404 clauses 7200 results/b4/n9/n9k08.E209.c18.kA9.eA95_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k10.E209.c21.kA19.eA93 v3 kissat404 clauses 7200 results/b4/n9/n9k10.E209.c21.kA19.eA93_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k11.E209.c21.kA12.eA90 v3 kissat404 clauses 7200 results/b4/n9/n9k11.E209.c21.kA12.eA90_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k12.E209.c16.kA18.eA103 v3 kissat404 clauses 7200 results/b4/n9/n9k12.E209.c16.kA18.eA103_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k13.E209.c12.kA16.eA97 v3 kissat404 clauses 7200 results/b4/n9/n9k13.E209.c12.kA16.eA97_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k17.E209.c21.kA11.eA101 v3 kissat404 clauses 7200 results/b4/n9/n9k17.E209.c21.kA11.eA101_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k21.E209.c16.kA26.eA99 v3 kissat404 clauses 7200 results/b4/n9/n9k21.E209.c16.kA26.eA99_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k24.E209.c14.kA17.eA97 v3 kissat404 clauses 7200 results/b4/n9/n9k24.E209.c14.kA17.eA97_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k24.E209.c18.kA25.eA103 v3 kissat404 clauses 7200 results/b4/n9/n9k24.E209.c18.kA25.eA103_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k26.E209.c14.kA25.eA94 v3 kissat404 clauses 7200 results/b4/n9/n9k26.E209.c14.kA25.eA94_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k39.E209.c11.kA17.eA104 v3 kissat404 clauses 7200 results/b4/n9/n9k39.E209.c11.kA17.eA104_v3_kissat404_clauses.jsonl
+cubes/n9_sample12.jsonl n9k39.E209.c21.kA43.eA85 v3 kissat404 clauses 7200 results/b4/n9/n9k39.E209.c21.kA43.eA85_v3_kissat404_clauses.jsonl
