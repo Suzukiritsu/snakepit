@@ -77,3 +77,27 @@ not beat the slack rule on unseen k, and it goes on the did-not-work list.
 5. **Selection.** Sub-cases still queued or running for less than 4 h are missing, and at small k these are the
    slowest. The held-out test set is therefore biased toward easier sub-cases; its size and censored share are
    reported, and the result is worded so it does not depend on the missing ones.
+
+## Amendment, 2026-12-11T02:03Z (after counting the data, before any fit or metric)
+
+Reason: at the data snapshot (11 Dec 02:01 UTC) the current first pass had been running for 2 h 40 min, so no Q8
+run had reached 4 h. With T0 = 14,400 s there would be one censored sub-case and no finished sub-case with k <= 16;
+the k <= 11 test set would hold 1 finished and 50 still-running sub-cases. Only counts per k and per status were
+looked at; no score, fit or metric. Changes:
+
+1. **T0 = 7,200 s (2 h)** for Q8, so the cost-estimate runs with a 7,200 s limit are included and a sub-case running
+   for at least 2 h in its current attempt counts as censored at T0. At the snapshot: 373 sub-cases, 114 censored
+   (44 of them from running tasks). Running tasks have no recorded CPU: Intel is set to 0 for them (AMD is the
+   majority) and they are left out of the AMD-only check.
+2. **Held-out k becomes leave-one-k-out** over the k values with at least 20 finished sub-cases (k = 17, 18, 19, 20,
+   21). For each such k, the models are fitted on every sub-case with a different k (k <= 16 included) and scored on
+   that k. Metrics are computed within each held-out k and combined: Spearman as the mean weighted by the number of
+   sub-cases; top-10% recall as total hits over total |H|; the bootstrap resamples within each k. This is the
+   primary test; success is judged on it as before. The pooled Spearman over all held-out predictions is reported
+   as well (it includes the k effect).
+3. The original split (fit on k >= 12, test on k <= 11) is reported with its counts only while its test set is
+   almost all censored.
+4. **Pre-registered re-run:** the same script, unchanged, on a snapshot taken on Sun 13 Dec at about 12:00 UTC.
+   There, if at least 50 sub-cases with k <= 11 have finished, the original split (fit on k >= 12, test on k <= 11,
+   T0 = 7,200 s) is the primary test; otherwise leave-one-k-out again. A sentence for the email rests on the
+   later run when it exists.
