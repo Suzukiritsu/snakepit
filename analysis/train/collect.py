@@ -51,7 +51,7 @@ def main():
                 n, k = r.get("n"), r.get("k")
                 kA = r["vA"] - r["eA"] if "vA" in r else None
                 kB = r["vB"] - r["eB"] if "vB" in r else None
-                base = {"id": rid, "parent": r.get("parent"), "n": n, "k": k, "E": r.get("E"),
+                base = {"id": rid, "parent": r.get("parent"), "n": n, "k": k, "E": r.get("Ef", r.get("E")), "Ebound": r.get("E"),
                         "c0": r.get("c0"), "kA": kA, "eA": r.get("eA"), "vA": r.get("vA"),
                         "kB": kB, "eB": r.get("eB"), "vB": r.get("vB"),
                         "cube": r.get("cube", []), "depth": len(r.get("cube", [])),

@@ -35,7 +35,8 @@ runs have records.
 | field | meaning |
 |---|---|
 | `id`, `parent` | sub-case or piece id; `parent` is the sub-case a piece was split from (null for a sub-case) |
-| `n, k, E, c0, kA, eA, vA, kB, eB, vB` | the counts above |
+| `n, k, E, c0, kA, eA, vA, kB, eB, vB` | the counts above (`E` is the sub-case's exact edge count, the `E` in its id) |
+| `Ebound` | the edge threshold of the split the row came from (105: the split covers every pit with at least 105 edges) |
 | `cube`, `depth` | the piece's cube and its length (empty and 0 for a sub-case) |
 | `slackA`, `slackB` | `U(kA) - eA` and `U(kB) - eB`, where `U(j)` is the bound on L(7, j) the split uses: 50, 50, 50, 52, 51, 50, 49, 48 for j = 1..8 (exact), 48 for j = 9..16, `min(52, 64 - j)` beyond. A half with slack 0 must be an extremal forest of Q7 |
 | `roomA`, `roomB` | `2^(n-2) - vA` and `2^(n-2) - vB` (the split requires `vA, vB <= 2^(n-2)`) |
