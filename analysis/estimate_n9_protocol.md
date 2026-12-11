@@ -19,3 +19,25 @@ Question: how far is Λ(9) = 208 from the brute-force method that is settling Λ
 The first submission (job 335873332) failed in the model build for every case (KeyError: the subcube limit table
 had no entry for 8-dimensional subcubes, which the n = 9 model needs). The table now has Λ(8) <= 104, the same
 assumption as the half bound above; n = 8 runs never read it. Resubmitted unchanged otherwise.
+
+## Result (11 Dec 2026, 01:20 UTC; job 335873373, all 12 on Xeon Platinum 8375C, smallspot 16g nodes)
+
+| Sub-case | Result | Kissat time |
+|---|---|---|
+| n9k08.E209.c18.kA9.eA95 | time-out | > 7,200 s |
+| n9k10.E209.c21.kA19.eA93 | time-out | > 7,200 s |
+| n9k11.E209.c21.kA12.eA90 | time-out | > 7,200 s |
+| n9k12.E209.c16.kA18.eA103 | time-out | > 7,200 s |
+| n9k13.E209.c12.kA16.eA97 | time-out | > 7,200 s |
+| n9k17.E209.c21.kA11.eA101 | time-out | > 7,200 s |
+| n9k21.E209.c16.kA26.eA99 | time-out | > 7,200 s |
+| n9k24.E209.c14.kA17.eA97 | time-out | > 7,200 s |
+| n9k24.E209.c18.kA25.eA103 | UNSAT | 3,253 s |
+| n9k26.E209.c14.kA25.eA94 | time-out | > 7,200 s |
+| n9k39.E209.c11.kA17.eA104 | time-out | > 7,200 s |
+| n9k39.E209.c21.kA43.eA85 | UNSAT | 3,031 s |
+
+Two of 12 solved within 2 h (exact 95% interval for the share solvable in 2 h: 2% to 48%). With time-outs counted at
+7,200 s the sample mean is 6,524 s, so the whole split needs at least 155,720 × 1.81 h ≈ 282,000 core-hours, a lower
+bound (ten of the twelve are censored). The model has 9.6 million variables and 23.5 million clauses; building it
+takes 15-28 s. Nothing about any n = 9 value follows from this sample.
