@@ -34,3 +34,7 @@ Kept as we go, with the evidence for each item.
   A depth-3 tree on the same numbers did much better (Spearman 0.94, 53 of 68); see `predict_baseline.md`.
 - **Free-variable counts after propagation as a feature** (11 Dec). Unit propagation of a sub-case's counts fixes
   no vertex variable in any of 373 Q8 sub-cases (all 256 stay open), so the count carries no information.
+- **No-isolated-vertex clauses (`noiso`) at n = 8** (11 Dec). Paired test on 16 depth-5 pieces of a k = 3 sub-case,
+  Kissat, 2 h, AMD EPYC 9R14: neither noiso nor the plain model solved any piece, so no gain could be shown (the three
+  faster n = 7 pairs were not confirmed). It is also unusable for a top-down partial result, since the clauses for k
+  rest on L(8, k-1) <= 104.
