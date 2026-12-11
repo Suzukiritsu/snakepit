@@ -22,14 +22,14 @@ def sh(*a):
 
 def my_jobs():
     d = {}
-    for line in sh("squeue", "-u", "qiz9", "-h", "-r", "-o", "%F %T %r").splitlines():
+    for line in sh("squeue", "-u", "qiz9", "-h", "-r", "-o", "%F %T %M %r").splitlines():
         p = line.split()
-        if len(p) < 2:
+        if len(p) < 3:
             continue
         e = d.setdefault(p[0], {"run": 0, "pend": 0, "held": 0})
-        held = "held" in " ".join(p[2:]).lower()
-        if p[1] in ("RUNNING", "CONFIGURING") or p[1] == "COMPLETING" and not held:
-            e["run"] += 1                       # a task requeued into hold sits in COMPLETING at 0:00; not counted
+        held = "held" in " ".join(p[3:]).lower()
+        if p[1] in ("RUNNING", "CONFIGURING") or p[1] == "COMPLETING" and p[2] != "0:00":
+            e["run"] += 1                       # a requeued task sits in COMPLETING at 0:00 with no node; not counted
         elif p[1] == "PENDING":
             e["pend"] += 1
             if held:
