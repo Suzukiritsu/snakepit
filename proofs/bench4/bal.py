@@ -44,7 +44,7 @@ def throttle(j):
 
 def tick():
     d = my_jobs()
-    others = sum(1 for u in sh("squeue", "-h", "-p", "smallspot,largespot", "-t", "PD", "-o", "%u").split()
+    others = sum(1 for u in sh("squeue", "-h", "-p", "smallspot", "-t", "PD", "-o", "%u").split()
                  if u != "qiz9")
     com = {}
     for j, e in d.items():
