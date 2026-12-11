@@ -101,3 +101,15 @@ looked at; no score, fit or metric. Changes:
    There, if at least 50 sub-cases with k <= 11 have finished, the original split (fit on k >= 12, test on k <= 11,
    T0 = 7,200 s) is the primary test; otherwise leave-one-k-out again. A sentence for the email rests on the
    later run when it exists.
+
+## Amendment 2, 2026-12-11T02:07Z (after the 11 Dec results; a confirmation test on new data)
+
+On the 11 Dec snapshot the secondary tree ranked far better than the primary linear fit. That was found on those
+data, so it is tested again on sub-cases it has not seen:
+- **Data:** the Sunday snapshot (13 Dec, about 12:00 UTC), same rules (T0 = 7,200 s), keeping only sub-cases that
+  are not among the 373 of the 11 Dec snapshot.
+- **Scores:** the depth-3 tree fitted on all 373 sub-cases of 11 Dec, frozen (its structure is `tree_all_q8` in
+  `predict_baseline_results.json` as committed with this amendment); the slack rule; a constant.
+- **Metrics:** as above, within each k that has at least 10 new sub-cases, combined with weights by size.
+- **Success:** the bootstrap 95% interval of the tree-minus-slack Spearman difference lies above 0, and the tree's
+  slowest-10% hits are at least the slack rule's. Fewer than 50 new sub-cases: reported as too few to test.

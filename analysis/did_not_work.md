@@ -27,3 +27,10 @@ Kept as we go, with the evidence for each item.
   known, every snakepit with k components and exactly 105 edges is dominating: a vertex with no pit neighbour could be
   added as an isolated vertex, giving k+1 components and 105 edges. One clause per vertex. On one k = 20 sub-case
   (n8k20.E105.c12.kA19.eA45, Kissat, Mac): 198.6 s with the clauses vs 160.9 s without (both UNSAT).
+- **A censoring-aware linear fit as a difficulty predictor** (11 Dec). Tobit regression of log solve time on eight
+  numbers known before solving (slack and vertex room of each half, crossing edges, k, free variables, CPU type),
+  tested on held-out k = 17..21: Spearman 0.46 against 0.27 for the slack rule, but it put 24 of the 68 slowest
+  sub-cases in its predicted slowest group, against 26 for slack, so it failed the success rule fixed in advance.
+  A depth-3 tree on the same numbers did much better (Spearman 0.94, 53 of 68); see `predict_baseline.md`.
+- **Free-variable counts after propagation as a feature** (11 Dec). Unit propagation of a sub-case's counts fixes
+  no vertex variable in any of 373 Q8 sub-cases (all 256 stay open), so the count carries no information.

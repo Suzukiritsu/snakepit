@@ -1,0 +1,380 @@
+{
+ "snapshot": "11 Dec 02:01 UTC",
+ "T0": 7200.0,
+ "features": [
+  "slackA",
+  "slackB",
+  "roomA",
+  "roomB",
+  "free",
+  "c0",
+  "k",
+  "intel"
+ ],
+ "q8": {
+  "subcases": 373,
+  "censored": 114,
+  "censored_from_running": 44,
+  "by_k_finished_censored": {
+   "2": [
+    0,
+    9
+   ],
+   "3": [
+    0,
+    5
+   ],
+   "4": [
+    0,
+    6
+   ],
+   "5": [
+    0,
+    3
+   ],
+   "6": [
+    0,
+    3
+   ],
+   "7": [
+    0,
+    6
+   ],
+   "8": [
+    0,
+    4
+   ],
+   "9": [
+    0,
+    3
+   ],
+   "10": [
+    1,
+    5
+   ],
+   "11": [
+    0,
+    7
+   ],
+   "12": [
+    2,
+    0
+   ],
+   "13": [
+    0,
+    3
+   ],
+   "14": [
+    4,
+    0
+   ],
+   "15": [
+    2,
+    0
+   ],
+   "16": [
+    1,
+    0
+   ],
+   "17": [
+    16,
+    9
+   ],
+   "18": [
+    20,
+    13
+   ],
+   "19": [
+    49,
+    26
+   ],
+   "20": [
+    93,
+    12
+   ],
+   "21": [
+    71,
+    0
+   ]
+  }
+ },
+ "loo_k": {
+  "folds": {
+   "17": {
+    "n": 25,
+    "censored": 9,
+    "tobit_converged": true,
+    "per_model_spearman": {
+     "constant": 0.0,
+     "slack": 0.146,
+     "tobit": -0.031,
+     "tree": 0.94,
+     "k_alone": 0.0
+    }
+   },
+   "18": {
+    "n": 33,
+    "censored": 13,
+    "tobit_converged": true,
+    "per_model_spearman": {
+     "constant": 0.0,
+     "slack": 0.255,
+     "tobit": 0.342,
+     "tree": 0.963,
+     "k_alone": 0.0
+    }
+   },
+   "19": {
+    "n": 75,
+    "censored": 26,
+    "tobit_converged": true,
+    "per_model_spearman": {
+     "constant": 0.0,
+     "slack": 0.235,
+     "tobit": 0.471,
+     "tree": 0.974,
+     "k_alone": 0.0
+    }
+   },
+   "20": {
+    "n": 105,
+    "censored": 12,
+    "tobit_converged": true,
+    "per_model_spearman": {
+     "constant": 0.0,
+     "slack": 0.293,
+     "tobit": 0.526,
+     "tree": 0.95,
+     "k_alone": 0.0
+    }
+   },
+   "21": {
+    "n": 71,
+    "censored": 0,
+    "tobit_converged": true,
+    "per_model_spearman": {
+     "constant": 0.0,
+     "slack": 0.336,
+     "tobit": 0.568,
+     "tree": 0.903,
+     "k_alone": 0.0
+    }
+   }
+  },
+  "metrics": {
+   "constant": {
+    "spearman": 0.0,
+    "top10_hits": 19.65,
+    "top10_size": 68,
+    "top10_recall": 0.289,
+    "harrell_c": 0.5
+   },
+   "slack": {
+    "spearman": 0.273,
+    "top10_hits": 26,
+    "top10_size": 68,
+    "top10_recall": 0.382,
+    "harrell_c": 0.592
+   },
+   "tobit": {
+    "spearman": 0.458,
+    "top10_hits": 24,
+    "top10_size": 68,
+    "top10_recall": 0.353,
+    "harrell_c": 0.665
+   },
+   "tree": {
+    "spearman": 0.945,
+    "top10_hits": 53,
+    "top10_size": 68,
+    "top10_recall": 0.779,
+    "harrell_c": 0.877
+   },
+   "k_alone": {
+    "spearman": 0.0,
+    "top10_hits": 19.65,
+    "top10_size": 68,
+    "top10_recall": 0.289,
+    "harrell_c": 0.5
+   }
+  },
+  "tobit_minus_slack_spearman_95ci": [
+   0.081,
+   0.287
+  ],
+  "tree_minus_slack_spearman_95ci": [
+   0.573,
+   0.773
+  ],
+  "pooled_spearman": {
+   "constant": 0.0,
+   "slack": 0.287,
+   "tobit": 0.581,
+   "tree": 0.94,
+   "k_alone": 0.333
+  },
+  "amd_only": {
+   "constant": {
+    "spearman": 0.0,
+    "top10_hits": 4.37,
+    "top10_size": 32,
+    "top10_recall": 0.137,
+    "harrell_c": 0.5
+   },
+   "slack": {
+    "spearman": 0.269,
+    "top10_hits": 7,
+    "top10_size": 32,
+    "top10_recall": 0.219,
+    "harrell_c": 0.588
+   },
+   "tobit": {
+    "spearman": 0.531,
+    "top10_hits": 8,
+    "top10_size": 32,
+    "top10_recall": 0.25,
+    "harrell_c": 0.686
+   },
+   "tree": {
+    "spearman": 0.942,
+    "top10_hits": 22,
+    "top10_size": 32,
+    "top10_recall": 0.688,
+    "harrell_c": 0.867
+   },
+   "k_alone": {
+    "spearman": 0.0,
+    "top10_hits": 4.37,
+    "top10_size": 32,
+    "top10_recall": 0.137,
+    "harrell_c": 0.5
+   }
+  },
+  "amd_only_n": 250
+ },
+ "success": false,
+ "orig_split_test_k_le_11": {
+  "n": 52,
+  "finished": 1
+ },
+ "random_split": {
+  "n_test": 112,
+  "censored_test": 35,
+  "metrics": {
+   "constant": {
+    "spearman": 0.0,
+    "top10_hits": 10.94,
+    "top10_size": 35,
+    "top10_recall": 0.312,
+    "harrell_c": 0.5
+   },
+   "slack": {
+    "spearman": 0.561,
+    "top10_hits": 22,
+    "top10_size": 35,
+    "top10_recall": 0.629,
+    "harrell_c": 0.705
+   },
+   "tobit": {
+    "spearman": 0.672,
+    "top10_hits": 23,
+    "top10_size": 35,
+    "top10_recall": 0.657,
+    "harrell_c": 0.758
+   },
+   "tree": {
+    "spearman": 0.967,
+    "top10_hits": 30,
+    "top10_size": 35,
+    "top10_recall": 0.857,
+    "harrell_c": 0.91
+   },
+   "k_alone": {
+    "spearman": 0.454,
+    "top10_hits": 21,
+    "top10_size": 35,
+    "top10_recall": 0.6,
+    "harrell_c": 0.663
+   }
+  }
+ },
+ "q7_transfer": {
+  "n": 68,
+  "censored": 18,
+  "metrics": {
+   "constant": {
+    "spearman": 0.0,
+    "top10_hits": 4.76,
+    "top10_size": 18,
+    "top10_recall": 0.265,
+    "harrell_c": 0.5
+   },
+   "slack": {
+    "spearman": 0.182,
+    "top10_hits": 7,
+    "top10_size": 18,
+    "top10_recall": 0.389,
+    "harrell_c": 0.561
+   },
+   "tobit": {
+    "spearman": 0.54,
+    "top10_hits": 9,
+    "top10_size": 18,
+    "top10_recall": 0.5,
+    "harrell_c": 0.704
+   },
+   "tree": {
+    "spearman": 0.594,
+    "top10_hits": 4,
+    "top10_size": 18,
+    "top10_recall": 0.222,
+    "harrell_c": 0.628
+   },
+   "k_alone": {
+    "spearman": 0.0,
+    "top10_hits": 4.76,
+    "top10_size": 18,
+    "top10_recall": 0.265,
+    "harrell_c": 0.5
+   }
+  }
+ },
+ "tobit_all_q8": {
+  "coef_standardised": {
+   "intercept": 3.476,
+   "slackA": 0.229,
+   "slackB": 0.207,
+   "roomA": 0.415,
+   "roomB": 0.095,
+   "free": 0.0,
+   "c0": -0.213,
+   "k": -0.09,
+   "intel": -0.078
+  },
+  "sigma": 0.559
+ },
+ "tree_all_q8": [
+  "roomA <= 0.5",
+  "  roomB <= 2.5",
+  "    c0 <= 12.5",
+  "      -> 2.55",
+  "    c0 > 12.5",
+  "      -> 2.54",
+  "  roomB > 2.5",
+  "    c0 <= 11.5",
+  "      -> 2.54",
+  "    c0 > 11.5",
+  "      -> 2.47",
+  "roomA > 0.5",
+  "  roomB <= 0.5",
+  "    roomA <= 2.5",
+  "      -> 2.87",
+  "    roomA > 2.5",
+  "      -> 2.79",
+  "  roomB > 0.5",
+  "    roomA <= 1.5",
+  "      -> 3.51",
+  "    roomA > 1.5",
+  "      -> 3.85"
+ ]
+}
