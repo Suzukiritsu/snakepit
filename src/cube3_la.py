@@ -7,6 +7,9 @@ cube2.py). A branch that fails unit propagation is a refuted leaf; a vertex with
 to the other value without using depth. Leaves at depth D are the open pieces. Every assignment of the sub-case lies
 in exactly one leaf, so the open pieces together with the refuted leaves cover the sub-case.
 
+The input row may itself be a piece (a row with a "cube"): the tree then starts from that cube, so the new pieces
+cover the piece and their cubes extend it (recursive splitting of a piece that runs long).
+
   cube3_la.py CUBES.jsonl --id ID --depth D --out PIECES.jsonl
 Each output line is the parent sub-case with "id" = parent id + "." + path, "cube" = [[vertex, 0/1], ...],
 "parent" = parent id and "status" = open | refuted; bench4.py adds "cube" to the sub-case's units.
@@ -76,7 +79,7 @@ def main():
         rec(cube + [(best, 1)], depth + 1, path + "+%d" % best)
         rec(cube + [(best, 0)], depth + 1, path + "-%d" % best)
 
-    rec([], 0, "")
+    rec([(v, b) for v, b in r.get("cube", [])], 0, "")
     with open(a.out, "w") as f:
         for path, cube, st in leaves:
             q = dict(r, id=r["id"] + "." + path, cube=[[v, b] for v, b in cube], status=st, parent=r["id"])

@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Keep this probe's Fab use at <= CAP cores while queued work remains.
+"""Keep this probe's use of one Fab partition at <= CAP cores while queued work remains.
 
-Every 5 minutes: count the slots my jobs have committed (running tasks, plus pending tasks their own array throttle
-lets start); if no other user's job is pending in smallspot/largespot, give the free slots to the array jobs listed
-in bal_prio.txt (highest priority first) by raising their ArrayTaskThrottle, releasing a held job once it gets slots.
-It never lowers a throttle and never cancels anything. Run as a 1-core spot job:
-  sbatch -p smallspot -c 1 --mem-per-cpu 1G --requeue -J bal -o logs/bal_%j.out --wrap "python3 -u bal.py"
+Every 5 minutes: count the slots my jobs in PARTITION have committed (running tasks, plus pending tasks their own
+array throttle lets start); if no other user's job is pending in PARTITION, give the free slots to the array jobs
+listed in PRIO_FILE (highest priority first) by raising their ArrayTaskThrottle, releasing a held job once it gets
+slots. It never lowers a throttle and never cancels anything. One balancer per partition, each a 1-core spot job:
+  sbatch -p smallspot -c 1 --mem-per-cpu 1G --requeue -J bal -o logs/bal_%j.out --wrap "python3 -u bal.py smallspot 128 bal_prio.txt"
+Jobs given to a balancer must be submitted to that partition alone (-p smallspot or -p largespot).
 """
 import datetime
 import re
 import subprocess
+import sys
 import time
 
-CAP = 128
-PRIO_FILE = "bal_prio.txt"      # one array job id per line, highest priority first; re-read every tick
+PART = sys.argv[1] if len(sys.argv) > 1 else "smallspot"
+CAP = int(sys.argv[2]) if len(sys.argv) > 2 else 128
+PRIO_FILE = sys.argv[3] if len(sys.argv) > 3 else "bal_prio.txt"   # one array job id per line, highest first
 
 
 def sh(*a):
@@ -22,7 +25,7 @@ def sh(*a):
 
 def my_jobs():
     d = {}
-    for line in sh("squeue", "-u", "qiz9", "-h", "-r", "-o", "%F %T %M %r").splitlines():
+    for line in sh("squeue", "-u", "qiz9", "-h", "-r", "-p", PART, "-o", "%F %T %M %r").splitlines():
         p = line.split()
         if len(p) < 3:
             continue
@@ -44,7 +47,7 @@ def throttle(j):
 
 def tick():
     d = my_jobs()
-    others = sum(1 for u in sh("squeue", "-h", "-p", "smallspot", "-t", "PD", "-o", "%u").split()
+    others = sum(1 for u in sh("squeue", "-h", "-p", PART, "-t", "PD", "-o", "%u").split()
                  if u != "qiz9")
     com = {}
     for j, e in d.items():
@@ -74,7 +77,7 @@ def tick():
                 sh("scontrol", "release", j)
             acts.append("%s+%d->%d" % (j, give, com[j] + give))
             free -= give
-    print(now, "committed", CAP - free if acts else sum(com.values()), "others_pending", others, " ".join(acts),
+    print(now, PART, "committed", CAP - free if acts else sum(com.values()), "others_pending", others, " ".join(acts),
           flush=True)
 
 
