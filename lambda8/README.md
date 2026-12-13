@@ -12,7 +12,7 @@ Suppose $L(8,k)\ge105$ for some $k$.
 - **Proposition 3, the heavy half.** Let $A$ be the half with more vertices. Then
   $$v(A)\ge\lceil(105+k)/2\rceil,\qquad k(A)\le k+\lfloor c/2\rfloor\le k+6,$$
   and $v(A)\le L(7,k(A))+k(A)$.
-  - This is Östergård and Pettersson's Theorem 2 (Graphs Combin. 31 (2015), p. 1025), specialised to 105 edges in $Q_8$. Orland et al. use the same splitting for $Q_7$ (Appendix D.2).
+  - This is Östergård and Pettersson's Theorem 2 (Graphs Combin. 31 (2015), p. 1025), specialised to 105 edges in $Q_8$; they quote it there as Theorem 3 of their coil-in-the-box paper. Orland et al. use the same splitting for $Q_7$ (Appendix D.2).
   - We add two things. Lemma 1(c) counts exactly how much of $F$'s deficit each half carries (a path end has deficit 1, an isolated vertex 2). The tie rule: when $v(A)=v(B)$, $A$ is taken to be the half with fewer components, and then $k(A)\le\lfloor(k+13)/2\rfloor$.
   - The values $L(7,k)$ for $k=1,\dots,8$, and $L(7,k)\le52$ for $k\le16$, are taken from Orland et al., Appendix D. They force $k(A)\ge4$.
 - **Lemma 8 and Corollary 9, the computational criterion.** It is enough to test one representative $A$ per $\mathrm{Aut}(Q_7)$-class. The test asks whether $A$ completes, by some $B\subseteq Q_7$, to a snakepit of $Q_8$ with $k$ components, exactly 105 edges and at most 13 cross edges. If no class in the window completes, then $L(8,k)\le104$.
@@ -83,3 +83,4 @@ Any other $k$ works the same way with its window from `windows_table.md`. For $k
 
 - P. Orland et al., New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction, arXiv:2607.15270 (2026), Appendix D.
 - P. R. J. Östergård and V. H. Pettersson, Exhaustive search for snake-in-the-box codes, Graphs Combin. 31 (2015) 1019–1028.
+- P. R. J. Östergård and V. H. Pettersson, On the maximum length of coil-in-the-box codes in dimension 8, Discrete Appl. Math. 179 (2014) 193–200.

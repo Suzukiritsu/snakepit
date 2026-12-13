@@ -15,7 +15,8 @@ $\Lambda(8)\ge 105$.
 
 Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$ and no disjoint pair in $Q_8$ beats density $13/32$.
 The proof is in `lambda8/`. Split a hypothetical 105-edge snakepit with $k$ components along its least-used
-coordinate, as Östergård and Pettersson do for snakes (their Theorem 2) and the paper does for $Q_7$ (Appendix D.2).
+coordinate, as Östergård and Pettersson do for snakes (Theorem 2 of their snake paper, taken from
+their coil-in-the-box paper) and the paper does for $Q_7$ (Appendix D.2).
 The heavier half is a snakepit in $Q_7$ with at least $\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components
 (`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, 44.2 million classes in all (17.4 million
 for $k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
@@ -149,5 +150,7 @@ its proof was written by an agent and checked by a second agent and by the scrip
 ## References
 
 - P. Orland et al., New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction, arXiv:2607.15270 (2026).
+- P. R. J. Östergård and V. H. Pettersson, On the maximum length of coil-in-the-box codes in dimension 8, Discrete Appl. Math. 179 (2014) 193–200.
+- P. R. J. Östergård and V. H. Pettersson, Exhaustive search for snake-in-the-box codes, Graphs Combin. 31 (2015) 1019–1028.
 - L. H. Harper, Optimal numberings and isoperimetric problems on graphs, J. Combin. Theory 1 (1966) 385–393.
 - H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Ann. of Math. 190 (2019).
