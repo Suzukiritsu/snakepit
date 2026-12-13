@@ -15,11 +15,9 @@ For $k\ge6$ the listing is not redone. A class in a $k\ge6$ window with $k(A)\le
 
 | k | listing compared | completion by the other program |
 |---|---|---|
-| 2 | agrees: 17,395,961 classes | running |
+| 2 | agrees: 17,395,961 classes | done: 41,513,448 seeds, all UNSAT |
 | 3, 4, 5 | running | running |
-| 6..9, 12..14 | — | done: all UNSAT |
-| 10, 11 | — | running; 3 instances hit the node limit, all UNSAT by a third program (below) |
-| 15..23 | — | done: 2,953 instances, all UNSAT |
+| 6..23 | — | done: all UNSAT (3 instances by the SAT encoding, below) |
 
 ## Completion by complete_dfs5
 
@@ -29,6 +27,8 @@ For $k\ge6$ the listing is not redone. A class in a $k\ge6$ window with $k(A)\le
 | 7 | 122,499 | 122,499 | 0 | 0 | 249,996.5 | Fab |
 | 8 | 92,616 | 92,616 | 0 | 0 | 40,866.8 | Fab |
 | 9 | 43,821 | 43,821 | 0 | 0 | 34,874.0 | Fab |
+| 10 | 144,182 | 144,180 | 0 | 2 | 213,639.4 | Fab |
+| 11 | 44,165 | 44,164 | 0 | 1 | 88,568.6 | Fab |
 | 12 | 81,793 | 81,793 | 0 | 0 | 50,307.2 | Fab |
 | 13 | 12,524 | 12,524 | 0 | 0 | 8,534.7 | Fab |
 | 14 | 13,813 | 13,813 | 0 | 0 | 2,603.4 | Fab |
@@ -69,5 +69,14 @@ On record halves from `solve/tests/records.txt` the same script returns SAT, wit
 
 ```
 python3 scripts/complete_sat.py ../src/cell_bound.py 1be4e41be41b1be4e41b1be41be4e41b 10 105 13    # needs python-sat
+```
+
+## Completion by solve, k = 2
+
+`solve`, in the build with a 64-bit counter in R7 (`scripts/make_solve_count.sh`), on the 41,513,448 seeds of the first pass (`scripts/sc_solve2.sh`, `scripts/sc_check2.sh`):
+
+```
+K=2: kept seeds 41513448 tasks 1000 instances 41513448 answers 41513448 UNSAT 41513448 SAT 0 LIMIT 0 cpu 429529.7 s max r7calls per task 1238024949 (solve, 64-bit stamp)
+K=2: SECOND CHECK: NO HEAVY HALF COMPLETES TO A 105-EDGE SNAKEPIT
 ```
 
