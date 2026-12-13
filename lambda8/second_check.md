@@ -1,6 +1,6 @@
 # Second check
 
-**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
+A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 | step | first pass | second check |
 |---|---|---|
@@ -122,7 +122,7 @@ So `q7seeds2` and `gen` list exactly the same classes in every window $k=6,\dots
 
 ## Node-limit instances
 
-`complete_dfs5` stops an instance after $10^{10}$ search nodes and reports LIMIT. This happened for three instances, all halves with 63 or 64 vertices; `solve` had answered each UNSAT in under 3 s. They were decided by a third program, the SAT encoding of `src/cell_bound.py` (result 3 of the main README), with the lower half fixed to $A$ and at most 13 cross edges, solved by CaDiCaL 1.5.3 (`scripts/complete_sat.py`):
+`complete_dfs5` stops an instance after $10^{10}$ search nodes and reports LIMIT. This happened for three instances, all halves with 63 or 64 vertices; `solve` had answered each UNSAT in under 3 s. They were decided by a third program, the SAT encoding of `src/cell_bound.py` (used for $L(8,22)$ and $L(8,23)$ in the main README), with the lower half fixed to $A$ and at most 13 cross edges, solved by CaDiCaL 1.5.3 (`scripts/complete_sat.py`):
 
 | half $A$ | k | complete_dfs5 | SAT encoding |
 |---|---|---|---|

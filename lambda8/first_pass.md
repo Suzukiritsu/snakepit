@@ -58,4 +58,4 @@ K=2: NO COMPLETION FOR ANY SEED
 
 Every instance is UNSAT, so by Corollary 9, $L(8,k)\le104$ for $2\le k\le23$. With $L(8,1)=98$ and the paper's forest bound $L(8,k)+k\le128$ for $k\ge24$, $\Lambda(8)=104$. The second check (`second_check.md`) gives the same result.
 
-For $k=22$ and $23$ this agrees with the split-and-SAT proof in the main README (result 3), which uses different programs throughout.
+For $k=22$ and $23$ this agrees with the split-and-SAT proof in the main README, which uses different programs throughout.
