@@ -34,7 +34,7 @@ Fab is LSE's Slurm cluster; the laptop is an Apple M2, one core. CPU is the sum 
 
 ## k = 2: q7seeds2 + complete_dfs5
 
-The heavy halves are listed by `q7seeds2` from the 205,497 classes of heavy $Q_6$ layers that Corollary 7 allows for $k=2$ ($v(L)\ge27$, $k(L)\le11$), filtered to the window, and decided by `complete_dfs5`. By Corollary 7 every heavy half of the window is equivalent to at least one seed.
+The heavy halves are listed by `q7seeds2` from the 205,497 classes of heavy $Q_6$ layers that Corollary 7 allows for $k=2$ ($v(L)\ge27$, $k(L)\le11$), filtered to the window, and decided by `complete_dfs5`. By Corollary 7 every heavy half of the window is equivalent to at least one seed. The seeds fall into 17,395,961 classes, exactly `gen`'s classes in the window (`second_check.md`).
 
 | k | layers | seeds | UNSAT | SAT | LIMIT | CPU (h) | where |
 |---|---|---|---|---|---|---|---|

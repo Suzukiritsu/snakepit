@@ -17,8 +17,8 @@ Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$ and no disjoi
 The proof is in `lambda8/`. Split a hypothetical 105-edge snakepit with $k$ components along its least-used
 coordinate, as Östergård and Pettersson do for snakes (their Theorem 2) and the paper does for $Q_7$ (Appendix D.2).
 The heavier half is a snakepit in $Q_7$ with at least $\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components
-(`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, about 68 million in all (41.5 million for
-$k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
+(`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, 44.2 million classes in all (17.4 million
+for $k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
 with two separately written programs; the second run is under way (`lambda8/second_check.md`).
 
 One window ($k=20$, 16 classes) takes about a minute on a laptop:
