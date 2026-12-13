@@ -1,18 +1,13 @@
 # Second check
 
-**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$, with the same result; the listing for $k\ge6$ was not redone. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 | step | first pass | second check |
 |---|---|---|
 | k = 2: listing the heavy halves | `q7seeds2` (Proposition 6, Corollary 7) | `gen`, compared class by class |
 | k = 2: completion | `complete_dfs5` | `solve` (64-bit counter build) |
-| k = 3..5: listing | `gen` | `q7seeds2` + `gen canon`, compared class by class |
+| k = 3..23: listing | `gen` | `q7seeds2` + `gen canon`, compared class by class |
 | k = 3..23: completion | `solve` | `complete_dfs5` |
-
-For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ comparison, and it has a known gap.
-- A class in a $k\ge6$ window with $k(A)\le11$ also lies in the $k=5$ window ($v(A)\ge55$, $k(A)\le11$), where `gen`'s classes are compared one by one with `q7seeds2`'s. The $k\ge6$ windows were listed by `gen` runs with a larger lower bound on $v(A)$ than the $k=5$ run, so this also assumes that `gen` lists the same classes on the common range in both runs.
-- Classes with $k(A)\ge12$ come from `gen` alone. Its orbit-count validation covers $Q_7$ only for $v\ge59$ and $4\le k(A)\le11$ (README), so for $k(A)\ge12$ the lists rest on `gen`'s method (`gen/METHOD.md`) and its tests in lower dimensions.
-- Reproducing $L(7,k)$ for $k\le16$ (`gen/out/validation/q7_lk.txt`) tests only the largest classes for each $k$, not that every class is listed.
 
 ## State
 
@@ -22,9 +17,9 @@ For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ com
 | 3 | agrees: 19,043,774 classes | done: all UNSAT |
 | 4 | agrees: 3,947,172 classes | done: all UNSAT |
 | 5 | agrees: 3,058,524 classes | done: all UNSAT |
-| 6..23 | — | done: all UNSAT (3 instances by the SAT encoding, below) |
+| 6..23 | agrees: 733,594 classes | done: all UNSAT (3 instances by the SAT encoding, below) |
 
-The second check used about 3,080 core-hours on Fab.
+The second check used about 3,090 core-hours on Fab.
 
 ## Completion by complete_dfs5
 
@@ -79,6 +74,51 @@ K=5: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same cla
 ```
 
 So `q7seeds2` and `gen` list exactly the same classes in the windows $k=3,4,5$ (26,049,470 classes).
+
+## Listing compared, k = 6..23
+
+The same scripts relist the windows $k=6,\dots,23$, with the layer list of all classes of $Q_6$ snakepits with $v\ge28$ (`q6layers 28 32`, 24,326 classes; Corollary 7 for $6\le k\le23$): $k=6,\dots,15$ on Fab against the first pass's `gen` lists, $k=15,\dots,23$ on a laptop against the instance lists of the first pass.
+
+```
+K=6: window classes 175228 (repeated 0), seed classes 175228, not snakepit 0, outside window 0, missing 0, extra 0
+K=6: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=7: window classes 122499 (repeated 0), seed classes 122499, not snakepit 0, outside window 0, missing 0, extra 0
+K=7: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=8: window classes 92616 (repeated 0), seed classes 92616, not snakepit 0, outside window 0, missing 0, extra 0
+K=8: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=9: window classes 43821 (repeated 0), seed classes 43821, not snakepit 0, outside window 0, missing 0, extra 0
+K=9: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=10: window classes 144182 (repeated 0), seed classes 144182, not snakepit 0, outside window 0, missing 0, extra 0
+K=10: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=11: window classes 44165 (repeated 0), seed classes 44165, not snakepit 0, outside window 0, missing 0, extra 0
+K=11: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=12: window classes 81793 (repeated 0), seed classes 81793, not snakepit 0, outside window 0, missing 0, extra 0
+K=12: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=13: window classes 12524 (repeated 0), seed classes 12524, not snakepit 0, outside window 0, missing 0, extra 0
+K=13: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=14: window classes 13813 (repeated 0), seed classes 13813, not snakepit 0, outside window 0, missing 0, extra 0
+K=14: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=15: window classes 1325 (repeated 0), seed classes 1325, not snakepit 0, outside window 0, missing 0, extra 0
+K=15: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=16: window classes 1199 (repeated 0), seed classes 1199, not snakepit 0, outside window 0, missing 0, extra 0
+K=16: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=17: window classes 193 (repeated 0), seed classes 193, not snakepit 0, outside window 0, missing 0, extra 0
+K=17: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=18: window classes 152 (repeated 0), seed classes 152, not snakepit 0, outside window 0, missing 0, extra 0
+K=18: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=19: window classes 53 (repeated 0), seed classes 53, not snakepit 0, outside window 0, missing 0, extra 0
+K=19: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=20: window classes 16 (repeated 0), seed classes 16, not snakepit 0, outside window 0, missing 0, extra 0
+K=20: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=21: window classes 10 (repeated 0), seed classes 10, not snakepit 0, outside window 0, missing 0, extra 0
+K=21: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=22: window classes 3 (repeated 0), seed classes 3, not snakepit 0, outside window 0, missing 0, extra 0
+K=22: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=23: window classes 2 (repeated 0), seed classes 2, not snakepit 0, outside window 0, missing 0, extra 0
+K=23: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+```
+
+So `q7seeds2` and `gen` list exactly the same classes in every window $k=6,\dots,23$ (733,594 classes).
 
 ## Node-limit instances
 

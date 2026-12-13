@@ -4,7 +4,7 @@
 
 $L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the paper's forest bound $L(n,k)+k\le2^{n-1}$ (Orland et al., Appendix D.1, from Huang's sensitivity theorem). So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases.
 
-**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$, with the same result; the listing for $k\ge6$ was not redone. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 ## The reduction (`reduction.pdf`)
 
@@ -18,7 +18,7 @@ Suppose $L(8,k)\ge105$ for some $k$.
   - We add two things. Lemma 1(c) counts exactly how much of $F$'s deficit each half carries (a path end has deficit 1, an isolated vertex 2). The tie rule: when $v(A)=v(B)$, $A$ is taken to be the half with fewer components, and then $k(A)\le\lfloor(k+13)/2\rfloor$.
   - The values $L(7,k)$ for $k=1,\dots,8$, and $L(7,k)\le52$ for $k\le16$, are taken from Orland et al., Appendix D. They force $k(A)\ge4$.
 - **Lemma 8 and Corollary 9, the computational criterion.** It is enough to test one representative $A$ per $\mathrm{Aut}(Q_7)$-class. The test asks whether $A$ completes, by some $B\subseteq Q_7$, to a snakepit of $Q_8$ with $k$ components, exactly 105 edges and at most 13 cross edges. If no class in the window completes, then $L(8,k)\le104$.
-- **Proposition 6 and Corollary 7, the heavy layer.** These give a second way to list the heavy halves for $k\le5$. Splitting $A$ once more, along its own least-used coordinate, gives a heavy layer $L$ in $Q_6$ with $v(L)\ge27$ and $k(L)\le14$. There are 240,515 such classes, and every heavy half for $k\le5$ is built on one of them.
+- **Proposition 6 and Corollary 7, the heavy layer.** These give a second way to list the heavy halves. Splitting $A$ once more, along its own least-used coordinate, gives a heavy layer $L$ in $Q_6$: $v(L)\ge27$ and $k(L)\le14$ for $k\le5$ (240,515 classes), and $v(L)\ge28$ for $6\le k\le23$ (24,326 classes). Every heavy half is built on one of them.
 
 `windows_table.md` lists each $k$'s window: the bounds on $v(A)$ and $k(A)$, and the tie rule.
 
@@ -51,10 +51,9 @@ There are two programs for each of the two steps, and a third for the few instan
 - k = 3..23: `gen` + `solve`.
 - Every instance is UNSAT. A SAT answer, a time-out or a count mismatch would have stopped that $k$'s jobs; none occurred.
 
-**Second check** (`second_check.md`): the completion of every half, and the listing for $k\le5$, are redone with the other program.
+**Second check** (`second_check.md`): the completion of every half and the listing of every window are redone with the other program.
 - k = 2: `solve` on the same halves, and `gen`'s classes are compared with `q7seeds2`'s, class by class.
-- k = 3..5: `q7seeds2` relists the halves, and the classes are compared with `gen`'s. `complete_dfs5` decides every instance.
-- k = 6..23: `complete_dfs5` decides every instance of `gen`'s lists. The few instances where it reaches its node limit are decided by a third program, the SAT encoding of `src/cell_bound.py`.
+- k = 3..23: `q7seeds2` relists the halves, and the classes are compared with `gen`'s. `complete_dfs5` decides every instance; the few instances where it reaches its node limit are decided by a third program, the SAT encoding of `src/cell_bound.py`.
 
 ## Reproduce one window (about a minute on a laptop)
 

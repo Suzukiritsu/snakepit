@@ -27,7 +27,7 @@ halves were listed up to symmetry, 44.2 million classes in all (17.4 million for
 and none completes to a 105-edge snakepit of $Q_8$ (`lambda8/first_pass.md`, `lambda8/second_check.md`). The listing program also reproduces the paper's $L(7,k)$ for $k\le16$;
 with the forest bound for $k\ge17$ this gives $\Lambda(7)=52$.
 
-**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$, with the same result; the listing for $k\ge6$ was not redone. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 One window ($k=20$, 16 classes) takes about a minute on a laptop:
 
