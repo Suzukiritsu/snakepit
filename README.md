@@ -14,14 +14,17 @@ $\Lambda(8)\ge 105$.
 ## $\Lambda(8)=104$
 
 Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$ and no disjoint pair in $Q_8$ beats density $13/32$.
-The proof is in `lambda8/`. Split a hypothetical 105-edge snakepit with $k$ components along its least-used
-coordinate, as Östergård and Pettersson do for snakes (Theorem 2 of their snake paper, taken from
-their coil-in-the-box paper) and the paper does for $Q_7$ (Appendix D.2).
-The heavier half is a snakepit in $Q_7$ with at least $\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components
-(`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, 44.2 million classes in all (17.4 million
-for $k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
-with two separately written programs; the second run is under way (`lambda8/second_check.md`).
-The listing program also reproduces the paper's $L(7,k)$ for $k\le16$, and with them $\Lambda(7)=52$.
+The proof is in `lambda8/`. $L(8,1)=98$ is the snake-in-the-box maximum, and the paper's forest bound $L(8,k)+k\le128$
+(Appendix D.1) settles $k\ge24$, so $2\le k\le23$ remain. Split a hypothetical 105-edge snakepit with $k$ components along
+its least-used coordinate and keep the half with more vertices, as Östergård and Pettersson do for snakes (Theorem 2 of
+their snake paper, taken from their coil-in-the-box paper); the paper's Appendix D.2 splits $Q_7$ along a least-used
+coordinate too, but keeps the layer with more edges. The heavier half is a snakepit in $Q_7$ with at least
+$\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components (`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy
+halves were listed up to symmetry, 44.2 million classes in all (17.4 million for $k=2$, 26.8 million for $3\le k\le23$),
+and none completes to a 105-edge snakepit of $Q_8$ (`lambda8/first_pass.md`, `lambda8/second_check.md`). The listing program also reproduces the paper's $L(7,k)$ for $k\le16$;
+with the forest bound for $k\ge17$ this gives $\Lambda(7)=52$.
+
+**Second check.** Every step was redone with a second, separately written program. For $k=2$ and $6\le k\le23$ this is done and gives the same result; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. For $3\le k\le5$ (26.0 million classes) it is still running.
 
 One window ($k=20$, 16 classes) takes about a minute on a laptop:
 
@@ -69,9 +72,9 @@ bound for $n=8,9$, `proofs/tail/check.py` checks the lemmas and the construction
 `proofs/tail/q5brute.c` enumerates all 64,233,113 snakepits of $Q_5$ as an independent check. For $112\le k\le 127$
 the $Q_8$ bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
 
-**3. Towards $\Lambda(8)=104$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$, $\Lambda(8)=104$ is equivalent to
-$L(8,k)\le 104$ for $k=2,\dots,23$. The section at the top proves this for every $k$ by another route. By splitting
-and SAT we first proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
+**3. Splitting and SAT for $k=22,23$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$ (the paper's forest bound),
+$\Lambda(8)=104$ is equivalent to $L(8,k)\le 104$ for $k=2,\dots,23$; the section at the top proves this for every $k$.
+Before that, splitting and SAT proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
 (no snakepit in $Q_8$ with 22 or 23 components has 105 edges). The proof splits along the least-used coordinate, as
 the paper does for $Q_7$: with $c_0$ the number of edges along that coordinate, $e = e(A)+e(B)+c_0$, the two halves
 are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on both sides ($c_0\le 2k_A, 2k_B$), and
@@ -83,12 +86,9 @@ A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints
 The same pipeline does not yet re-prove the paper's $L(7,4)\le 52$ quickly: of its 68 sub-cases, 30 were proved and
 38 reached a two-hour limit (`proofs/results/v3_n7_k4_*`).
 
-The cases $k=2,\dots,21$ remain: 34,321 sub-cases. On a uniform random sample of 100 of them, each given 4 hours on
-one core, 41 were proved infeasible (in under 3 minutes to 3.8 hours) and 59 reached the limit (95% interval for that
-share: 49–68%). Counting every time-out as only 4 hours, the sample puts the rest of the proof at
-more than 90,000 core-hours, far more computing time than I have. The hard sub-cases sit mostly at small $k$: 26 of the 30 sampled sub-cases with
-$k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
-observation, not one of the tests fixed in advance below).
+This route does not reach small $k$. Of a uniform random sample of 100 of the 34,321 sub-cases for $k=2,\dots,21$, each
+given 4 hours on one core, 41 were proved infeasible and 59 reached the limit. For $k=2,3,4$, 150 sub-cases (40, 75
+and 35) each ran for 12 hours on one core with Kissat, and none finished.
 
 **4. Which sub-cases are hard?** A small analysis was fixed in a script and committed (`analysis/hardness.py`,
 commit 55e88c8) before the per-sub-case solve times were downloaded or examined; the data are in

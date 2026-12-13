@@ -2,7 +2,9 @@
 
 **Claim.** Every snakepit in $Q_8$ has at most 104 edges. The table already has one with 104 edges ($k=8$, in `Snakepits/witnesses.jsonl` of Math-AI-Caltech/Snake-in-the-Box), so $\Lambda(8)=104$. In particular no disjoint pair in $Q_8$ beats density $13/32$.
 
-$L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the forest bound. So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases. The computation was done twice, with two separately written programs for every step; `second_check.md` gives the state of the second run.
+$L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the paper's forest bound $L(n,k)+k\le2^{n-1}$ (Orland et al., Appendix D.1, from Huang's sensitivity theorem). So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases.
+
+**Second check.** Every step was redone with a second, separately written program. For $k=2$ and $6\le k\le23$ this is done and gives the same result; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. For $3\le k\le5$ (26.0 million classes) it is still running.
 
 ## The reduction (`reduction.pdf`)
 
@@ -12,7 +14,7 @@ Suppose $L(8,k)\ge105$ for some $k$.
 - **Proposition 3, the heavy half.** Let $A$ be the half with more vertices. Then
   $$v(A)\ge\lceil(105+k)/2\rceil,\qquad k(A)\le k+\lfloor c/2\rfloor\le k+6,$$
   and $v(A)\le L(7,k(A))+k(A)$.
-  - This is Östergård and Pettersson's Theorem 2 (Graphs Combin. 31 (2015), p. 1025), specialised to 105 edges in $Q_8$; they quote it there as Theorem 3 of their coil-in-the-box paper. Orland et al. use the same splitting for $Q_7$ (Appendix D.2).
+  - This is Östergård and Pettersson's Theorem 2 (Graphs Combin. 31 (2015), p. 1025), specialised to 105 edges in $Q_8$; they quote it there as Theorem 3 of their coil-in-the-box paper. Orland et al. also split $Q_7$ along a least-used coordinate (Appendix D.2), but keep the layer with more edges; Proposition 3 keeps the half with more vertices.
   - We add two things. Lemma 1(c) counts exactly how much of $F$'s deficit each half carries (a path end has deficit 1, an isolated vertex 2). The tie rule: when $v(A)=v(B)$, $A$ is taken to be the half with fewer components, and then $k(A)\le\lfloor(k+13)/2\rfloor$.
   - The values $L(7,k)$ for $k=1,\dots,8$, and $L(7,k)\le52$ for $k\le16$, are taken from Orland et al., Appendix D. They force $k(A)\ge4$.
 - **Lemma 8 and Corollary 9, the computational criterion.** It is enough to test one representative $A$ per $\mathrm{Aut}(Q_7)$-class. The test asks whether $A$ completes, by some $B\subseteq Q_7$, to a snakepit of $Q_8$ with $k$ components, exactly 105 edges and at most 13 cross edges. If no class in the window completes, then $L(8,k)\le104$.
@@ -22,7 +24,7 @@ Suppose $L(8,k)\ge105$ for some $k$.
 
 ## The computation
 
-There are two programs for each of the two steps.
+There are two programs for each of the two steps, and a third for the few instances the second completion program cannot finish.
 
 | step | program | method |
 |---|---|---|
@@ -36,7 +38,7 @@ There are two programs for each of the two steps.
   - every $(v,k)$ in $Q_3$–$Q_5$;
   - $Q_6$ with $v\ge27$;
   - $Q_7$ with $v\ge59$ and $4\le k\le11$.
-  - Its $Q_7$ lists give $L(7,k)$ for $1\le k\le16$, as the largest $v-k$ present: $50,50,50,52,51,50,49,48$ for $k\le8$ and $48$ for $9\le k\le16$, the values of Orland et al., Appendix D. With $L(7,k)\le64-k$ for $k\ge17$ this reproduces $\Lambda(7)=52$ (`gen/out/validation/q7_lk.txt`).
+  - Its $Q_7$ lists give $L(7,k)$ for $1\le k\le16$, as the largest $v-k$ present: $50,50,50,52,51,50,49,48$ for $k\le8$ and $48$ for $9\le k\le16$, the values of Orland et al., Appendix D. With the forest bound $L(7,k)\le64-k$ for $k\ge17$ this reproduces $\Lambda(7)=52$ (`gen/out/validation/q7_lk.txt`).
 
   Details are in `gen/METHOD.md` and `gen/out/validation/`.
 - **solve:** its answers to the test sets in `solve/tests/` are in `solve/out/`.

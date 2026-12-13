@@ -1,5 +1,7 @@
 # Second check
 
+**Second check.** Every step was redone with a second, separately written program. For $k=2$ and $6\le k\le23$ this is done and gives the same result; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. For $3\le k\le5$ (26.0 million classes) it is still running.
+
 Every step of the first pass is redone with the other program.
 
 | step | first pass | second check |
@@ -9,7 +11,10 @@ Every step of the first pass is redone with the other program.
 | k = 3..5: listing | `gen` | `q7seeds2` + `gen canon`, compared class by class |
 | k = 3..23: completion | `solve` | `complete_dfs5` |
 
-For $k\ge6$ the listing is not redone. A class in a $k\ge6$ window with $k(A)\le11$ also lies in the $k=5$ window ($v(A)\ge55$, $k(A)\le11$), where the two listers are compared. Classes with $k(A)\ge12$ have one lister, `gen`, validated as in the README.
+For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ comparison, and it has a known gap.
+- A class in a $k\ge6$ window with $k(A)\le11$ also lies in the $k=5$ window ($v(A)\ge55$, $k(A)\le11$), where `gen`'s classes are compared one by one with `q7seeds2`'s. The $k\ge6$ windows were listed by `gen` runs with a larger lower bound on $v(A)$ than the $k=5$ run, so this also assumes that `gen` lists the same classes on the common range in both runs.
+- Classes with $k(A)\ge12$ come from `gen` alone. Its orbit-count validation covers $Q_7$ only for $v\ge59$ and $4\le k(A)\le11$ (README), so for $k(A)\ge12$ the lists rest on `gen`'s method (`gen/METHOD.md`) and its tests in lower dimensions.
+- Reproducing $L(7,k)$ for $k\le16$ (`gen/out/validation/q7_lk.txt`) tests only the largest classes for each $k$, not that every class is listed.
 
 ## State
 
