@@ -1,0 +1,2 @@
+K=5: window classes 3058524 (repeated 0), seed classes 3058524, not snakepit 0, outside window 0, missing 0, extra 0
+K=5: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window

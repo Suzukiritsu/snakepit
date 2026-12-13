@@ -1,0 +1,2 @@
+K=11: window 44165 chunks 50 instances 44165 answers 44165 UNSAT 44164 SAT 0 LIMIT 1 cpu 88568.6 s (dfs5)
+K=11: NOT CLEAN

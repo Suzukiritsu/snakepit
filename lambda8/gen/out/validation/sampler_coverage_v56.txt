@@ -1,0 +1,14 @@
+v 56 k 4: sampler found 51 of 63
+v 56 k 5: sampler found 387 of 397
+v 56 k 6: sampler found 2199 of 2273
+v 56 k 7: sampler found 12923 of 13062
+v 56 k 8: sampler found 53798 of 54584
+v 56 k 9: sampler found 17114 of 18209
+v 56 k 10: sampler found 12398 of 15626
+v 56 k 11: sampler found 9511 of 18907
+v 57 k 9: sampler found 4 of 5
+v 57 k 10: sampler found 30 of 39
+v 57 k 11: sampler found 104 of 295
+v 58 k 10: sampler found 0 of 3
+v 58 k 11: sampler found 0 of 16
+v 59 k 11: sampler found 0 of 3

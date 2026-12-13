@@ -1,0 +1,9 @@
+v 27 k 27 labelled 402816
+v 28 k 27 labelled 384
+v 28 k 28 labelled 71920
+v 29 k 27 labelled 960
+v 29 k 29 labelled 9920
+v 30 k 30 labelled 992
+v 31 k 31 labelled 64
+v 32 k 32 labelled 2
+# total 487058, 0.38 s cpu, piece 0 of 1

@@ -8,15 +8,42 @@ Butbaia, Tan and Gukov, *New Snake-in-the-Box Records via Snakepit Surgery and L
 A *snakepit* in the hypercube $Q_n$ is a set of vertices whose induced subgraph is a linear forest (every vertex has
 induced degree at most 2 and there is no cycle). $L(n,k)$ is the largest number of edges of a snakepit with exactly $k$
 components, and $\Lambda(n)=\max_k L(n,k)$. The table gives $\Lambda(n)$ exactly for $n\le 7$ and lower bounds for
-$n=8,9$; its central open question is whether a disjoint pair in $Q_8$ can beat density $13/32$, which needs
-$\Lambda(8)\ge 105$.
+$n=8,9$; its central asymptotic question is whether a disjoint pair in some $Q_a$ beats density $13/32$, and the first
+open case, $Q_8$, needs $\Lambda(8)\ge 105$.
+
+## $\Lambda(8)=104$
+
+Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$. With $D(n)$ the most edges of two vertex-disjoint
+snakepits in $Q_n$, the paper's limit density is $\rho=\sup_a D(a)/2^{a+1}\ge13/32$ (Proposition 1), and its bound
+$D(n)\le2\Lambda(n)$ now gives $D(8)\le208$; products of the $Q_5$ pair give $D(8)\ge208$ (Appendix D.3). So $D(8)=208$
+and $D(8)/2^9=13/32$: $Q_8$, the first open case of the paper's question whether a pair beats $13/32$, does not.
+The proof is in `lambda8/`. $L(8,1)=98$ is the snake-in-the-box maximum, and the paper's forest bound $L(8,k)+k\le128$
+(Appendix D.1) settles $k\ge24$, so $2\le k\le23$ remain. Split a hypothetical 105-edge snakepit with $k$ components along
+its least-used coordinate and keep the half with more vertices, as Östergård and Pettersson do for snakes (Theorem 2 of
+their snake paper, taken from their coil-in-the-box paper); the paper's Appendix D.2 splits $Q_7$ along a least-used
+coordinate too, but keeps the layer with more edges. The heavier half is a snakepit in $Q_7$ with at least
+$\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components (`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy
+halves were listed up to symmetry, 44.2 million classes in all (17.4 million for $k=2$, 26.8 million for $3\le k\le23$),
+and none completes to a 105-edge snakepit of $Q_8$ (`lambda8/first_pass.md`, `lambda8/second_check.md`). The listing program also reproduces the paper's $L(7,k)$ for $k\le16$;
+with the forest bound for $k\ge17$ this gives $\Lambda(7)=52$.
+
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) and the listing of the heavy halves, for every $k$, with the same result. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
+
+One window ($k=20$, 16 classes) takes about a minute on a laptop:
+
+```
+cd lambda8
+cc -O3 -o gen gen/gen.c && cc -O2 -o solve solve/solve.c
+./gen enum7 63 4 26 -W parents.txt && ./gen enum7 63 4 26 -L parents.txt > classes.txt
+awk '{print $1, 20, 105, 13}' classes.txt | ./solve      # 16 lines "UNSAT time"
+```
 
 **For anyone using the table as a benchmark for search methods.** The entries proved exact below (the last
 $\binom{n-1}{2}$ of every row) are ground truth:
 a learned construction can be scored against the true optimum there, not only against the previous record. Every
 entry improved here was one the table had derived from a neighbouring cell by an elementary move, so those entries
-are easy targets and say little about a method's strength. And the open part of $\Lambda(8)=104$ is a concrete case
-split of about 34,300 SAT sub-cases with very uneven solve times, a natural test for learned branching and splitting.
+are easy targets and say little about a method's strength. And the split-and-SAT route to $\Lambda(8)=104$ (result 3) is a
+concrete case split of about 34,300 SAT sub-cases with very uneven solve times, a natural test for learned branching and splitting.
 
 ## Results
 
@@ -48,8 +75,9 @@ bound for $n=8,9$, `proofs/tail/check.py` checks the lemmas and the construction
 `proofs/tail/q5brute.c` enumerates all 64,233,113 snakepits of $Q_5$ as an independent check. For $112\le k\le 127$
 the $Q_8$ bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
 
-**3. Towards $\Lambda(8)=104$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$, $\Lambda(8)=104$ is equivalent to
-$L(8,k)\le 104$ for $k=2,\dots,23$. We proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
+**3. Splitting and SAT for $k=22,23$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$ (the paper's forest bound),
+$\Lambda(8)=104$ is equivalent to $L(8,k)\le 104$ for $k=2,\dots,23$; the section at the top proves this for every $k$.
+Before that, splitting and SAT proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
 (no snakepit in $Q_8$ with 22 or 23 components has 105 edges). The proof splits along the least-used coordinate, as
 the paper does for $Q_7$: with $c_0$ the number of edges along that coordinate, $e = e(A)+e(B)+c_0$, the two halves
 are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on both sides ($c_0\le 2k_A, 2k_B$), and
@@ -61,12 +89,9 @@ A second solver (CaDiCaL 1.5.3, on the encoding without the symmetry constraints
 The same pipeline does not yet re-prove the paper's $L(7,4)\le 52$ quickly: of its 68 sub-cases, 30 were proved and
 38 reached a two-hour limit (`proofs/results/v3_n7_k4_*`).
 
-The cases $k=2,\dots,21$ remain: 34,321 sub-cases. On a uniform random sample of 100 of them, each given 4 hours on
-one core, 41 were proved infeasible (in under 3 minutes to 3.8 hours) and 59 reached the limit (95% interval for that
-share: 49–68%). Counting every time-out as only 4 hours, the sample puts the rest of the proof at
-more than 90,000 core-hours, far more computing time than I have. The hard sub-cases sit mostly at small $k$: 26 of the 30 sampled sub-cases with
-$k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
-observation, not one of the tests fixed in advance below).
+This route does not reach small $k$. Of a uniform random sample of 100 of the 34,321 sub-cases for $k=2,\dots,21$, each
+given 4 hours on one core, 41 were proved infeasible and 59 reached the limit. For $k=2,3,4$, 150 sub-cases (40, 75
+and 35) each ran for 12 hours on one core with Kissat, and none finished.
 
 **4. Which sub-cases are hard?** Two analyses were each fixed in a committed protocol before the solve times they
 use were examined.
@@ -89,8 +114,8 @@ Hardness is the solve time, a time-out ranking slowest. Its answer was mostly ne
 
 The second (`analysis/predict_baseline.md`, protocol `analysis/predict_baseline_protocol.md`) uses the later
 sub-cases of the split-and-SAT route, solved with Kissat 4.0.4 and times cut off at 2 hours, and asks whether counts
-known before solving rank solve times on values of $k$ the fit has not seen. On the 373 sub-cases with a result by
-11 Dec, almost all with $17\le k\le21$, a depth-3 decision tree fitted with one $k$ left out at a time put 53 of the 68 slowest in its slowest
+known before solving rank solve times on values of $k$ the fit has not seen. On the 373 sub-cases run by 11 Dec
+(114 of them not finished in 2 hours), almost all with $17\le k\le21$, a depth-3 decision tree fitted with one $k$ left out at a time put 53 of the 68 slowest in its slowest
 group, against 26 for ranking by slack (how far the two halves are from the $Q_7$ bound); its first question is
 whether a half uses all 64 vertices it may. The linear fit that the protocol named as the primary model beat slack on
 rank correlation but not on the slowest 10%, so by the rule fixed in advance it failed. Frozen and scored on 386
@@ -138,9 +163,15 @@ The code was written and run with an AI coding agent (Claude Code). I chose the 
 search work, and checked those results. The tail result came from the agents: the counting argument was
 proposed while cross-checking the solver's bounds, the closed form for every dimension was found from the table, and
 its proof was written by an agent and checked by a second agent and by the scripts in `proofs/tail/`.
+Three pieces of the proof of $\Lambda(8)=104$ were proposed by agents: applying Östergård and Pettersson's
+heavy-half theorem (their Theorem 2, for snakes) to snakepits, the lemma that a snakepit with more than 104 edges can
+be cut down to one with exactly 105 and the same number of components, and the extension of the heavy-layer bound
+(Proposition 6 of `lambda8/reduction.pdf`) to any number of components.
 
 ## References
 
 - P. Orland et al., New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction, arXiv:2607.15270 (2026).
+- P. R. J. Östergård and V. H. Pettersson, On the maximum length of coil-in-the-box codes in dimension 8, Discrete Appl. Math. 179 (2014) 193–200.
+- P. R. J. Östergård and V. H. Pettersson, Exhaustive search for snake-in-the-box codes, Graphs Combin. 31 (2015) 1019–1028.
 - L. H. Harper, Optimal numberings and isoperimetric problems on graphs, J. Combin. Theory 1 (1966) 385–393.
 - H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Ann. of Math. 190 (2019).

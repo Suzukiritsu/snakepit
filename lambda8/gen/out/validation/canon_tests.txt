@@ -1,0 +1,9 @@
+Q4 all 65536 subsets: canon != brute-force min image: 0; orbits 402, distinct canonical forms 402, orbit/canon disagreements 0
+Q4 1000 random sets (seed 11): canon != brute-force min: 0; canon(S) != canon(gS): 0; [canon(S)==canon(T)] != [T in orbit of S]: 0 (610 pairs equivalent, 390 not)
+Q5 1000 random sets (seed 12): canon != brute-force min: 0; canon(S) != canon(gS): 0; [canon(S)==canon(T)] != [T in orbit of S]: 0 (548 pairs equivalent, 452 not)
+Q6 600 random sets (seed 13): canon != brute-force min: 0; canon(S) != canon(gS): 0; [canon(S)==canon(T)] != [T in orbit of S]: 0 (312 pairs equivalent, 288 not)
+Q7 60 random sets (seed 14): canon != brute-force min: 0; canon(S) != canon(gS): 0; [canon(S)==canon(T)] != [T in orbit of S]: 0 (30 pairs equivalent, 30 not)
+Q7 enum7 57 4 11 classes checked by brute force: 361 not canonical or wrong |Aut|: 0
+Q6 enum6 27 14: random sample of 5000 classes checked by brute force; not canonical or wrong |Aut|: 0
+Q7 enum7 56 4 11: random sample of 2500 classes checked by brute force; not canonical or wrong |Aut|: 0
+Q7 300 random sets (seed 15): canon != brute-force min: 0; canon(S) != canon(gS): 0; [canon(S)==canon(T)] != [T in orbit of S]: 0 (155 pairs equivalent, 145 not)
