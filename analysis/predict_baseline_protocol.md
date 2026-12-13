@@ -113,3 +113,18 @@ data, so it is tested again on sub-cases it has not seen:
 - **Metrics:** as above, within each k that has at least 10 new sub-cases, combined with weights by size.
 - **Success:** the bootstrap 95% interval of the tree-minus-slack Spearman difference lies above 0, and the tree's
   slowest-10% hits are at least the slack rule's. Fewer than 50 new sub-cases: reported as too few to test.
+
+## Amendment 3, 2026-12-13T16:54Z (after seeing the 13 Dec confirmation data)
+
+The snapshot was taken at 16:44 UTC; no run record was written after 12 Dec 23:24 UTC, so it holds the same data as
+one taken at 12:00. In it, every new sub-case with k = 2, 3 or 4 (142 of 386) was censored at 2 h. A group in which
+every sub-case is censored has no order: Spearman is undefined there (the slack rule's value is NaN, the tree's and
+the constant's are 0), every score gets the same slowest-10% hits, and the size-weighted Spearman and its bootstrap
+interval become undefined, so the success rule cannot be evaluated as written.
+- **Change:** groups in which every sub-case is censored are left out of the metrics and listed as such.
+- **Reported with it:** the result as registered (undefined, so the success rule is not met by its letter), next to
+  the amended result.
+- **Added check, not part of the success rule:** from 11 Dec 03:25 UTC the pending whole runs of k = 13..18
+  sub-cases with no full half were cancelled and those sub-cases split instead, while full-half sub-cases kept their
+  whole runs, so most new sub-cases at those k have a full half. Tree and slack Spearman are also given within
+  full-half sub-cases only, so the separation between full-half and no-full-half sub-cases plays no part.
