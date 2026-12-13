@@ -10,8 +10,8 @@ and compares that set with the (Ef, c0, vA, eA, vB, eB) of the file's rows (as a
 
   cubecheck3.py FILE.jsonl [--q7tail48] [--exactE]
 
---exactE: the file must list exactly the tuples with E = E0 (not E >= E0). Lemma (Zefan's approval, 10 Dec 2026; idea
-from the parent agent): if a snakepit with k components and E >= E0 + 1 edges exists, deleting an end vertex of a
+--exactE: the file must list exactly the tuples with E = E0 (not E >= E0). Lemma (proposed by an AI
+agent): if a snakepit with k components and E >= E0 + 1 edges exists, deleting an end vertex of a
 path component with at least one edge gives an induced linear forest with E - 1 edges and still k components (a
 one-edge path leaves an isolated vertex), so a pit with exactly E0 edges exists; the reduction acts on pits before
 any symmetry breaking, so the canonical image of that pit lies in an E = E0 sub-case.

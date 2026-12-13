@@ -1,6 +1,6 @@
 #!/bin/bash
 # Switch every not-yet-started k = 2..20 production task to config noiso (v3 plus the no-isolated-vertex clauses).
-# Run only after the paired k = 3 test has passed (Zefan, 11 Dec 01:26 UTC: "更快就用", conditional on that test).
+# Run only after the paired k = 3 test has passed.
 # Running and finished tasks are left alone: bench4.sh reads its task line when the task starts, so rewriting the
 # lines of pending tasks (atomically) changes only those tasks. Each task file is backed up first.
 cd ~/snakepit || exit 1

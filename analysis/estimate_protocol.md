@@ -27,7 +27,7 @@ sub-cases; the lists are `proofs/cubes/v3t_n8_k*.jsonl`, each checked by `cubech
 - The share of time-outs is reported with its exact binomial 95% interval.
 - The second-solver check is reported separately: its cost is taken as equal to the first run's, unless measured.
 
-## Switching value for the email
+## Switching value
 
 The estimate is stated with the allocation it would take: "at the measured speed the rest needs about X core-hours"
 (a lower bound if any sample time-outs). If time-outs are frequent, the statement says how many and does not give a
@@ -42,7 +42,7 @@ single figure.
 
 ## Changes before any result of the sample was seen (10 Dec, ~22:38 UTC)
 
-- **Target population** is now the 3,045 sub-cases with E = 105 for k = 2..17 (exact-E reduction, adopted by Zefan
+- **Target population** is now the 3,045 sub-cases with E = 105 for k = 2..17 (exact-E reduction, adopted
   the same evening; `cube3.py --exactE`, checked by `cubecheck3.py --q7tail48 --exactE`). Reason: only these will be
   run. Effect: the 28 E = 105 cases of the original 60 remain a uniform sample of the new population (a uniform sample
   conditioned on membership); the 32 E > 105 cases are no longer part of the estimate.

@@ -39,5 +39,5 @@ of our Q8 split behave like that for a SAT solver, or are their times spread ove
 - Selection: exact-E removed the E > 105 sub-cases; the split itself creates sub-cases by counts, so a hump may
   reflect how the split is cut rather than the problem.
 
-Only measured statements go into the email or README; no claim that the pattern supports or contradicts the
+Only measured statements are reported; no claim that the pattern supports or contradicts the
 two-hump paper beyond what step 3 allows.

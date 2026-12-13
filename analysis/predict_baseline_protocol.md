@@ -99,7 +99,7 @@ looked at; no score, fit or metric. Changes:
    almost all censored.
 4. **Pre-registered re-run:** the same script, unchanged, on a snapshot taken on Sun 13 Dec at about 12:00 UTC.
    There, if at least 50 sub-cases with k <= 11 have finished, the original split (fit on k >= 12, test on k <= 11,
-   T0 = 7,200 s) is the primary test; otherwise leave-one-k-out again. A sentence for the email rests on the
+   T0 = 7,200 s) is the primary test; otherwise leave-one-k-out again. Any reported conclusion rests on the
    later run when it exists.
 
 ## Amendment 2, 2026-12-11T02:07Z (after the 11 Dec results; a confirmation test on new data)
