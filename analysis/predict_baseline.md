@@ -13,6 +13,11 @@ group, against 26 for the slack rule. The tree's splits are on two numbers, how 
 primary model, a censoring-aware linear fit, ranks better than slack (Spearman 0.46) but finds fewer of the slowest
 cases (24 of 68), so by the rule fixed in advance it is **not** a success.
 
+Frozen and tested on 386 sub-cases it had not seen (13 Dec), the tree again ranked far better than the slack rule on
+the 244 of them with k = 13 to 18: Spearman 0.87 against 0.06, and 18 against 9 of the 34 slowest. As registered,
+that test could not be scored, because every new sub-case with k = 2 to 4 was censored at 2 h; with those groups left
+out (amendment 3) it passes ([confirmation](#confirmation-on-new-sub-cases-13-dec)).
+
 ![On held-out k, a depth-3 tree ranks sub-cases by solve time far better than the slack rule](predict_baseline.png)
 
 The data cover k = 17 to 21 almost alone: at the snapshot, sub-cases with k <= 16 had mostly not finished (10 finished
@@ -80,18 +85,62 @@ half A are about twice as fast as those with a full half B was not checked.
 - **Free counts.** Unit propagation of a sub-case's counts fixes no vertex: all 373 sub-cases have 256 open vertex
   variables, so this feature carries no information.
 
+## Confirmation on new sub-cases (13 Dec)
+
+The tree fitted on all 373 sub-cases above was frozen and scored on the sub-cases that got a Kissat result after the
+11 Dec snapshot, under the same rules (amendment 2). Its splits are on the room left in each half (64 minus the
+vertices it uses) and, in one branch, on c0, the number of edges between the two halves. Code
+`predict_confirm.py`, numbers `predict_confirm_results.json`, data `train/snapshot_20261213T1644Z_q8d0.tgz` (the Q8
+rows the test reads). The snapshot was taken on 13 Dec at 16:44 UTC; no run record was written after 12 Dec 23:24
+UTC, so it holds the same data as the planned 12:00 snapshot. 386 sub-cases are new, 156 of them censored at 2 h.
+
+As registered, the test cannot be scored. Every new sub-case with k = 2, 3 or 4 (142 of the 386) was censored, so
+those groups have no order: their Spearman is undefined, and so is the combined bootstrap interval, so the success
+rule is not met by its letter. Amendment 3, made after seeing this, leaves out groups in which every sub-case is
+censored. On the remaining 244 sub-cases (k = 13 to 18):
+
+| score | Spearman | slowest 10%: hits / 34 | Harrell's C |
+|---|---|---|---|
+| constant | 0 | 6.0 (chance) | 0.50 |
+| slack rule (slackA + slackB) | 0.06 | 9 | 0.52 |
+| frozen tree | **0.87** | **18** | **0.80** |
+
+The bootstrap 95% interval for the tree-minus-slack Spearman difference is 0.67 to 0.94, and the tree's hits exceed
+the slack rule's, so the amended test is a success. Per k, the tree's Spearman is 0.84, 0.86, 0.84, 0.88, 0.96 and
+0.90 for k = 13 to 18; the slack rule's lies between -0.11 and 0.24. At k = 13 to 15, where every new sub-case
+finished, the tree finds few of the slowest: 2 of 4, 1 of 6 and none of 7 (slack rule: 1, 1 and 1).
+
+The groups the tree puts these sub-cases in repeat the 11 Dec pattern:
+
+| tree leaf | sub-cases | censored | median time |
+|---|---|---|---|
+| half A has 64 vertices, two leaves | 55 and 60 | 0 | 270 s and 310 s |
+| only half B has 64 vertices | 114 | 0 | 617 s |
+| neither half has 64 | 15 | 14 | over 2 h |
+
+Two other explanations were checked:
+- **Which sub-cases got whole runs.** From 11 Dec 03:25 UTC, the pending whole runs of k = 13 to 18 sub-cases with no
+  full half were cancelled and those sub-cases split instead, so 229 of the 244 have a full half. Within the
+  full-half sub-cases alone, the tree's Spearman is still 0.84 to 0.88 per k (slack rule: -0.06 to 0.23): there its
+  ranking comes from which half is full and from c0, not from separating full from not full.
+- **Processor.** 234 of the 244 ran on AMD EPYC 9R14; on those alone, the tree's Spearman is 0.84 to 0.96 per k
+  (slack rule: -0.11 to 0.24).
+
+Still untested: the order among sub-cases with no full half (15 here, 14 of them censored), and every k <= 12.
+
 ## Limits
 
 - **Small k is not covered.** No sub-case with k <= 9 has a half with 64 vertices (at k = 10, 11: 4 and 12 of about
   240), so the tree's first split does not separate them, and their order among themselves is untested: almost none
-  had finished at the snapshot. The hardest remaining cases are exactly these.
+  had finished at the snapshot, and all 142 new k = 2 to 4 sub-cases of 13 Dec were censored at 2 h.
 - **2-hour censoring.** Beyond 2 h the order is unknown; 114 of 373 sub-cases are only known to exceed it.
-- **One snapshot.** The tree was one of two fitted models, and it was reported, not tested for success. A
-  confirmation on sub-cases that finish after this snapshot is fixed in the protocol (amendment 2).
+- **The confirmation needed an amendment.** The frozen tree passed on new sub-cases only after amendment 3 left out
+  the all-censored k = 2 to 4 groups; as registered, the test could not be scored.
 
 ## A sentence the email could use
 
-Only on the conditions above (sub-cases solved so far, k = 17 to 21), and better after the Sunday confirmation:
+Only on the conditions above (sub-cases solved so far, k = 13 to 21; small k untested):
 
-> On the sub-cases solved so far, a small decision tree on two numbers per sub-case, fitted on other values of k,
-> already picked out 53 of the 68 slowest ones, so I think there is structure a learned splitter could use.
+> On the sub-cases solved so far, a small decision tree on a few counts per sub-case, fitted on other values of k,
+> picked out 53 of the 68 slowest ones, and frozen, it ranked 244 later sub-cases with Spearman 0.87 (0.06 for the
+> slack rule), so I think there is structure a learned splitter could use.
