@@ -4,7 +4,7 @@
 
 $L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the paper's forest bound $L(n,k)+k\le2^{n-1}$ (Orland et al., Appendix D.1, from Huang's sensitivity theorem). So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases.
 
-**Second check.** Every step was redone with a second, separately written program. For $k=2$ and $6\le k\le23$ this is done and gives the same result; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. For $3\le k\le5$ (26.0 million classes) it is still running.
+**Second check.** A second program redoes the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$; the listing for $k\ge6$ is not redone. Done, with the same result: listing and completion for $k=2$, completion for $6\le k\le23$; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. Still running: $3\le k\le5$ (26.0 million classes).
 
 ## The reduction (`reduction.pdf`)
 
@@ -51,7 +51,7 @@ There are two programs for each of the two steps, and a third for the few instan
 - k = 3..23: `gen` + `solve`.
 - Every instance is UNSAT. A SAT answer, a time-out or a count mismatch would have stopped that $k$'s jobs; none occurred.
 
-**Second check** (`second_check.md`): every step is redone with the other program.
+**Second check** (`second_check.md`): the completion of every half, and the listing for $k\le5$, are redone with the other program.
 - k = 2: `solve` on the same halves, and `gen`'s classes are compared with `q7seeds2`'s, class by class.
 - k = 3..5: `q7seeds2` relists the halves, and the classes are compared with `gen`'s. `complete_dfs5` decides every instance.
 - k = 6..23: `complete_dfs5` decides every instance of `gen`'s lists. The few instances where it reaches its node limit are decided by a third program, the SAT encoding of `src/cell_bound.py`.
