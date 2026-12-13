@@ -1,6 +1,6 @@
 # Second check
 
-**Second check.** A second program redoes the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$; the listing for $k\ge6$ is not redone. Done, with the same result: listing and completion for $k=2$, completion for $6\le k\le23$; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. Still running: $3\le k\le5$ (26.0 million classes).
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$, with the same result; the listing for $k\ge6$ was not redone. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 | step | first pass | second check |
 |---|---|---|
@@ -19,9 +19,12 @@ For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ com
 | k | listing compared | completion by the other program |
 |---|---|---|
 | 2 | agrees: 17,395,961 classes | done: 41,513,448 seeds, all UNSAT |
-| 3, 4 | running | done: all UNSAT |
-| 5 | running | running |
+| 3 | agrees: 19,043,774 classes | done: all UNSAT |
+| 4 | agrees: 3,947,172 classes | done: all UNSAT |
+| 5 | agrees: 3,058,524 classes | done: all UNSAT |
 | 6..23 | — | done: all UNSAT (3 instances by the SAT encoding, below) |
+
+The second check used about 3,080 core-hours on Fab.
 
 ## Completion by complete_dfs5
 
@@ -29,6 +32,7 @@ For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ com
 |---|---|---|---|---|---|---|
 | 3 | 19,043,774 | 19,043,774 | 0 | 0 | 3,491,147.1 | Fab |
 | 4 | 3,947,172 | 3,947,172 | 0 | 0 | 2,117,914.6 | Fab |
+| 5 | 3,058,524 | 3,058,524 | 0 | 0 | 3,310,508.1 | Fab |
 | 6 | 175,228 | 175,228 | 0 | 0 | 356,270.1 | Fab |
 | 7 | 122,499 | 122,499 | 0 | 0 | 249,996.5 | Fab |
 | 8 | 92,616 | 92,616 | 0 | 0 | 40,866.8 | Fab |
@@ -60,6 +64,21 @@ K=2: GENERATION AGREES: the seeds are exactly the classes in the window
 ```
 
 So the 41,513,448 seeds of the first pass are exactly the 17,395,961 classes of the window, some of them several times.
+
+## Listing compared, k = 3..5
+
+`scripts/sc_list.sh` relists each window with `q7seeds2` and reduces the halves to classes by `gen canon`; `scripts/sc_cmp_check.sh` compares them with the first pass's `gen` lists:
+
+```
+K=3: window classes 19043774 (repeated 0), seed classes 19043774, not snakepit 0, outside window 0, missing 0, extra 0
+K=3: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=4: window classes 3947172 (repeated 0), seed classes 3947172, not snakepit 0, outside window 0, missing 0, extra 0
+K=4: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+K=5: window classes 3058524 (repeated 0), seed classes 3058524, not snakepit 0, outside window 0, missing 0, extra 0
+K=5: SECOND CHECK: GENERATION AGREES: the two programs list exactly the same classes in the window
+```
+
+So `q7seeds2` and `gen` list exactly the same classes in the windows $k=3,4,5$ (26,049,470 classes).
 
 ## Node-limit instances
 

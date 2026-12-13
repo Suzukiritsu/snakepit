@@ -4,7 +4,7 @@
 
 $L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the paper's forest bound $L(n,k)+k\le2^{n-1}$ (Orland et al., Appendix D.1, from Huang's sensitivity theorem). So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases.
 
-**Second check.** A second program redoes the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$; the listing for $k\ge6$ is not redone. Done, with the same result: listing and completion for $k=2$, completion for $6\le k\le23$; three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`. Still running: $3\le k\le5$ (26.0 million classes).
+**Second check.** A second program redid the completion search (whether a heavy half completes to a 105-edge snakepit) for every $k$, and the listing of the heavy halves for $k\le5$, with the same result; the listing for $k\ge6$ was not redone. Three instances on which the second completion program reached its node limit were decided UNSAT by a third program, the SAT encoding of `src/cell_bound.py`.
 
 ## The reduction (`reduction.pdf`)
 
