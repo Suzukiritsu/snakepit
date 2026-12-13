@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\title{Splitting a few-component snakepit in $Q_8$}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{definition}
+A \emph{snakepit} in the hypercube $Q_n$ is a vertex set $S$ whose induced subgraph $Q_n[S]$ is a linear forest: every
+component is a path (an isolated vertex is a path with no edge). Write $v(S)=|S|$, $e(S)$ for the number of edges of
+$Q_n[S]$ and $k(S)$ for its number of components, so $v(S)=e(S)+k(S)$. For $u\in S$, $\deg_S(u)$ is the degree of $u$ in
+$Q_n[S]$, which is at most $2$. $L(n,k)$ is the largest $e(S)$ over snakepits with $k(S)=k$.
+\end{definition}
+
+For a linear forest, every path component with $m\geq1$ vertices has degree sum $2(m-1)$, so
+\begin{equation}\label{eq:deficit}
+  \sum_{u\in S}\bigl(2-\deg_S(u)\bigr)=2\,k(S).
+\end{equation}
+We call $2-\deg_S(u)$ the \emph{deficit} of $u$ in $S$; an end of a path with at least one edge has deficit $1$ and an
+isolated vertex has deficit $2$.
+
+\paragraph{Splitting.} Fix a coordinate $j$ of $Q_n$. Identify each of the two subcubes $\{x_j=0\}$ and $\{x_j=1\}$ with
+$Q_{n-1}$ by deleting coordinate $j$, and write $(x,b)$ for the vertex of $Q_n$ obtained from $x\in Q_{n-1}$ by inserting $b$ as coordinate $j$. For a snakepit $F$ in $Q_n$ let $A$ and $B$ be the images of $F\cap\{x_j=0\}$ and
+$F\cap\{x_j=1\}$, and let $c$ be the number of edges of $Q_n[F]$ in direction $j$ (\emph{cross edges}). A cross edge
+joins $(x,0)$ and $(x,1)$ for a position $x\in A\cap B$, and every $x\in A\cap B$ gives one because $Q_n[F]$ is an induced subgraph, so $c=|A\cap B|$.
+Each subcube is an induced subgraph of $Q_n$, and an induced subgraph of a linear forest is a linear forest, so $A$ and
+$B$ are snakepits in $Q_{n-1}$.
+
+\begin{lemma}[Split identities]\label{lem:split}
+With this notation,
+\begin{enumerate}
+\item[(a)] $e(F)=e(A)+e(B)+c$;
+\item[(b)] $k(F)=k(A)+k(B)-c$;
+\item[(c)] the deficits of $F$ carried by the vertices of each half are
+  \[\sum_{u\in F\cap\{x_j=0\}}\bigl(2-\deg_F(u)\bigr)=2k(A)-c,\qquad \sum_{u\in F\cap\{x_j=1\}}\bigl(2-\deg_F(u)\bigr)=2k(B)-c,\]
+  both are non-negative, and they add up to $2k(F)$;
+\item[(d)] consequently $c\leq 2\min\bigl(k(A),k(B)\bigr)$ and $|k(A)-k(B)|\leq k(F)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Every edge of $Q_n[F]$ either joins two vertices with equal coordinate $j$, and is then the lift of an edge of
+$Q_{n-1}[A]$ or of $Q_{n-1}[B]$, or it is a cross edge. Conversely every edge of $Q_{n-1}[A]$ or $Q_{n-1}[B]$ lifts to an
+edge of $Q_n[F]$, since $Q_n[F]$ is induced.
+
+(b) The graph $Q_{n-1}[A]\sqcup Q_{n-1}[B]$ is a forest with $k(A)+k(B)$ components, and $Q_n[F]$ is obtained from it by
+adding the $c$ cross edges. Since $Q_n[F]$ is a forest, each added edge joins two different components of the graph built
+so far, and so lowers the number of components by exactly one.
+
+(c) A vertex $u=(x,0)$ of $F$ has $\deg_F(u)=\deg_A(x)+[x\in B]$, because its only neighbour outside the subcube
+$\{x_j=0\}$ is $(x,1)$. Summing $2-\deg_F(u)$ over the vertices with $x_j=0$ and using \eqref{eq:deficit} for $A$ gives
+$2k(A)-|A\cap B|=2k(A)-c$. Each term is non-negative since $\deg_F(u)\leq2$. The same holds for $B$, and the two sums
+together are the sum \eqref{eq:deficit} for $F$, which is $2k(F)$.
+
+(d) Non-negativity in (c) gives $c\leq 2k(A)$ and $c\leq 2k(B)$. By (b), $k(A)-k(B)=k(F)+c-2k(B)\leq k(F)$, and
+symmetrically $k(B)-k(A)\leq k(F)$.
+\end{proof}
+
+\begin{lemma}[Exact edge count]\label{lem:exact}
+Let $E_0\geq0$. If $Q_n$ has a snakepit with $k$ components and at least $E_0$ edges, it has one with $k$ components and exactly $E_0$
+edges.
+\end{lemma}
+
+\begin{proof}
+If $e(F)=E_0$ there is nothing to do. Let $F$ have $k$ components and $e(F)>E_0\geq0$ edges. Some component is a path with at least one edge; delete one of
+its two end vertices. The rest of that path is still an induced path with at least one vertex, the other components are
+untouched, and the result is an induced subgraph of $Q_n[F]$, hence a snakepit. It has $k$ components and $e(F)-1$
+edges. Repeat until $E_0$ edges remain.
+\end{proof}
+
+\begin{proposition}[Heavy half]\label{prop:heavy}
+Suppose $L(8,k)\geq105$. Then there are a snakepit $F$ in $Q_8$ with $k$ components and exactly $105$ edges and a
+coordinate $j$ with $c\leq13$ cross edges such that, with $A$ the half with more vertices (if they tie, the half with
+fewer components, and either half if those tie too) and $B$ the other,
+\begin{gather*}
+  v(A)\geq\Bigl\lceil\tfrac{105+k}{2}\Bigr\rceil,\qquad
+  k(A)\leq k+\Bigl\lfloor\tfrac{c}{2}\Bigr\rfloor\leq k+6,\\
+  v(A)\leq L(7,k(A))+k(A),\qquad v(B)\leq L(7,k(B))+k(B).
+\end{gather*}
+If moreover $v(A)=v(B)$, which happens only for odd $k$, with $v(A)=(105+k)/2$, then
+$k(A)\leq\bigl\lfloor\tfrac{k+c}{2}\bigr\rfloor\leq\bigl\lfloor\tfrac{k+13}{2}\bigr\rfloor$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:exact} gives $F$ with $k$ components and $105$ edges, so $v(F)=105+k$. Lemma~\ref{lem:split} is
+symmetric in the two halves, so it holds with $A$ and $B$ named as in the statement. The eight directions carry
+$105$ edges in total, so some coordinate $j$ carries $c\leq\lfloor105/8\rfloor=13$ of them. The halves satisfy
+$v(A)+v(B)=v(F)=105+k$ and $v(A)\geq v(B)$, which gives the first bound. By Lemma~\ref{lem:split}(c), $2k(B)\geq c$,
+and by Lemma~\ref{lem:split}(b), $k(A)=k+c-k(B)\leq k+c/2$; as $k(A)$ is an integer, $k(A)\leq k+\lfloor c/2\rfloor$.
+Finally $A$ is a snakepit in $Q_7$ with $k(A)$ components, so $e(A)\leq L(7,k(A))$ and $v(A)=e(A)+k(A)$. The same
+holds for $B$, which is non-empty: every vertex of $A$ has at most two neighbours in $A$, so at least $5$ in $Q_7$
+outside $A$, and every vertex outside $A$ has at most $7$ neighbours in $A$; counting the edges between $A$ and its
+complement gives $5v(A)\leq7(128-v(A))$, so $v(A)\leq74<105+k$ and $v(B)=105+k-v(A)>0$.
+If $v(A)=v(B)$, then $2v(A)=105+k$, so $k$ is odd, and the choice of $A$ gives $k(A)\leq k(B)$; with
+$k(A)+k(B)=k+c$ from Lemma~\ref{lem:split}(b) this is $2k(A)\leq k+c$; as $k(A)$ is an integer,
+$k(A)\leq\lfloor(k+c)/2\rfloor$, and $c\leq13$ gives the last bound.
+\end{proof}
+
+\begin{corollary}[Two components]\label{cor:k2}
+Use the exact values $L(7,k)=50,50,50,52,51,50,49,48$ for $k=1,\dots,8$ (Orland et al., arXiv:2607.15270v3, Appendix~D; their $L(n,k)$ is the $L(n,k)$ defined here). If $L(8,2)\geq105$,
+then in Proposition~\ref{prop:heavy}
+\begin{gather*}
+  54\leq v(A)\leq56,\qquad v(B)=107-v(A),\\ 4\leq k(A)\leq 8,\qquad 2\leq k(B)\leq 8,\qquad |k(A)-k(B)|\leq2,\qquad 4\leq c\leq13;
+\end{gather*}
+the halves carry deficits $2k(A)-c$ and $2k(B)-c$ (Lemma~\ref{lem:split}(c)), which add up to $4$, and $k(A)+k(B)=c+2$.
+$F$ has no isolated vertex, so these deficits count the four ends of the two paths of $F$.
+\end{corollary}
+
+\begin{proof}
+Here $v(F)=107$, so $v(A)\geq54$, and $k(A)\leq 2+6=8$. Then $v(A)\leq L(7,k(A))+k(A)$ with $k(A)\leq8$ gives
+$v(A)\leq56$, and $v(A)\geq54$ excludes $k(A)\leq3$, where $L(7,k)+k\leq53$. The rest is Lemma~\ref{lem:split} with
+$k(F)=2$: $k(B)=c+2-k(A)\leq 2+\lfloor c/2\rfloor\leq8$ as for $k(A)$, and $k(B)\geq k(A)-2\geq2$ by Lemma~\ref{lem:split}(d); then
+$c=k(A)+k(B)-2\geq4$. An isolated vertex of $F$ would leave the other component a single induced
+path with $105$ edges, more than $98$, the snake-in-the-box maximum in $Q_8$ (Östergård and Pettersson, \emph{Exhaustive
+search for snake-in-the-box codes}, Graphs Combin.\ 31 (2015) 1019--1028).
+\end{proof}
+
+\begin{corollary}[Three to five components]\label{cor:k345}
+With $L(7,1)=L(7,2)=L(7,3)=50$ (Orland et al., Appendix~D), suppose $L(8,k)\geq105$ for some $k\in\{3,4,5\}$. Then
+in Proposition~\ref{prop:heavy}
+\begin{itemize}
+\item $k=3$: $v(A)\geq54$ and $4\leq k(A)\leq9$; if $v(A)=54$, then $k(A)\leq8$;
+\item $k=4$: $v(A)\geq55$ and $4\leq k(A)\leq10$;
+\item $k=5$: $v(A)\geq55$ and $4\leq k(A)\leq11$; if $v(A)=55$, then $k(A)\leq9$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+The lower bounds on $v(A)$ are $\lceil108/2\rceil=54$, $\lceil109/2\rceil=55$ and $\lceil110/2\rceil=55$, and the upper
+bounds $k(A)\leq k+6$ are those of Proposition~\ref{prop:heavy}. Since $L(7,k')+k'=51,52,53$ for $k'=1,2,3$, the bound
+$v(A)\leq L(7,k(A))+k(A)$ excludes $1\leq k(A)\leq3$ once $v(A)\geq54$, and $k(A)\geq1$ because $A$ is non-empty. For $k=3$ and $k=5$, $v(F)=108$ and $110$ are
+even, and $v(A)=54$, respectively $55$, means $v(A)=v(B)$; then the last statement of Proposition~\ref{prop:heavy}
+gives $k(A)\leq\lfloor16/2\rfloor=8$, respectively $\lfloor18/2\rfloor=9$.
+\end{proof}
+
+\begin{proposition}[Heavy layer]\label{prop:layer}
+Let $A$ be a snakepit in $Q_7$ with $1\leq k(A)\leq16$. Then $e(A)\leq52$, and for a coordinate $i$ along which $A$ has
+the fewest edges, the number $c'$ of these edges satisfies $c'\leq\lfloor e(A)/7\rfloor\leq7$. Split $A$ along $i$, and
+let $L$ be the half with more vertices (either if they tie) and $M$ the other. Then
+\[
+  v(L)\geq\Bigl\lceil\tfrac{v(A)}{2}\Bigr\rceil,\qquad v(M)\leq v(L),\qquad
+  k(L)\leq k(A)+\Bigl\lfloor\tfrac{c'}{2}\Bigr\rfloor\leq k(A)+3.
+\]
+Moreover, $A$ is mapped by an automorphism of $Q_7$ to a snakepit $A'=(L^*\times\{0\})\cup(M'\times\{1\})$, the last
+coordinate written second, in which $L^*$ is any prescribed member of the orbit of $L$ under the maps
+$x\mapsto\sigma(x)\oplus a$ of $Q_6$, with $\sigma$ a permutation of the coordinates and $a\in\{0,1\}^6$ (these maps
+are all the automorphisms of $Q_6$; Harary, Hayes and Wu, Comput.\ Math.\ Appl.\ 15 (1988) 277--289), $v(M')\leq
+v(L^*)$, the last coordinate carries $c'\leq7$ edges of $A'$, and no coordinate carries fewer.
+\end{proposition}
+
+\begin{proof}
+By Orland et al.\ (Appendix~D.1), $L(7,k)\leq52$ for $1\leq k\leq16$ (the values for $k=1,\dots,8$ are listed in
+Corollary~\ref{cor:k2}, and $L(7,k)=48$ for $9\leq k\leq16$), so $e(A)\leq L(7,k(A))\leq52$. The seven coordinates
+carry $e(A)$ edges in total, so the least used one carries $c'\leq\lfloor e(A)/7\rfloor\leq\lfloor52/7\rfloor=7$. As
+$v(L)+v(M)=v(A)$ and $v(L)\geq v(M)$, $v(L)\geq\lceil v(A)/2\rceil$. Lemma~\ref{lem:split} holds in every dimension
+and is symmetric in the two halves; applied with $F=A$ in $Q_7$ and halves $L$, $M$, part (c) gives $2k(M)\geq c'$ and part (b) gives
+$k(L)=k(A)+c'-k(M)\leq k(A)+c'/2$, so $k(L)\leq k(A)+\lfloor c'/2\rfloor$ as $k(L)$ is an integer.
+
+For the last statement, move coordinate $i$ to the last place, keeping the order of the others, and if $L$ is the half
+with last coordinate $1$, flip that coordinate. Both maps are automorphisms of $Q_7$; they send $A$ to a snakepit whose number of
+edges along each coordinate is that of $A$ along the corresponding coordinate, so the last coordinate is still least
+used, and the half with last coordinate $0$ is $L$ itself. Finally, if $\psi(x)=\sigma(x)\oplus a$ maps $L$ to $L^*$,
+then $(x,b)\mapsto(\psi(x),b)$ is an automorphism of $Q_7$. It maps each half onto itself, and it
+maps the edges along the last coordinate to edges along the last coordinate and the edges along the first six
+coordinates to edges along the first six; the numbers of edges along the first six coordinates are permuted among
+themselves, because $\psi$ sends edges along coordinate $j$ to edges along coordinate $\sigma(j)$. So the last coordinate stays least
+used, with $c'$ edges, and $v(M')=v(M)\leq v(L)=v(L^*)$.
+\end{proof}
+
+\begin{corollary}[Layers of the heavy halves]\label{cor:layers}
+Suppose $L(8,k)\geq105$ for some $k\in\{2,3,4,5\}$. Then the half $A$ of Corollaries~\ref{cor:k2} and~\ref{cor:k345}
+has a heavy layer $L$, as in Proposition~\ref{prop:layer}, with $v(L)\geq27$ and $k(L)\leq14$; more precisely,
+$v(L)\geq27,27,28,28$ and $k(L)\leq11,12,13,14$ for $k=2,3,4,5$.
+\end{corollary}
+
+\begin{proof}
+By Corollaries~\ref{cor:k2} and~\ref{cor:k345}, $v(A)\geq54,54,55,55$ and $4\leq k(A)\leq8,9,10,11$ for $k=2,3,4,5$,
+so $1\leq k(A)\leq16$ and Proposition~\ref{prop:layer} applies: $v(L)\geq\lceil v(A)/2\rceil$ and $k(L)\leq k(A)+3$.
+\end{proof}
+
+\begin{lemma}[One heavy half per class]\label{lem:class}
+Let $\varphi$ be an automorphism of $Q_7$ and define $\Phi(x,b)=(\varphi(x),b)$ for $x\in Q_7$, $b\in\{0,1\}$. Then $\Phi$
+is an automorphism of $Q_8$ that maps each half $\{x_j=b\}$ onto itself and cross edges to cross edges. If $F$ splits
+into $A$, $B$ with $c$ cross edges, then $\Phi(F)$ is a snakepit with $e(\Phi(F))=e(F)$ and $k(\Phi(F))=k(F)$, and it
+splits into $\varphi(A)$, $\varphi(B)$ with the same $c$.
+\end{lemma}
+
+\begin{proof}
+Two vertices $(x,b)$, $(y,b')$ of $Q_8$ are adjacent exactly when either $b=b'$ and $x,y$ are adjacent in $Q_7$, or $x=y$
+and $b\neq b'$. Since $\varphi$ is a bijection preserving adjacency in $Q_7$, $\Phi$ is a bijection preserving both
+kinds of adjacency, so it is an automorphism of $Q_8$; it fixes the coordinate $b$ (coordinate $j$), so it maps each half onto
+itself, and it maps the cross edge $(x,0)(x,1)$ to the cross edge $(\varphi(x),0)(\varphi(x),1)$. An automorphism maps
+$Q_8[F]$ isomorphically onto $Q_8[\Phi(F)]$, so $\Phi(F)$ is a snakepit with the same numbers of edges and components,
+and the same number of cross edges. Its halves are $\varphi(A)$ and $\varphi(B)$ by definition of $\Phi$.
+\end{proof}
+
+\begin{corollary}[Computational criterion]\label{cor:criterion}
+Let $2\leq k\leq 23$. Suppose that for one representative $A$ of each $\mathrm{Aut}(Q_7)$-class of snakepits in $Q_7$ with
+\[
+  v(A)\geq\Bigl\lceil\tfrac{105+k}{2}\Bigr\rceil,\qquad 4\leq k(A)\leq k+6,\qquad
+  k(A)\leq\Bigl\lfloor\tfrac{k+13}{2}\Bigr\rfloor\ \text{if}\ v(A)=\tfrac{105+k}{2},
+\]
+there is no $B\subseteq Q_7$ such that $F=(A\times\{0\})\cup(B\times\{1\})$ is a snakepit in $Q_8$ with exactly $k$
+components, exactly $105$ edges and at most $13$ cross edges. Then $L(8,k)\leq104$.
+\end{corollary}
+
+\begin{proof}
+Suppose $L(8,k)\geq105$. Proposition~\ref{prop:heavy} gives a snakepit $F$ with $k$ components and $105$ edges, a
+coordinate $j$ with $c\leq13$ cross edges, and the half $A$ chosen there, which satisfies the three displayed conditions
+except possibly $k(A)\geq4$. Since $v(A)\geq\lceil(105+k)/2\rceil\geq54$ and $L(7,k')+k'\leq53$ for $k'\leq3$ (the values in
+Corollary~\ref{cor:k345}), $v(A)\leq L(7,k(A))+k(A)$ forces $k(A)\geq4$. Move coordinate $j$ to the last place,
+keeping the order of the others, and if $A$ is the half with last coordinate $1$, flip that coordinate; both maps are
+automorphisms of $Q_8$ that preserve $v$, $e$ and $k$ and map the cross edges onto the cross edges along the last coordinate, and afterwards $F=(A\times\{0\})\cup(B\times\{1\})$.
+Let $A_0$ be the chosen representative of the class of $A$, and $\varphi$ an automorphism of $Q_7$ with $\varphi(A)=A_0$.
+The conditions on $A$ depend only on $v(A)$ and $k(A)$, so $A_0$ satisfies them too, and by Lemma~\ref{lem:class}
+$\Phi(F)=(A_0\times\{0\})\cup(\varphi(B)\times\{1\})$ is a snakepit with $k$ components, $105$ edges and $c\leq13$
+cross edges. So $B'=\varphi(B)$ is a completion of $A_0$, against the hypothesis.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:heavy} is Östergård and Pettersson's Theorem~2 (Graphs Combin.\ 31 (2015), p.~1025) specialised
+to $105$ edges in $Q_8$: that theorem states that every $n$-dimensional collection of $s$ paths with $K$ vertices extends
+an $(n-1)$-dimensional collection with at least $K/2$ vertices and at most $s+(K-s)/(2n)$ paths, and with $s=k$,
+$K-s=105$ and $n=8$ this gives $v(A)\geq(105+k)/2$ and $k(A)\leq k+6$. Orland et al.\ (Appendix~D.2) use the same
+splitting for $Q_7$. Lemma~\ref{lem:split}(c) adds the exact per-half deficit count, and the tie rule is new. For $k=2$, the tuples
+$(v(A),k(A),v(B),k(B),c)$ with $v(A)+v(B)=107$, $v(A)>v(B)$, $k(A)+k(B)=c+2$, $0\leq c\leq13$, $2k(A)\geq c$, $2k(B)\geq c$
+and $1\leq k(X)\leq v(X)\leq L(7,k(X))+k(X)$ for $X=A,B$ (these force $k(X)\leq8$) number $62$ ($c$ and $v(B)$ are
+determined by the rest). Examples are
+$(54,8,53,6,12)$, which puts all four ends of $F$ in $A$, and $(54,8,53,7,13)$.
+\end{remark}
+
+\end{document}

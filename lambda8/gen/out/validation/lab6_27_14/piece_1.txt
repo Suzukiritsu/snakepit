@@ -1,0 +1,329 @@
+raw v 27 k 1 R 2 sets 22 tuples 384
+v 27 k 1 labelled 4224
+raw v 27 k 2 R 2 sets 950 tuples 384
+raw v 27 k 2 R 4 sets 6769 tuples 384
+v 27 k 2 labelled 832224
+raw v 27 k 3 R 2 sets 783 tuples 384
+raw v 27 k 3 R 4 sets 36465 tuples 384
+raw v 27 k 3 R 6 sets 83495 tuples 384
+v 27 k 3 labelled 8994656
+raw v 27 k 4 R 2 sets 342 tuples 384
+raw v 27 k 4 R 4 sets 28284 tuples 384
+raw v 27 k 4 R 6 sets 193162 tuples 384
+raw v 27 k 4 R 8 sets 258948 tuples 384
+v 27 k 4 labelled 27572800
+raw v 27 k 5 R 2 sets 650 tuples 384
+raw v 27 k 5 R 4 sets 24383 tuples 384
+raw v 27 k 5 R 6 sets 213978 tuples 384
+raw v 27 k 5 R 8 sets 511054 tuples 384
+raw v 27 k 5 R 10 sets 306877 tuples 384
+v 27 k 5 partial (combine the raw lines)
+raw v 27 k 6 R 2 sets 395 tuples 384
+raw v 27 k 6 R 4 sets 23257 tuples 384
+raw v 27 k 6 R 6 sets 182680 tuples 384
+raw v 27 k 6 R 8 sets 655922 tuples 384
+raw v 27 k 6 R 10 sets 535033 tuples 384
+raw v 27 k 6 R 12 sets 154643 tuples 384
+v 27 k 6 partial (combine the raw lines)
+raw v 27 k 7 R 2 sets 338 tuples 384
+raw v 27 k 7 R 4 sets 38559 tuples 384
+raw v 27 k 7 R 6 sets 278190 tuples 384
+raw v 27 k 7 R 8 sets 965137 tuples 384
+raw v 27 k 7 R 10 sets 1141589 tuples 384
+raw v 27 k 7 R 12 sets 445566 tuples 384
+raw v 27 k 7 R 14 sets 96782 tuples 384
+v 27 k 7 partial (combine the raw lines)
+raw v 27 k 8 R 4 sets 35199 tuples 384
+raw v 27 k 8 R 6 sets 326374 tuples 384
+raw v 27 k 8 R 8 sets 1289504 tuples 384
+raw v 27 k 8 R 10 sets 1956942 tuples 384
+raw v 27 k 8 R 12 sets 1158500 tuples 384
+raw v 27 k 8 R 14 sets 350219 tuples 384
+raw v 27 k 8 R 16 sets 58706 tuples 384
+v 27 k 8 partial (combine the raw lines)
+raw v 27 k 9 R 2 sets 275 tuples 384
+raw v 27 k 9 R 4 sets 28719 tuples 384
+raw v 27 k 9 R 6 sets 345828 tuples 384
+raw v 27 k 9 R 8 sets 1447382 tuples 384
+raw v 27 k 9 R 10 sets 2700326 tuples 384
+raw v 27 k 9 R 12 sets 2151351 tuples 384
+raw v 27 k 9 R 14 sets 773743 tuples 384
+raw v 27 k 9 R 16 sets 186290 tuples 384
+raw v 27 k 9 R 18 sets 84 tuples 384
+v 27 k 9 partial (combine the raw lines)
+raw v 27 k 10 R 4 sets 12209 tuples 384
+raw v 27 k 10 R 6 sets 202716 tuples 384
+raw v 27 k 10 R 8 sets 1082813 tuples 384
+raw v 27 k 10 R 10 sets 2532028 tuples 384
+raw v 27 k 10 R 12 sets 2531752 tuples 384
+raw v 27 k 10 R 14 sets 1213432 tuples 384
+raw v 27 k 10 R 16 sets 295771 tuples 384
+raw v 27 k 10 R 18 sets 3855 tuples 384
+v 27 k 10 partial (combine the raw lines)
+raw v 27 k 11 R 4 sets 7584 tuples 384
+raw v 27 k 11 R 6 sets 116288 tuples 384
+raw v 27 k 11 R 8 sets 647086 tuples 384
+raw v 27 k 11 R 10 sets 1646706 tuples 384
+raw v 27 k 11 R 12 sets 2049064 tuples 384
+raw v 27 k 11 R 14 sets 1284864 tuples 384
+raw v 27 k 11 R 16 sets 364688 tuples 384
+raw v 27 k 11 R 18 sets 18296 tuples 384
+raw v 27 k 11 R 20 sets 820 tuples 384
+v 27 k 11 partial (combine the raw lines)
+raw v 27 k 12 R 4 sets 188 tuples 384
+raw v 27 k 12 R 6 sets 29775 tuples 384
+raw v 27 k 12 R 8 sets 270795 tuples 384
+raw v 27 k 12 R 10 sets 755636 tuples 384
+raw v 27 k 12 R 12 sets 1115497 tuples 384
+raw v 27 k 12 R 14 sets 910044 tuples 384
+raw v 27 k 12 R 16 sets 368862 tuples 384
+raw v 27 k 12 R 18 sets 55025 tuples 384
+raw v 27 k 12 R 20 sets 5970 tuples 384
+raw v 27 k 12 R 24 sets 34 tuples 384
+v 27 k 12 partial (combine the raw lines)
+raw v 27 k 13 R 4 sets 876 tuples 384
+raw v 27 k 13 R 6 sets 15095 tuples 384
+raw v 27 k 13 R 8 sets 97977 tuples 384
+raw v 27 k 13 R 10 sets 309987 tuples 384
+raw v 27 k 13 R 12 sets 498209 tuples 384
+raw v 27 k 13 R 14 sets 506021 tuples 384
+raw v 27 k 13 R 16 sets 330339 tuples 384
+raw v 27 k 13 R 18 sets 81836 tuples 384
+raw v 27 k 13 R 20 sets 10450 tuples 384
+raw v 27 k 13 R 22 sets 3643 tuples 384
+raw v 27 k 13 R 24 sets 225 tuples 384
+v 27 k 13 partial (combine the raw lines)
+raw v 27 k 14 R 6 sets 4195 tuples 384
+raw v 27 k 14 R 8 sets 39462 tuples 384
+raw v 27 k 14 R 10 sets 125589 tuples 384
+raw v 27 k 14 R 12 sets 218668 tuples 384
+raw v 27 k 14 R 14 sets 314990 tuples 384
+raw v 27 k 14 R 16 sets 196013 tuples 384
+raw v 27 k 14 R 18 sets 60806 tuples 384
+raw v 27 k 14 R 20 sets 38381 tuples 384
+raw v 27 k 14 R 22 sets 5571 tuples 384
+raw v 27 k 14 R 24 sets 223 tuples 384
+raw v 27 k 14 R 26 sets 465 tuples 384
+v 27 k 14 partial (combine the raw lines)
+raw v 28 k 2 R 2 sets 15 tuples 384
+raw v 28 k 2 R 4 sets 683 tuples 384
+v 28 k 2 labelled 68448
+raw v 28 k 3 R 4 sets 673 tuples 384
+raw v 28 k 3 R 6 sets 4793 tuples 384
+v 28 k 3 labelled 371360
+raw v 28 k 4 R 4 sets 939 tuples 384
+raw v 28 k 4 R 6 sets 5709 tuples 384
+raw v 28 k 4 R 8 sets 16178 tuples 384
+v 28 k 4 labelled 1232064
+raw v 28 k 5 R 4 sets 131 tuples 384
+raw v 28 k 5 R 6 sets 4289 tuples 384
+raw v 28 k 5 R 8 sets 12021 tuples 384
+raw v 28 k 5 R 10 sets 5717 tuples 384
+v 28 k 5 partial (combine the raw lines)
+raw v 28 k 6 R 4 sets 1172 tuples 384
+raw v 28 k 6 R 6 sets 5400 tuples 384
+raw v 28 k 6 R 8 sets 29354 tuples 384
+raw v 28 k 6 R 10 sets 17356 tuples 384
+raw v 28 k 6 R 12 sets 5925 tuples 384
+v 28 k 6 partial (combine the raw lines)
+raw v 28 k 7 R 4 sets 1118 tuples 384
+raw v 28 k 7 R 6 sets 8135 tuples 384
+raw v 28 k 7 R 8 sets 48906 tuples 384
+raw v 28 k 7 R 10 sets 63810 tuples 384
+raw v 28 k 7 R 12 sets 22249 tuples 384
+raw v 28 k 7 R 14 sets 6439 tuples 384
+v 28 k 7 partial (combine the raw lines)
+raw v 28 k 8 R 4 sets 3401 tuples 384
+raw v 28 k 8 R 6 sets 19170 tuples 384
+raw v 28 k 8 R 8 sets 101936 tuples 384
+raw v 28 k 8 R 10 sets 153429 tuples 384
+raw v 28 k 8 R 12 sets 82614 tuples 384
+raw v 28 k 8 R 14 sets 32579 tuples 384
+raw v 28 k 8 R 16 sets 11587 tuples 384
+v 28 k 8 partial (combine the raw lines)
+raw v 28 k 9 R 4 sets 1368 tuples 384
+raw v 28 k 9 R 6 sets 14759 tuples 384
+raw v 28 k 9 R 8 sets 106110 tuples 384
+raw v 28 k 9 R 10 sets 230043 tuples 384
+raw v 28 k 9 R 12 sets 190462 tuples 384
+raw v 28 k 9 R 14 sets 71367 tuples 384
+raw v 28 k 9 R 16 sets 30955 tuples 384
+v 28 k 9 partial (combine the raw lines)
+raw v 28 k 10 R 4 sets 1322 tuples 384
+raw v 28 k 10 R 6 sets 15289 tuples 384
+raw v 28 k 10 R 8 sets 84037 tuples 384
+raw v 28 k 10 R 10 sets 235929 tuples 384
+raw v 28 k 10 R 12 sets 244690 tuples 384
+raw v 28 k 10 R 14 sets 108205 tuples 384
+raw v 28 k 10 R 16 sets 41689 tuples 384
+raw v 28 k 10 R 18 sets 144 tuples 384
+v 28 k 10 partial (combine the raw lines)
+raw v 28 k 11 R 6 sets 3455 tuples 384
+raw v 28 k 11 R 8 sets 37212 tuples 384
+raw v 28 k 11 R 10 sets 128294 tuples 384
+raw v 28 k 11 R 12 sets 182614 tuples 384
+raw v 28 k 11 R 14 sets 126904 tuples 384
+raw v 28 k 11 R 16 sets 40698 tuples 384
+raw v 28 k 11 R 18 sets 1821 tuples 384
+v 28 k 11 partial (combine the raw lines)
+raw v 28 k 12 R 6 sets 1062 tuples 384
+raw v 28 k 12 R 8 sets 11345 tuples 384
+raw v 28 k 12 R 10 sets 43407 tuples 384
+raw v 28 k 12 R 12 sets 73188 tuples 384
+raw v 28 k 12 R 14 sets 85046 tuples 384
+raw v 28 k 12 R 16 sets 41730 tuples 384
+raw v 28 k 12 R 18 sets 5292 tuples 384
+raw v 28 k 12 R 20 sets 874 tuples 384
+v 28 k 12 partial (combine the raw lines)
+raw v 28 k 13 R 6 sets 25 tuples 384
+raw v 28 k 13 R 8 sets 2390 tuples 384
+raw v 28 k 13 R 10 sets 14603 tuples 384
+raw v 28 k 13 R 12 sets 33784 tuples 384
+raw v 28 k 13 R 14 sets 51222 tuples 384
+raw v 28 k 13 R 16 sets 36784 tuples 384
+raw v 28 k 13 R 18 sets 15015 tuples 384
+raw v 28 k 13 R 20 sets 2577 tuples 384
+raw v 28 k 13 R 24 sets 91 tuples 384
+v 28 k 13 partial (combine the raw lines)
+raw v 28 k 14 R 6 sets 178 tuples 384
+raw v 28 k 14 R 8 sets 1503 tuples 384
+raw v 28 k 14 R 10 sets 6033 tuples 384
+raw v 28 k 14 R 12 sets 15349 tuples 384
+raw v 28 k 14 R 14 sets 32620 tuples 384
+raw v 28 k 14 R 16 sets 37068 tuples 384
+raw v 28 k 14 R 18 sets 11666 tuples 384
+raw v 28 k 14 R 20 sets 2385 tuples 384
+raw v 28 k 14 R 22 sets 2385 tuples 384
+raw v 28 k 14 R 24 sets 182 tuples 384
+raw v 28 k 14 R 28 sets 14 tuples 384
+v 28 k 14 partial (combine the raw lines)
+raw v 29 k 5 R 8 sets 66 tuples 384
+v 29 k 5 labelled 3168
+raw v 29 k 6 R 8 sets 723 tuples 384
+v 29 k 6 labelled 34704
+raw v 29 k 7 R 4 sets 59 tuples 384
+raw v 29 k 7 R 6 sets 353 tuples 384
+raw v 29 k 7 R 8 sets 2880 tuples 384
+raw v 29 k 7 R 10 sets 2620 tuples 384
+raw v 29 k 7 R 12 sets 1128 tuples 384
+raw v 29 k 7 R 14 sets 331 tuples 384
+v 29 k 7 partial (combine the raw lines)
+raw v 29 k 8 R 6 sets 242 tuples 384
+raw v 29 k 8 R 8 sets 5646 tuples 384
+raw v 29 k 8 R 10 sets 9985 tuples 384
+raw v 29 k 8 R 12 sets 3921 tuples 384
+raw v 29 k 8 R 14 sets 1906 tuples 384
+raw v 29 k 8 R 16 sets 2168 tuples 384
+v 29 k 8 partial (combine the raw lines)
+raw v 29 k 9 R 4 sets 193 tuples 384
+raw v 29 k 9 R 6 sets 639 tuples 384
+raw v 29 k 9 R 8 sets 9014 tuples 384
+raw v 29 k 9 R 10 sets 17362 tuples 384
+raw v 29 k 9 R 12 sets 10647 tuples 384
+raw v 29 k 9 R 14 sets 5328 tuples 384
+raw v 29 k 9 R 16 sets 4864 tuples 384
+v 29 k 9 partial (combine the raw lines)
+raw v 29 k 10 R 6 sets 286 tuples 384
+raw v 29 k 10 R 8 sets 4702 tuples 384
+raw v 29 k 10 R 10 sets 17790 tuples 384
+raw v 29 k 10 R 12 sets 19182 tuples 384
+raw v 29 k 10 R 14 sets 5731 tuples 384
+raw v 29 k 10 R 16 sets 4534 tuples 384
+v 29 k 10 partial (combine the raw lines)
+raw v 29 k 11 R 6 sets 38 tuples 384
+raw v 29 k 11 R 8 sets 1250 tuples 384
+raw v 29 k 11 R 10 sets 5891 tuples 384
+raw v 29 k 11 R 12 sets 10258 tuples 384
+raw v 29 k 11 R 14 sets 8093 tuples 384
+raw v 29 k 11 R 16 sets 3350 tuples 384
+raw v 29 k 11 R 18 sets 123 tuples 384
+v 29 k 11 partial (combine the raw lines)
+raw v 29 k 12 R 8 sets 56 tuples 384
+raw v 29 k 12 R 10 sets 1393 tuples 384
+raw v 29 k 12 R 12 sets 1839 tuples 384
+raw v 29 k 12 R 14 sets 4782 tuples 384
+raw v 29 k 12 R 16 sets 3774 tuples 384
+raw v 29 k 12 R 18 sets 582 tuples 384
+v 29 k 12 partial (combine the raw lines)
+raw v 29 k 13 R 8 sets 8 tuples 384
+raw v 29 k 13 R 10 sets 441 tuples 384
+raw v 29 k 13 R 12 sets 1369 tuples 384
+raw v 29 k 13 R 14 sets 4893 tuples 384
+raw v 29 k 13 R 16 sets 3902 tuples 384
+raw v 29 k 13 R 18 sets 1032 tuples 384
+raw v 29 k 13 R 20 sets 440 tuples 384
+v 29 k 13 partial (combine the raw lines)
+raw v 29 k 14 R 10 sets 294 tuples 384
+raw v 29 k 14 R 12 sets 624 tuples 384
+raw v 29 k 14 R 14 sets 2305 tuples 384
+raw v 29 k 14 R 16 sets 3671 tuples 384
+raw v 29 k 14 R 18 sets 2300 tuples 384
+raw v 29 k 14 R 20 sets 421 tuples 384
+raw v 29 k 14 R 24 sets 75 tuples 384
+v 29 k 14 partial (combine the raw lines)
+raw v 30 k 6 R 8 sets 44 tuples 384
+v 30 k 6 labelled 2112
+raw v 30 k 7 R 8 sets 174 tuples 384
+v 30 k 7 labelled 8352
+raw v 30 k 8 R 6 sets 33 tuples 384
+raw v 30 k 8 R 8 sets 381 tuples 384
+raw v 30 k 8 R 10 sets 412 tuples 384
+raw v 30 k 8 R 12 sets 233 tuples 384
+raw v 30 k 8 R 14 sets 89 tuples 384
+raw v 30 k 8 R 16 sets 345 tuples 384
+v 30 k 8 partial (combine the raw lines)
+raw v 30 k 9 R 8 sets 639 tuples 384
+raw v 30 k 9 R 10 sets 1395 tuples 384
+raw v 30 k 9 R 12 sets 146 tuples 384
+raw v 30 k 9 R 14 sets 154 tuples 384
+raw v 30 k 9 R 16 sets 592 tuples 384
+v 30 k 9 labelled 107344
+raw v 30 k 10 R 8 sets 191 tuples 384
+raw v 30 k 10 R 10 sets 834 tuples 384
+raw v 30 k 10 R 12 sets 1041 tuples 384
+raw v 30 k 10 R 14 sets 203 tuples 384
+raw v 30 k 10 R 16 sets 344 tuples 384
+v 30 k 10 partial (combine the raw lines)
+raw v 30 k 11 R 10 sets 45 tuples 384
+raw v 30 k 11 R 12 sets 72 tuples 384
+raw v 30 k 11 R 14 sets 224 tuples 384
+raw v 30 k 11 R 16 sets 178 tuples 384
+v 30 k 11 labelled 14448
+raw v 30 k 12 R 12 sets 102 tuples 384
+raw v 30 k 12 R 14 sets 231 tuples 384
+raw v 30 k 12 R 16 sets 313 tuples 384
+raw v 30 k 12 R 18 sets 80 tuples 384
+v 30 k 12 partial (combine the raw lines)
+raw v 30 k 13 R 10 sets 26 tuples 384
+raw v 30 k 13 R 14 sets 348 tuples 384
+raw v 30 k 13 R 16 sets 497 tuples 384
+raw v 30 k 13 R 18 sets 118 tuples 384
+v 30 k 13 partial (combine the raw lines)
+raw v 30 k 14 R 14 sets 91 tuples 384
+raw v 30 k 14 R 16 sets 185 tuples 384
+raw v 30 k 14 R 18 sets 123 tuples 384
+raw v 30 k 14 R 20 sets 89 tuples 384
+v 30 k 14 partial (combine the raw lines)
+raw v 31 k 7 R 8 sets 21 tuples 384
+v 31 k 7 labelled 1008
+raw v 31 k 8 R 8 sets 37 tuples 384
+raw v 31 k 8 R 16 sets 41 tuples 384
+v 31 k 8 labelled 2760
+raw v 31 k 9 R 8 sets 36 tuples 384
+raw v 31 k 9 R 10 sets 85 tuples 384
+raw v 31 k 9 R 16 sets 46 tuples 384
+v 31 k 9 labelled 6096
+raw v 31 k 11 R 16 sets 15 tuples 384
+v 31 k 11 labelled 360
+raw v 31 k 12 R 14 sets 26 tuples 384
+raw v 31 k 12 R 16 sets 33 tuples 384
+v 31 k 12 partial (combine the raw lines)
+raw v 31 k 13 R 16 sets 34 tuples 384
+raw v 31 k 13 R 18 sets 19 tuples 384
+v 31 k 13 partial (combine the raw lines)
+raw v 32 k 8 R 8 sets 5 tuples 384
+raw v 32 k 8 R 16 sets 3 tuples 384
+v 32 k 8 labelled 312
+raw v 32 k 12 R 16 sets 4 tuples 384
+v 32 k 12 labelled 96
+# total 39256536, 37.84 s cpu, piece 1 of 4

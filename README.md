@@ -11,12 +11,31 @@ components, and $\Lambda(n)=\max_k L(n,k)$. The table gives $\Lambda(n)$ exactly
 $n=8,9$; its central open question is whether a disjoint pair in $Q_8$ can beat density $13/32$, which needs
 $\Lambda(8)\ge 105$.
 
+## $\Lambda(8)=104$
+
+Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$ and no disjoint pair in $Q_8$ beats density $13/32$.
+The proof is in `lambda8/`. Split a hypothetical 105-edge snakepit with $k$ components along its least-used
+coordinate, as Östergård and Pettersson do for snakes (their Theorem 2) and the paper does for $Q_7$ (Appendix D.2).
+The heavier half is a snakepit in $Q_7$ with at least $\lceil(105+k)/2\rceil$ vertices and at most $k+6$ components
+(`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, about 68 million in all (41.5 million for
+$k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
+with two separately written programs; the second run is under way (`lambda8/second_check.md`).
+
+One window ($k=20$, 16 classes) takes about a minute on a laptop:
+
+```
+cd lambda8
+cc -O3 -o gen gen/gen.c && cc -O2 -o solve solve/solve.c
+./gen enum7 63 4 26 -W parents.txt && ./gen enum7 63 4 26 -L parents.txt > classes.txt
+awk '{print $1, 20, 105, 13}' classes.txt | ./solve      # 16 lines "UNSAT time"
+```
+
 **For anyone using the table as a benchmark for search methods.** The entries proved exact below (the last
 $\binom{n-1}{2}$ of every row) are ground truth:
 a learned construction can be scored against the true optimum there, not only against the previous record. Every
 entry improved here was one the table had derived from a neighbouring cell by an elementary move, so those entries
-are easy targets and say little about a method's strength. And the open part of $\Lambda(8)=104$ is a concrete case
-split of about 34,300 SAT sub-cases with very uneven solve times, a natural test for learned branching and splitting.
+are easy targets and say little about a method's strength. And the split-and-SAT route to $\Lambda(8)=104$ (result 3) is a
+concrete case split of about 34,300 SAT sub-cases with very uneven solve times, a natural test for learned branching and splitting.
 
 ## Results
 
@@ -49,7 +68,8 @@ bound for $n=8,9$, `proofs/tail/check.py` checks the lemmas and the construction
 the $Q_8$ bounds were also proved by a SAT solver (`src/cell_bound.py`), validated against the exact rows $n=4,5,6$.
 
 **3. Towards $\Lambda(8)=104$.** Since $L(8,1)=98$ and $L(8,k)\le 128-k$, $\Lambda(8)=104$ is equivalent to
-$L(8,k)\le 104$ for $k=2,\dots,23$. We proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
+$L(8,k)\le 104$ for $k=2,\dots,23$. The section at the top proves this for every $k$ by another route. By splitting
+and SAT we first proved it for the two largest values of $k$: $L(8,22)\le 104$ and $L(8,23)\le 104$
 (no snakepit in $Q_8$ with 22 or 23 components has 105 edges). The proof splits along the least-used coordinate, as
 the paper does for $Q_7$: with $c_0$ the number of edges along that coordinate, $e = e(A)+e(B)+c_0$, the two halves
 are snakepits of $Q_7$, $k=k_A+k_B-c_0$, every cross edge ends at path ends on both sides ($c_0\le 2k_A, 2k_B$), and

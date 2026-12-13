@@ -1,0 +1,3 @@
+raw v 59 k 11 R 16 sets 75 tuples 26880
+v 59 k 11 labelled 126000
+# total 126000, 12.91 s cpu, piece 3 of 4
