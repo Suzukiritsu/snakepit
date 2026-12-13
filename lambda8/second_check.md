@@ -19,8 +19,8 @@ For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ com
 | k | listing compared | completion by the other program |
 |---|---|---|
 | 2 | agrees: 17,395,961 classes | done: 41,513,448 seeds, all UNSAT |
-| 3 | running | done: all UNSAT |
-| 4, 5 | running | running |
+| 3, 4 | running | done: all UNSAT |
+| 5 | running | running |
 | 6..23 | — | done: all UNSAT (3 instances by the SAT encoding, below) |
 
 ## Completion by complete_dfs5
@@ -28,6 +28,7 @@ For $k\ge6$ the listing is not redone; its check is inherited from the $k=5$ com
 | k | instances | UNSAT | SAT | LIMIT | CPU (s) | where |
 |---|---|---|---|---|---|---|
 | 3 | 19,043,774 | 19,043,774 | 0 | 0 | 3,491,147.1 | Fab |
+| 4 | 3,947,172 | 3,947,172 | 0 | 0 | 2,117,914.6 | Fab |
 | 6 | 175,228 | 175,228 | 0 | 0 | 356,270.1 | Fab |
 | 7 | 122,499 | 122,499 | 0 | 0 | 249,996.5 | Fab |
 | 8 | 92,616 | 92,616 | 0 | 0 | 40,866.8 | Fab |
