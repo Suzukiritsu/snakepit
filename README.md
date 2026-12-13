@@ -68,12 +68,13 @@ more than 90,000 core-hours, far more computing time than I have. The hard sub-c
 $k\le 9$ reached the limit, against 33 of the 70 with $k\ge 10$ (an
 observation, not one of the tests fixed in advance below).
 
-**4. Which sub-cases are hard?** A small analysis was fixed in a script and committed (`analysis/hardness.py`,
-commit 55e88c8) before the per-sub-case solve times were downloaded or examined; the data are in
-`analysis/subcase_times.csv`. It covers the 451 sub-cases above
-(all of $k=22$ and $23$, and the sample) and 13 counts known before solving: $k$; the components, edges and vertices
-in each half; the cross edges $c_0$; and how far each half is from the $Q_7$ bound used in the split. Hardness is the
-solve time, a time-out ranking slowest. The answer is mostly negative.
+**4. Which sub-cases are hard?** Two analyses were each fixed in a committed protocol before the solve times they
+use were examined.
+
+The first (`analysis/hardness.py`, commit 55e88c8; data `analysis/subcase_times.csv`) covers the 451 Glucose sub-cases
+above (all of $k=22$ and $23$, and the sample) and 13 counts known before solving: $k$; the components, edges and
+vertices in each half; the cross edges $c_0$; and how far each half is from the $Q_7$ bound used in the split.
+Hardness is the solve time, a time-out ranking slowest. Its answer was mostly negative.
 - Pooled over all 451, the counts that track time best are the number of unused vertices in half $A$ (Spearman
   $+0.60$) and the distance of half $A$ from the $Q_7$ bound ($+0.52$): sub-cases with more room are slower. But this
   mostly separates the tight $k=22, 23$ sub-cases from the sample.
@@ -86,9 +87,22 @@ solve time, a time-out ranking slowest. The answer is mostly negative.
   sub-cases of $k=22, 23$, the Spearman correlation between the Glucose and CaDiCaL times is $-0.18$; for example, two
   sub-cases that Glucose solved in 5 and 7 minutes took CaDiCaL more than two hours.
 
-So the difficulty of a sub-case is not visible in its simple counts, and which sub-cases are hard changes with the
-solver and the encoding (the jobs also ran on several CPU types of a shared cluster, so small time differences are
-noise). A policy that learns how to split would need to be trained with the solver in the loop rather than against a fixed difficulty score.
+The second (`analysis/predict_baseline.md`, protocol `analysis/predict_baseline_protocol.md`) uses the later
+sub-cases of the split-and-SAT route, solved with Kissat 4.0.4 and times cut off at 2 hours, and asks whether counts
+known before solving rank solve times on values of $k$ the fit has not seen. On the 373 sub-cases with a result by
+11 Dec, almost all with $17\le k\le21$, a depth-3 decision tree fitted with one $k$ left out at a time put 53 of the 68 slowest in its slowest
+group, against 26 for ranking by slack (how far the two halves are from the $Q_7$ bound); its first question is
+whether a half uses all 64 vertices it may. The linear fit that the protocol named as the primary model beat slack on
+rank correlation but not on the slowest 10%, so by the rule fixed in advance it failed. Frozen and scored on 386
+sub-cases solved later, the tree ranked the 244 with $13\le k\le18$ with Spearman 0.87, against 0.06 for slack, and
+found 18 of the 34 slowest, against 9. As registered, that test could not be scored, because all 142 new sub-cases
+with $k=2,3,4$ ran past 2 hours; it passes with those groups left out (amendment 3 of the protocol). For $k\le9$ no
+half uses all 64 vertices, and almost no sub-case with $k\le12$ finished in 2 hours, so the order there is untested.
+
+So, with one solver and encoding, a few counts per sub-case rank the sub-cases solved so far ($13\le k\le21$), but
+not yet where the route is hardest. Since the ranking changed with the solver and the encoding in the first analysis
+(and the jobs ran on several CPU types of a shared cluster, so small time differences are noise), a policy that learns
+how to split would need to be trained with the solver in the loop rather than against a fixed difficulty score.
 
 ## How to check
 

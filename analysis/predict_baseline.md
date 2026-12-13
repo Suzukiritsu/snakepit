@@ -136,11 +136,3 @@ Still untested: the order among sub-cases with no full half (15 here, 14 of them
 - **2-hour censoring.** Beyond 2 h the order is unknown; 114 of 373 sub-cases are only known to exceed it.
 - **The confirmation needed an amendment.** The frozen tree passed on new sub-cases only after amendment 3 left out
   the all-censored k = 2 to 4 groups; as registered, the test could not be scored.
-
-## A sentence the email could use
-
-Only on the conditions above (sub-cases solved so far, k = 13 to 21; small k untested):
-
-> On the sub-cases solved so far, a small decision tree on a few counts per sub-case, fitted on other values of k,
-> picked out 53 of the 68 slowest ones, and frozen, it ranked 244 later sub-cases with Spearman 0.87 (0.06 for the
-> slack rule), so I think there is structure a learned splitter could use.
