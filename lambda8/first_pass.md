@@ -51,7 +51,8 @@ K=2: NO COMPLETION FOR ANY SEED
 
 `solve`'s rule R7 numbers its calls with a 32-bit signed counter (`stampv`). The answers are exact as long as no single process makes $2^{31}$ or more R7 calls. A build with a 64-bit counter (`scripts/make_solve_count.sh`) gives the same answers and prints the exact number of calls.
 - k = 15..23: each whole list was run as one process, giving at most 61,910,555 calls ($k=15$). Each first-pass process for these $k$ handled at most that list.
-- k = 3..14: `scripts/sc_r7.sh` reruns the heaviest chunk of each $k$ with the 64-bit build; the counts are being taken.
+- k = 3..14: `scripts/sc_r7.sh` reran the chunk with the largest CPU time of each $k$ with the 64-bit build, on Fab. Every answer equals the first pass's. The counts are in `out/r7.txt`; the largest is 464,810,489 ($k=5$).
+- The highest rate in `out/r7.txt` is about 481,200 calls per CPU-second ($k=8$), and the longest first-pass chunk took 1,125.5 s ($k=3$). So no first-pass process can have made more than $2\times1{,}125.5\times481{,}200\approx1.08\times10^9<2^{31}$ calls, even if node speeds differ by a factor of 2.
 
 ## Conclusion
 

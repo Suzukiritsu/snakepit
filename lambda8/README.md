@@ -52,7 +52,7 @@ There are two programs for each of the two steps.
 **Second check** (`second_check.md`): every step is redone with the other program.
 - k = 2: `solve` on the same halves, and `gen`'s classes are compared with `q7seeds2`'s, class by class.
 - k = 3..5: `q7seeds2` relists the halves, and the classes are compared with `gen`'s. `complete_dfs5` decides every instance.
-- k = 6..23: `complete_dfs5` decides every instance of `gen`'s lists.
+- k = 6..23: `complete_dfs5` decides every instance of `gen`'s lists. The few instances where it reaches its node limit are decided by a third program, the SAT encoding of `src/cell_bound.py`.
 
 ## Reproduce one window (about a minute on a laptop)
 

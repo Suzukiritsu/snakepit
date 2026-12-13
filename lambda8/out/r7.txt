@@ -1,0 +1,12 @@
+K 10 chunk 8 cpu_first 122.6 cpu_rerun 155.5 r7calls 59107778 answers same
+K 11 chunk 24 cpu_first 65.7 cpu_rerun 84.5 r7calls 34013236 answers same
+K 12 chunk 10 cpu_first 123.8 cpu_rerun 157.3 r7calls 63507936 answers same
+K 13 chunk 45 cpu_first 41.0 cpu_rerun 65.1 r7calls 28771613 answers same
+K 14 chunk 36 cpu_first 38.3 cpu_rerun 49.6 r7calls 21953966 answers same
+K 3 chunk 732 cpu_first 1125.5 cpu_rerun 942.9 r7calls 420394108 answers same
+K 4 chunk 98 cpu_first 875.2 cpu_rerun 814.7 r7calls 375532314 answers same
+K 5 chunk 136 cpu_first 1022.5 cpu_rerun 1001.4 r7calls 464810489 answers same
+K 6 chunk 20 cpu_first 592.6 cpu_rerun 600.1 r7calls 279444456 answers same
+K 7 chunk 22 cpu_first 361.0 cpu_rerun 318.2 r7calls 142654247 answers same
+K 8 chunk 32 cpu_first 99.3 cpu_rerun 98.7 r7calls 47494193 answers same
+K 9 chunk 12 cpu_first 39.8 cpu_rerun 50.7 r7calls 20257331 answers same
