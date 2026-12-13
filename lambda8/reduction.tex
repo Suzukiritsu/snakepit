@@ -142,7 +142,7 @@ gives $k(A)\leq\lfloor16/2\rfloor=8$, respectively $\lfloor18/2\rfloor=9$.
 \end{proof}
 
 \begin{proposition}[Heavy layer]\label{prop:layer}
-Let $A$ be a snakepit in $Q_7$ with $1\leq k(A)\leq16$. Then $e(A)\leq52$, and for a coordinate $i$ along which $A$ has
+Let $A$ be a snakepit in $Q_7$ with $k(A)\geq1$. Then $e(A)\leq52$, and for a coordinate $i$ along which $A$ has
 the fewest edges, the number $c'$ of these edges satisfies $c'\leq\lfloor e(A)/7\rfloor\leq7$. Split $A$ along $i$, and
 let $L$ be the half with more vertices (either if they tie) and $M$ the other. Then
 \[
@@ -158,7 +158,8 @@ v(L^*)$, the last coordinate carries $c'\leq7$ edges of $A'$, and no coordinate 
 
 \begin{proof}
 By Orland et al.\ (Appendix~D.1), $L(7,k)\leq52$ for $1\leq k\leq16$ (the values for $k=1,\dots,8$ are listed in
-Corollary~\ref{cor:k2}, and $L(7,k)=48$ for $9\leq k\leq16$), so $e(A)\leq L(7,k(A))\leq52$. The seven coordinates
+Corollary~\ref{cor:k2}, and $L(7,k)=48$ for $9\leq k\leq16$), and their forest bound $L(7,k)+k\leq64$ gives
+$L(7,k)\leq47$ for $k\geq17$; so $e(A)\leq L(7,k(A))\leq52$. The seven coordinates
 carry $e(A)$ edges in total, so the least used one carries $c'\leq\lfloor e(A)/7\rfloor\leq\lfloor52/7\rfloor=7$. As
 $v(L)+v(M)=v(A)$ and $v(L)\geq v(M)$, $v(L)\geq\lceil v(A)/2\rceil$. Lemma~\ref{lem:split} holds in every dimension
 and is symmetric in the two halves; applied with $F=A$ in $Q_7$ and halves $L$, $M$, part (c) gives $2k(M)\geq c'$ and part (b) gives
@@ -179,11 +180,23 @@ used, with $c'$ edges, and $v(M')=v(M)\leq v(L)=v(L^*)$.
 Suppose $L(8,k)\geq105$ for some $k\in\{2,3,4,5\}$. Then the half $A$ of Corollaries~\ref{cor:k2} and~\ref{cor:k345}
 has a heavy layer $L$, as in Proposition~\ref{prop:layer}, with $v(L)\geq27$ and $k(L)\leq14$; more precisely,
 $v(L)\geq27,27,28,28$ and $k(L)\leq11,12,13,14$ for $k=2,3,4,5$.
+For $6\leq k\leq23$, every snakepit $A$ in $Q_7$ with $v(A)\geq\lceil(105+k)/2\rceil$ and $4\leq k(A)\leq k+6$ has a
+heavy layer $L$, as in Proposition~\ref{prop:layer}, with
+\[
+  v(L)\geq\Bigl\lceil\tfrac12\Bigl\lceil\tfrac{105+k}{2}\Bigr\rceil\Bigr\rceil,\qquad k(L)\leq k+9;
+\]
+that is, $v(L)\geq28$ for $k=6,7$, $v(L)\geq29$ for $8\leq k\leq11$, $v(L)\geq30$ for $12\leq k\leq15$, $v(L)\geq31$
+for $16\leq k\leq19$ and $v(L)=32$ for $20\leq k\leq23$.
 \end{corollary}
 
 \begin{proof}
 By Corollaries~\ref{cor:k2} and~\ref{cor:k345}, $v(A)\geq54,54,55,55$ and $4\leq k(A)\leq8,9,10,11$ for $k=2,3,4,5$,
-so $1\leq k(A)\leq16$ and Proposition~\ref{prop:layer} applies: $v(L)\geq\lceil v(A)/2\rceil$ and $k(L)\leq k(A)+3$.
+and Proposition~\ref{prop:layer} applies: $v(L)\geq\lceil v(A)/2\rceil$ and $k(L)\leq k(A)+3$. For $6\leq k\leq23$
+it gives in the same way $v(L)\geq\lceil v(A)/2\rceil\geq\lceil\lceil(105+k)/2\rceil/2\rceil$ and
+$k(L)\leq k(A)+3\leq k+9$. The values of $\lceil(105+k)/2\rceil$ for $k=6,\dots,23$ are $56,56,57,57,\dots,64,64$, so
+$\lceil\lceil(105+k)/2\rceil/2\rceil$ is $28$ for $k=6,7$, $29$ for $8\leq k\leq11$, $30$ for $12\leq k\leq15$, $31$ for
+$16\leq k\leq19$ and $32$ for $20\leq k\leq23$; a snakepit in $Q_6$ has at most $32$ vertices (the forest bound
+$L(6,k)+k\leq32$), so $v(L)=32$ in the last case.
 \end{proof}
 
 \begin{lemma}[One heavy half per class]\label{lem:class}
