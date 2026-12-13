@@ -36,6 +36,7 @@ There are two programs for each of the two steps.
   - every $(v,k)$ in $Q_3$–$Q_5$;
   - $Q_6$ with $v\ge27$;
   - $Q_7$ with $v\ge59$ and $4\le k\le11$.
+  - Its $Q_7$ lists give $L(7,k)$ for $1\le k\le16$, as the largest $v-k$ present: $50,50,50,52,51,50,49,48$ for $k\le8$ and $48$ for $9\le k\le16$, the values of Orland et al., Appendix D. With $L(7,k)\le64-k$ for $k\ge17$ this reproduces $\Lambda(7)=52$ (`gen/out/validation/q7_lk.txt`).
 
   Details are in `gen/METHOD.md` and `gen/out/validation/`.
 - **solve:** its answers to the test sets in `solve/tests/` are in `solve/out/`.

@@ -20,6 +20,7 @@ The heavier half is a snakepit in $Q_7$ with at least $\lceil(105+k)/2\rceil$ ve
 (`lambda8/reduction.pdf`). For $2\le k\le23$ the heavy halves were listed up to symmetry, 44.2 million classes in all (17.4 million
 for $k=2$, 26.8 million for $3\le k\le23$), and none completes to a 105-edge snakepit of $Q_8$. Every step is computed twice,
 with two separately written programs; the second run is under way (`lambda8/second_check.md`).
+The listing program also reproduces the paper's $L(7,k)$ for $k\le16$, and with them $\Lambda(7)=52$.
 
 One window ($k=20$, 16 classes) takes about a minute on a laptop:
 
