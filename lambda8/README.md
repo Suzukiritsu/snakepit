@@ -1,6 +1,6 @@
 # $\Lambda(8)=104$
 
-**Claim.** Every snakepit in $Q_8$ has at most 104 edges. The table already has one with 104 edges ($k=8$, in `Snakepits/witnesses.jsonl` of Math-AI-Caltech/Snake-in-the-Box), so $\Lambda(8)=104$. In particular no disjoint pair in $Q_8$ beats density $13/32$.
+**Claim.** Every snakepit in $Q_8$ has at most 104 edges. The table already has one with 104 edges ($k=8$, in `Snakepits/witnesses.jsonl` of Math-AI-Caltech/Snake-in-the-Box), so $\Lambda(8)=104$. Let $D(n)$ be the most edges of two vertex-disjoint snakepits in $Q_n$. The paper's bound $D(n)\le2\Lambda(n)$ gives $D(8)\le208$, and its products of the $Q_5$ pair give $D(8)\ge208$ (Proposition 1 and Appendix D.3), so $D(8)=208$ and $D(8)/2^9=13/32$. Since the paper's limit density is $\rho=\sup_a D(a)/2^{a+1}\ge13/32$, no disjoint pair in $Q_8$ improves it: $Q_8$, the first open case of the paper's question whether a pair beats $13/32$, does not.
 
 $L(8,1)=98$ is the snake-in-the-box maximum (Östergård and Pettersson), and $L(8,k)\le 128-k\le104$ for $k\ge24$ by the paper's forest bound $L(n,k)+k\le2^{n-1}$ (Orland et al., Appendix D.1, from Huang's sensitivity theorem). So the claim is equivalent to $L(8,k)\le104$ for $2\le k\le23$. The proof has two parts: a reduction on paper to finitely many cases, and an exhaustive computation over those cases.
 

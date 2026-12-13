@@ -8,12 +8,15 @@ Butbaia, Tan and Gukov, *New Snake-in-the-Box Records via Snakepit Surgery and L
 A *snakepit* in the hypercube $Q_n$ is a set of vertices whose induced subgraph is a linear forest (every vertex has
 induced degree at most 2 and there is no cycle). $L(n,k)$ is the largest number of edges of a snakepit with exactly $k$
 components, and $\Lambda(n)=\max_k L(n,k)$. The table gives $\Lambda(n)$ exactly for $n\le 7$ and lower bounds for
-$n=8,9$; its central open question is whether a disjoint pair in $Q_8$ can beat density $13/32$, which needs
-$\Lambda(8)\ge 105$.
+$n=8,9$; its central asymptotic question is whether a disjoint pair in some $Q_a$ beats density $13/32$, and the first
+open case, $Q_8$, needs $\Lambda(8)\ge 105$.
 
 ## $\Lambda(8)=104$
 
-Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$ and no disjoint pair in $Q_8$ beats density $13/32$.
+Every snakepit in $Q_8$ has at most 104 edges, so $\Lambda(8)=104$. With $D(n)$ the most edges of two vertex-disjoint
+snakepits in $Q_n$, the paper's limit density is $\rho=\sup_a D(a)/2^{a+1}\ge13/32$ (Proposition 1), and its bound
+$D(n)\le2\Lambda(n)$ now gives $D(8)\le208$; products of the $Q_5$ pair give $D(8)\ge208$ (Appendix D.3). So $D(8)=208$
+and $D(8)/2^9=13/32$: $Q_8$, the first open case of the paper's question whether a pair beats $13/32$, does not.
 The proof is in `lambda8/`. $L(8,1)=98$ is the snake-in-the-box maximum, and the paper's forest bound $L(8,k)+k\le128$
 (Appendix D.1) settles $k\ge24$, so $2\le k\le23$ remain. Split a hypothetical 105-edge snakepit with $k$ components along
 its least-used coordinate and keep the half with more vertices, as Östergård and Pettersson do for snakes (Theorem 2 of
